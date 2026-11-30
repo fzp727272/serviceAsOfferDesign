@@ -223,7 +223,50 @@
     location.assign(url);
   }
 
+  function renderFlowNavigation() {
+    const navigation = document.querySelector(".flow-nav");
+    if (!window.ServiceJourneyMap) throw new Error("The shared service journey map did not load.");
+    const prototypeBase = new URL("../design-prototype/", location.href);
+    navigation.replaceChildren(...window.ServiceJourneyMap.groups.map(group => {
+      const section = document.createElement("section");
+      section.className = "flow-group";
+      const heading = document.createElement("h2");
+      heading.textContent = group.title;
+      const list = document.createElement("ol");
+      list.className = "flow-steps";
+      group.pages.forEach(page => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = new URL(page.href, prototypeBase).href;
+        link.textContent = page.title;
+        if (page.page === "01-service-entry.html") link.setAttribute("aria-current", "page");
+        const description = document.createElement("p");
+        description.className = "journey-step-description";
+        description.textContent = page.description;
+        item.append(link, description);
+        (page.branches || []).forEach(branch => {
+          const branchContent = document.createElement("div");
+          branchContent.className = "journey-step-branch";
+          const branchTitle = document.createElement("strong");
+          branchTitle.textContent = branch.title;
+          branchContent.append(branchTitle);
+          (branch.options || branch.links || []).forEach(option => {
+            const branchLink = document.createElement("a");
+            branchLink.href = new URL(option.href, prototypeBase).href;
+            branchLink.textContent = option.title;
+            branchContent.append(branchLink);
+          });
+          item.append(branchContent);
+        });
+        list.append(item);
+      });
+      section.append(heading, list);
+      return section;
+    }));
+  }
+
   renderServices();
+  renderFlowNavigation();
   const initialParams = new URLSearchParams(location.search);
   selectedEquipment = equipmentItems.find(item => item.id === initialParams.get("selectedEquipment")) || equipmentItems[0];
   readPersonalState(initialParams);

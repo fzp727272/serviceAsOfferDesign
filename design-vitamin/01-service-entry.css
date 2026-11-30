@@ -96,7 +96,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .recommendation-price { display: inline-flex; flex: none; align-items: baseline; gap: 2px; color: var(--brand); font: var(--vitamin-type-cn-auxiliary-medium-regular); white-space: nowrap; }
 .recommendation-item:active { background: var(--soft); }
 .directory { padding-bottom: 18px; }
-.category-nav { position: sticky; z-index: 3; top: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; height: 48px; border-bottom: 1px solid #ededed; background: transparent; }
+.category-nav { position: sticky; z-index: 3; top: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; height: 48px; border-bottom: 1px solid var(--vitamin-border-light); background: transparent; }
 .category-nav.vitamin-tabs { align-items: stretch; gap: 2px; padding: 0; }
 .category-nav.is-stuck { background: var(--vitamin-background-main); }
 .category { position: relative; display: flex; min-width: 0; align-items: stretch; justify-content: center; padding: 0 2px; border: 0; background: none; color: var(--muted); font-size: 12px; line-height: 18px; white-space: nowrap; }
@@ -121,6 +121,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .service-tags .vitamin-tag { min-height: 16px; padding: 1px 4px; font: var(--vitamin-type-cn-auxiliary-small); }
 .service-price { display: flex; align-items: baseline; gap: 4px; margin-top: 8px; color: var(--brand); white-space: nowrap; }
 .price-label { color: var(--muted); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.price-unit { color: var(--brand); font: var(--vitamin-type-cn-auxiliary-small); }
 .price-value { display: inline-flex; align-items: baseline; font-family: "Decathlon Display", "Decathlon Text", sans-serif; font-variant-numeric: tabular-nums; }
 .price-value .currency, .price-value .decimal { font-size: 16px; line-height: 16px; font-weight: 600; }
 .price-value .major { font-size: 24px; line-height: 28px; font-weight: 700; }
@@ -157,11 +158,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .design-note-content strong { color: var(--vitamin-content-neutral); }
 .panel-link { display: flex; min-height: 32px; align-items: center; color: var(--brand); font-size: 12px; text-decoration: none; }
 .flow-nav { display: grid; }
+.flow-nav > a { display: flex; min-height: 44px; align-items: center; padding: 8px 0; color: var(--brand); font: var(--vitamin-type-cn-body-small-regular); text-decoration: none; }
 .flow-group { padding: 12px 0; border-top: 1px solid var(--line); }
 .flow-group h2 { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
 .flow-steps { margin: 0 0 0 7px; padding: 0 0 0 16px; border-left: 2px solid var(--line); list-style: none; }
 .flow-steps li { position: relative; }
-.flow-steps li::before { position: absolute; top: 17px; left: -23px; width: 8px; height: 8px; border: 2px solid var(--line); border-radius: 50%; background: #fff; content: ""; }
+.flow-steps li::before { position: absolute; top: 17px; left: -23px; width: 8px; height: 8px; border: 2px solid var(--line); border-radius: 50%; background: var(--vitamin-background-main); content: ""; }
 .flow-steps li:has([aria-current="page"])::before { border-color: var(--brand); background: var(--brand); }
 .flow-steps a { display: flex; min-height: 44px; align-items: center; padding: 8px 12px; text-decoration: none; }
 .flow-steps a[aria-current="page"] { background: var(--soft); color: var(--brand); font-weight: 700; }
