@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C Letter Selector · Active C</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="letter-selector.css">
+  <script src="letter-selector.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-letter-selector-preview-page">
+  <div class="vitamin-preview-example"><vitamin-letter-selector active-letter="C">
+   <main class="vitamin-letter-selector-preview">
+    <div class="vitamin-letter-selector" role="img" aria-label="字母选择器静态样例，当前选中 C">
+      <div class="vitamin-letter-selector__selected">
+        <img src="icons/letter-selector-selected.svg" alt="" aria-hidden="true">
+        <span>C</span>
+      </div>
+      <ul class="vitamin-letter-selector__letters" aria-hidden="true">
+        <li class="vitamin-letter-selector__letter vitamin-letter-selector__letter--faded">A</li>
+        <li class="vitamin-letter-selector__letter">B</li>
+        <li class="vitamin-letter-selector__letter vitamin-letter-selector__letter--active">C</li>
+        <li class="vitamin-letter-selector__letter">D</li>
+        <li class="vitamin-letter-selector__letter vitamin-letter-selector__letter--faded">E</li>
+      </ul>
+    </div>
+    <p class="vitamin-letter-selector-preview__caption">Item/Letter Selector · Active C</p>
+   </main>
+  </vitamin-letter-selector><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-letter-selector active-letter=&quot;C&quot;&gt;
+   &lt;main class=&quot;vitamin-letter-selector-preview&quot;&gt;
+    &lt;div class=&quot;vitamin-letter-selector&quot; role=&quot;img&quot; aria-label=&quot;字母选择器静态样例，当前选中 C&quot;&gt;
+      &lt;div class=&quot;vitamin-letter-selector__selected&quot;&gt;
+        &lt;img src=&quot;icons/letter-selector-selected.svg&quot; alt=&quot;&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;span&gt;C&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;vitamin-letter-selector__letters&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;li class=&quot;vitamin-letter-selector__letter vitamin-letter-selector__letter--faded&quot;&gt;A&lt;/li&gt;
+        &lt;li class=&quot;vitamin-letter-selector__letter&quot;&gt;B&lt;/li&gt;
+        &lt;li class=&quot;vitamin-letter-selector__letter vitamin-letter-selector__letter--active&quot;&gt;C&lt;/li&gt;
+        &lt;li class=&quot;vitamin-letter-selector__letter&quot;&gt;D&lt;/li&gt;
+        &lt;li class=&quot;vitamin-letter-selector__letter vitamin-letter-selector__letter--faded&quot;&gt;E&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;vitamin-letter-selector-preview__caption&quot;&gt;Item/Letter Selector · Active C&lt;/p&gt;
+   &lt;/main&gt;
+  &lt;/vitamin-letter-selector&gt;</code></pre></div></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-letter-selector active-letter="B" label="选择字母">
+      <div class="vitamin-letter-selector" role="group">
+        <div class="vitamin-letter-selector__selected" aria-hidden="true"><img alt=""><span>B</span></div>
+        <ul class="vitamin-letter-selector__letters">
+          <li class="vitamin-letter-selector__letter"><button type="button">A</button></li>
+          <li class="vitamin-letter-selector__letter"><button type="button">B</button></li>
+          <li class="vitamin-letter-selector__letter"><button type="button">C</button></li>
+        </ul>
+      </div>
+    </vitamin-letter-selector>
+  </template></div>
+</body>
+</html>

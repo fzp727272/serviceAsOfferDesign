@@ -1,0 +1,67 @@
+.vitamin-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vitamin-padding-xs);
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
+}
+.vitamin-checkbox__control {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  background-image: url("./icons/checkbox-default.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  color: var(--vitamin-content-neutral);
+  cursor: pointer;
+}
+.vitamin-checkbox__control:checked { background-image: url("./icons/checkbox-checked.svg"); color: var(--vitamin-content-brand); }
+.vitamin-checkbox__control:indeterminate { background-image: url("./icons/checkbox-partial.svg"); color: var(--vitamin-content-brand); }
+.vitamin-checkbox__control:disabled { cursor: not-allowed; }
+.vitamin-checkbox__control:disabled:not(:checked):not(:indeterminate) { background-image: url("./icons/checkbox-default-disabled.svg"); color: var(--vitamin-content-neutral); }
+.vitamin-checkbox__control:disabled:checked { background-image: url("./icons/checkbox-checked-disabled.svg"); color: var(--vitamin-content-neutral); }
+.vitamin-checkbox__control:disabled:indeterminate { background-image: url("./icons/checkbox-partial-disabled.svg"); color: var(--vitamin-content-neutral); }
+.vitamin-checkbox__control:focus-visible { outline: 2px solid var(--vitamin-content-brand); outline-offset: 2px; }
+.vitamin-checkbox__label { color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.vitamin-checkbox--14 .vitamin-checkbox__label { font: var(--vitamin-type-cn-body-small-regular); }
+.vitamin-checkbox[data-size="12"][data-theme="default"][data-layout="horizontal"] { align-items: flex-start; }
+.vitamin-checkbox:has(.vitamin-checkbox__control:disabled) { opacity: 0.38; }
+.vitamin-checkbox[data-layout="vertical"] { flex-direction: column; }
+.vitamin-checkbox[data-theme]:not([data-theme="default"]) { box-sizing: border-box; justify-content: center; min-height: 40px; padding: 0 var(--vitamin-padding-m); background: var(--vitamin-background-alternative); }
+.vitamin-checkbox[data-theme]:not([data-theme="default"]) .vitamin-checkbox__control { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.vitamin-checkbox[data-theme="line"] { outline: 1px solid var(--vitamin-border-light); background: transparent; }
+.vitamin-checkbox[data-theme="displayBlue"], .vitamin-checkbox[data-theme="displayGray"] { background: color-mix(in srgb, var(--vitamin-container-brand) 8%, transparent); }
+.vitamin-checkbox[data-theme="displayBlue"] .vitamin-checkbox__label { color: var(--vitamin-content-brand); }
+.vitamin-checkbox[data-theme="displayGray"] .vitamin-checkbox__label { color: var(--vitamin-content-quiet); }
+.vitamin-checkbox[data-theme="surface"]:has(input:checked) { background: color-mix(in srgb, var(--vitamin-container-brand) 8%, transparent); }
+.vitamin-checkbox[data-theme="line"]:has(input:checked) { outline-color: var(--vitamin-border-brand); }
+.vitamin-checkbox[data-theme="surface"]:has(input:checked) .vitamin-checkbox__label, .vitamin-checkbox[data-theme="line"]:has(input:checked) .vitamin-checkbox__label { color: var(--vitamin-content-brand); }
+.vitamin-checkbox[data-theme]:not([data-theme="default"]):has(input:focus-visible) { outline: 2px solid var(--vitamin-border-brand); outline-offset: 2px; }
+.vitamin-checkbox[data-size="m"]:not([data-theme="default"]) { min-height: 32px; padding: 0 var(--vitamin-padding-s); }
+.vitamin-checkbox[data-size="s"]:not([data-theme="default"]) { min-height: 28px; padding: 0 var(--vitamin-padding-s); }
+.vitamin-checkbox[data-theme^="display"][data-size="l"] { min-height: 20px; padding: 0 var(--vitamin-padding-2xs); }
+.vitamin-checkbox[data-theme^="display"][data-size="m"] { min-height: 16px; padding: 0 var(--vitamin-padding-2xs); }
+.vitamin-checkbox[data-theme^="display"][data-size="s"] { min-height: 12px; padding: 0 var(--vitamin-padding-3xs); }
+.vitamin-checkbox[data-type="checkAll"] input:not(:checked) { background-image: url("./icons/checkbox-partial.svg"); }
+.vitamin-checkbox-demo { display: grid; gap: var(--vitamin-padding-xl); }
+.vitamin-checkbox-demo__matrix { display: grid; grid-template-columns: minmax(150px, 1fr) repeat(2, minmax(120px, 1fr)); gap: var(--vitamin-padding-l) var(--vitamin-padding-xl); align-items: center; }
+.vitamin-checkbox-demo__heading { margin: 0; color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.vitamin-checkbox-demo__cell { display: flex; align-items: center; min-height: 20px; }
+.vitamin-checkbox-demo__cell > span { display: grid; gap: var(--vitamin-padding-3xs); }
+.vitamin-checkbox-demo__cell small { color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.vitamin-checkbox-demo__interactive { display: flex; flex-wrap: wrap; gap: var(--vitamin-padding-l); padding-top: var(--vitamin-padding-m); border-top: 1px solid var(--vitamin-border-quiet); }
+@media (max-width: 560px) {
+  .vitamin-checkbox-demo__matrix { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 1.15fr)); gap: var(--vitamin-padding-m) var(--vitamin-padding-s); }
+  .vitamin-checkbox-demo__heading:first-child { display: none; }
+  .vitamin-checkbox-demo__cell:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .vitamin-checkbox-demo__cell:nth-child(3n + 1) > span { display: flex; flex-wrap: wrap; column-gap: var(--vitamin-padding-xs); }
+  .vitamin-checkbox-demo__cell > span { overflow-wrap: anywhere; }
+  .vitamin-checkbox-demo__cell small { font-size: 11px; line-height: 1.3; }
+}

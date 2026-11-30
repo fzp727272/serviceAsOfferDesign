@@ -1,0 +1,13 @@
+:where(body.vitamin-letter-selector-preview-page *, .vitamin-letter-selector, .vitamin-letter-selector *) { box-sizing: border-box; }
+body.vitamin-letter-selector-preview-page { margin: 0; min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-tertiary); font-family: var(--vitamin-font-en); font-synthesis: none; }
+.vitamin-letter-selector-preview { display: grid; min-height: 100vh; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-xl); }
+.vitamin-letter-selector { position: relative; width: 80px; height: 86px; }
+.vitamin-letter-selector__selected { position: absolute; top: var(--vitamin-padding-l); left: 0; width: 50px; height: 40px; }
+.vitamin-letter-selector__selected img { display: block; width: 100%; height: 100%; }
+.vitamin-letter-selector__selected span { position: absolute; top: var(--vitamin-padding-xs); left: var(--vitamin-padding-s); color: var(--vitamin-content-brand); font: var(--vitamin-type-en-body-large-bold); letter-spacing: var(--vitamin-type-letter-spacing); }
+.vitamin-letter-selector__letters { position: absolute; top: 0; left: var(--vitamin-padding-4xl); display: flex; width: 30px; flex-direction: column; align-items: center; gap: var(--vitamin-padding-3xs); margin: 0; padding: 0; list-style: none; }
+.vitamin-letter-selector__letter { display: grid; min-width: 16px; height: 16px; place-items: center; color: var(--vitamin-content-tertiary); font: var(--vitamin-type-en-auxiliary-small-regular); letter-spacing: var(--vitamin-type-letter-spacing); }
+.vitamin-letter-selector__letter--faded { opacity: .2; }
+.vitamin-letter-selector__letter--active { border-radius: 50%; background: var(--vitamin-container-brand); color: var(--vitamin-content-inverse); }
+.vitamin-letter-selector__letter button { border: 0; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.vitamin-letter-selector-preview__caption { margin: 0; color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); letter-spacing: var(--vitamin-type-letter-spacing); text-align: center; }

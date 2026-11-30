@@ -1,0 +1,5 @@
+vitamin-grid {
+  display: grid;
+  gap: var(--vitamin-padding-xs);
+  margin-inline: var(--vitamin-padding-m);
+}

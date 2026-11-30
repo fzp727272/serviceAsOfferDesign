@@ -1,0 +1,15 @@
+.vitamin-price { display: inline-flex; align-items: baseline; color: var(--vitamin-content-neutral); white-space: nowrap; font-family: var(--vitamin-font-en); font-size: var(--price-size); line-height: 1; }
+.vitamin-price[data-level="first"] { font-weight: 600; }
+.vitamin-price[data-level="first"] .vitamin-price__integer { font-size: var(--price-integer-size); margin-left: 1px; }
+.vitamin-price[data-level="tertiary"] { text-decoration: line-through; }
+.vitamin-price[data-color="primary"] { color: var(--vitamin-content-brand); }
+.vitamin-price[data-color="gray"] { color: var(--vitamin-content-tertiary); }
+.vitamin-price[data-color="white"], .vitamin-price[data-color="opacity"] { color: var(--vitamin-content-inverse); }
+.vitamin-price[data-color="opacity"] { opacity: .6; }
+.vitamin-price-group { --price-group-gap: var(--vitamin-padding-2xs); display: inline-flex; align-items: baseline; gap: var(--price-group-gap); }
+.vitamin-price-group[data-size="l"] { --price-group-gap: 6px; }
+.vitamin-price-group[data-direction="vertical"] { flex-direction: column; align-items: flex-start; gap: var(--vitamin-padding-3xs); }
+.vitamin-price-group[data-direction="vertical-reverse"] { flex-direction: column-reverse; align-items: flex-start; gap: var(--vitamin-padding-3xs); }
+.vitamin-price-group__current, .vitamin-price-group__original { display: inline-flex; align-items: baseline; gap: var(--price-group-gap); }
+.vitamin-price-group__discount { padding: 0 var(--vitamin-padding-2xs); background: var(--vitamin-container-commercial-catchy); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-price-group__discount[hidden] { display: none; }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C Search Input · Overview Subcomponent</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="search-input.css">
+  <script src="search-input.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-search-input-preview-page">
+  <main class="vitamin-search-input-preview">
+    <div class="vitamin-preview-example"><vitamin-search-bar aria-label="搜索栏"></vitamin-search-bar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-search-bar aria-label=&quot;搜索栏&quot;&gt;&lt;/vitamin-search-bar&gt;</code></pre></div></div>
+    <p class="vitamin-search-input-preview__caption">Search Bar · 小程序样式参考</p>
+    <p>round 与 icon-perfix 对应小程序属性，当前实现不改变圆角或图标。</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-search-bar mode="Dark" placeholder="搜索运动" aria-label="搜索运动" value="跑步" height="40px" round icon-perfix="search" embedded></vitamin-search-bar>
+      <vitamin-search-bar placeholder="不可编辑" aria-label="禁用搜索" disabled embedded></vitamin-search-bar>
+    </template></div>
+  </main>
+</body>
+</html>

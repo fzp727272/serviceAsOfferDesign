@@ -54,7 +54,7 @@
     emptyBar.hidden = !empty;
     if (!empty) {
       const item = selectedEquipment;
-      document.querySelector("#equipment-image").src = `../design-prototype/assets/figma/${item.image}`;
+      document.querySelector("#equipment-image").src = `assets/figma/${item.image}`;
       document.querySelector("#equipment-name").textContent = item.homeName || item.name;
       document.querySelector("#equipment-note").textContent = item.homeNote;
       hint.textContent = `${equipmentItems.length} 件装备`;
@@ -168,7 +168,7 @@
     const formattedPrice = formatServicePrice(price);
     const fixed = formattedPrice.split(".")[1]?.length ?? 0;
     return `<button type="button" class="service-card" data-service="${escapeHTML(service.id)}" aria-label="${escapeHTML(service.title)}，参考价 ${formatServicePrice(price)} 元起">
-      <img src="../design-prototype/assets/service-${imageType}.svg" alt="">
+      <img src="assets/service-${imageType}.svg" alt="">
       <span class="service-copy">
         <span class="service-name">${escapeHTML(service.title)}</span>
         <span class="service-description">${escapeHTML(service.detail)}</span>
@@ -218,7 +218,7 @@
   }
 
   function navigate(path, values = {}) {
-    const url = new URL(`../design-prototype/${path}`, location.href);
+    const url = new URL(path, location.href);
     Object.entries(values).forEach(([key, value]) => url.searchParams.set(key, value));
     location.assign(url);
   }
@@ -226,7 +226,7 @@
   function renderFlowNavigation() {
     const navigation = document.querySelector(".flow-nav");
     if (!window.ServiceJourneyMap) throw new Error("The shared service journey map did not load.");
-    const prototypeBase = new URL("../design-prototype/", location.href);
+    const prototypeBase = new URL(".", location.href);
     navigation.replaceChildren(...window.ServiceJourneyMap.groups.map(group => {
       const section = document.createElement("section");
       section.className = "flow-group";

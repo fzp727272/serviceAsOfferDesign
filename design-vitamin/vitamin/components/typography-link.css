@@ -1,0 +1,11 @@
+.vitamin-typography-link {
+  color: var(--vitamin-content-brand);
+  font: var(--vitamin-type-cn-link-large-medium);
+  letter-spacing: var(--vitamin-type-letter-spacing);
+}
+.vitamin-typography-link[data-color="secondary"] { color: var(--vitamin-content-neutral); }
+.vitamin-typography-link:is([data-size="m"], [data-size="large_regular"]) { font: var(--vitamin-type-cn-link-large-regular); }
+.vitamin-typography-link:is([data-size="s"], [data-size="medium_medium"]) { font: var(--vitamin-type-cn-link-medium-medium); }
+.vitamin-typography-link:is([data-size="xs"], [data-size="medium_regular"]) { font: var(--vitamin-type-cn-link-medium-regular); }
+.vitamin-typography-link:is([data-size="xxs"], [data-size="small_medium"]) { font: var(--vitamin-type-cn-link-small-medium); }
+.vitamin-typography-link:is([data-size="xxxs"], [data-size="small_regular"]) { font: var(--vitamin-type-cn-link-small-regular); }

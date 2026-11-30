@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Checkbox</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="checkbox.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="checkbox.js" defer></script>
+  <script src="checkbox-group.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>状态与尺寸</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-checkbox size="14" name="option" value="a" text="选中" checked></vitamin-checkbox></p>
+      <p><vitamin-checkbox size="12" text="半选" indeterminate></vitamin-checkbox></p>
+      <p><vitamin-checkbox type="checkbox" text="禁用" disabled></vitamin-checkbox></p>
+      <p><vitamin-checkbox><span slot="label">自定义选项</span></vitamin-checkbox></p>
+    </template></div>
+    <h2>layout、theme、size</h2>
+    <p>非 default 主题及竖排为工程扩展。</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-checkbox layout="vertical" theme="default" size="l" text="默认"></vitamin-checkbox></p>
+      <p><vitamin-checkbox theme="surface" size="m" text="填充"></vitamin-checkbox></p>
+      <p><vitamin-checkbox theme="line" size="s" text="描边"></vitamin-checkbox></p>
+      <p><vitamin-checkbox theme="displayBlue" text="蓝色展示"></vitamin-checkbox></p>
+      <p><vitamin-checkbox theme="displayGray" text="灰色展示"></vitamin-checkbox></p>
+    </template></div>
+    <h2>选择组</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-checkbox-group id="choices" name="choices" max-selected="2">
+        <vitamin-checkbox type="checkAll" text="全选"></vitamin-checkbox>
+        <vitamin-checkbox value="a" text="选项 A"></vitamin-checkbox>
+        <vitamin-checkbox value="b" text="选项 B"></vitamin-checkbox>
+        <vitamin-checkbox value="c" text="选项 C"></vitamin-checkbox>
+      </vitamin-checkbox-group>
+    </template>
+      <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>document.querySelector('#choices').defaultSelectedValues = ['a'];</code></pre></div>
+    </div>
+  </main>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      document.querySelector('#choices').defaultSelectedValues = ['a'];
+    });
+  </script>
+</body>
+</html>

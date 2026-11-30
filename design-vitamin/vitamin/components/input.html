@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Input</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="input.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="input.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>文本与状态</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-input label="姓名" placeholder="请输入姓名" input-id="sample-input" required></vitamin-input>
+      <vitamin-input label="备注" value="可清除的内容" clearable></vitamin-input>
+      <vitamin-input label="编号" value="A123" readonly></vitamin-input>
+      <vitamin-input label="禁用" value="不可编辑" disabled></vitamin-input>
+      <vitamin-input id="required-name" label="姓名" required error-text="请填写姓名"></vitamin-input>
+    </template></div>
+    <h2>源布局与后缀图标</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-input source-layout label="说明" suffix-icon="info" placeholder="请输入"></vitamin-input>
+      <vitamin-input source-layout label="编号" suffix-icon="lock" value="A123" readonly></vitamin-input>
+    </template></div>
+  </main>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      document.querySelector('#required-name').addEventListener('input', event => {
+        if (event.target.value.trim()) event.currentTarget.removeAttribute('error-text');
+        else event.currentTarget.setAttribute('error-text', '请填写姓名');
+      });
+    });
+  </script>
+</body>
+</html>

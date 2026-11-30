@@ -6,24 +6,24 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#3643ba">
   <title>服务首页 · Vitamin C</title>
-  <link rel="stylesheet" href="../../test-guide/.github/skills/vitamin-design/assets/tokens.css">
-  <link rel="stylesheet" href="../../test-guide/.github/skills/vitamin-design/assets/components/status-bar.css">
-  <link rel="stylesheet" href="../../test-guide/.github/skills/vitamin-design/assets/components/wechat-mini-program.css">
-  <link rel="stylesheet" href="../../test-guide/.github/skills/vitamin-design/assets/components/button.css">
-  <link rel="stylesheet" href="../../test-guide/.github/skills/vitamin-design/assets/components/tabs.css">
-  <link rel="stylesheet" href="../../test-guide/.github/skills/vitamin-design/assets/components/tag.css">
-  <link rel="stylesheet" href="../../test-guide/.github/skills/vitamin-design/assets/components/price.css">
+  <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/status-bar.css">
+  <link rel="stylesheet" href="vitamin/components/wechat-mini-program.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="vitamin/components/tabs.css">
+  <link rel="stylesheet" href="vitamin/components/tag.css">
+  <link rel="stylesheet" href="vitamin/components/price.css">
   <link rel="stylesheet" href="01-service-entry.css">
-  <link rel="stylesheet" href="../design-prototype/journey-panel.css">
-  <script src="../../test-guide/.github/skills/vitamin-design/assets/components/status-bar.js" defer></script>
-  <script src="../../test-guide/.github/skills/vitamin-design/assets/components/wechat-mini-program.js" defer></script>
-  <script src="../../test-guide/.github/skills/vitamin-design/assets/components/button.js" defer></script>
-  <script src="../../test-guide/.github/skills/vitamin-design/assets/components/tabs.js" defer></script>
-  <script src="../../test-guide/.github/skills/vitamin-design/assets/components/tag.js" defer></script>
-  <script src="../../test-guide/.github/skills/vitamin-design/assets/components/price.js" defer></script>
-  <script src="../design-prototype/journey-map.js" defer></script>
-  <script src="../design-prototype/service-catalog.js" defer></script>
-  <script src="../design-prototype/equipment-data.js" defer></script>
+  <link rel="stylesheet" href="journey-panel.css">
+  <script src="vitamin/components/status-bar.js" defer></script>
+  <script src="vitamin/components/wechat-mini-program.js" defer></script>
+  <script src="vitamin/components/button.js" defer></script>
+  <script src="vitamin/components/tabs.js" defer></script>
+  <script src="vitamin/components/tag.js" defer></script>
+  <script src="vitamin/components/price.js" defer></script>
+  <script src="journey-map.js" defer></script>
+  <script src="service-catalog.js" defer></script>
+  <script src="equipment-data.js" defer></script>
   <script src="01-service-entry.js" defer></script>
 </head>
 <body>
@@ -34,14 +34,14 @@
           <header class="hero">
             <vitamin-status-bar class="status-bar" prospect="white" transparent></vitamin-status-bar>
             <vitamin-wechat-mini-program class="wechat-capsule" alt="微信小程序常驻控件（外观示意，非交互）"></vitamin-wechat-mini-program>
-            <img class="hero-cut" src="../design-prototype/assets/banner2.png" alt="装备养护，装备随行更自由；专业保养，让每一次出发都更安心。自行车、羽毛球与滑雪装备线稿插画。">
-            <a class="hero-link" href="#service-directory">了解服务 <img src="../design-prototype/assets/figma/chevron.svg" alt="" aria-hidden="true"></a>
+            <img class="hero-cut" src="assets/banner2.png" alt="装备养护，装备随行更自由；专业保养，让每一次出发都更安心。自行车、羽毛球与滑雪装备线稿插画。">
+            <a class="hero-link" href="#service-directory">了解服务 <img src="assets/figma/chevron.svg" alt="" aria-hidden="true"></a>
           </header>
           <div class="page-body">
           <div class="trust-strip" aria-label="服务保障">
-            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="../design-prototype/assets/figma/trust-official.svg" alt="" width="22" height="22"></span><span>官方服务</span></div>
-            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="../design-prototype/assets/figma/trust-technician.svg" alt="" width="21" height="21"></span><span>专业技师</span></div>
-            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="../design-prototype/assets/figma/trust-pricing.svg" alt="" width="22" height="22"></span><span>透明收费</span></div>
+            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="assets/figma/trust-official.svg" alt="" width="22" height="22"></span><span>官方服务</span></div>
+            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="assets/figma/trust-technician.svg" alt="" width="21" height="21"></span><span>专业技师</span></div>
+            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="assets/figma/trust-pricing.svg" alt="" width="22" height="22"></span><span>透明收费</span></div>
           </div>
             <section class="personal personal-order" aria-label="当前订单" aria-labelledby="order-heading" hidden>
               <h2 class="personal-heading" id="order-heading">当前订单</h2>
@@ -49,7 +49,7 @@
                 <div class="order-head"><strong>自行车基础保养</strong><span class="order-status is-booked" id="order-status">待到店</span></div>
                 <div class="order-details">
                   <p id="order-detail">上海徐汇店｜10月24日 周六 14:00</p>
-                  <button type="button" class="order-action" data-action="appointment" id="order-action"><span id="order-action-label">查看预约</span> <img src="../design-prototype/assets/figma/chevron.svg" alt="" aria-hidden="true"></button>
+                  <button type="button" class="order-action" data-action="appointment" id="order-action"><span id="order-action-label">查看预约</span> <img src="assets/figma/chevron.svg" alt="" aria-hidden="true"></button>
                 </div>
               </div>
             </section>
@@ -64,10 +64,10 @@
             </vitamin-tabs>
             <section class="personal directory-personal" aria-label="我的装备与服务">
               <button type="button" class="equipment" data-action="equipment" id="equipment-bar">
-                <span class="equipment-img"><img src="../design-prototype/assets/figma/device-rockrider.png" alt="" id="equipment-image"></span>
+                <span class="equipment-img"><img src="assets/figma/device-rockrider.png" alt="" id="equipment-image"></span>
                 <span class="equipment-copy"><strong id="equipment-name">Rockrider ST 530 山地自行车</strong><small id="equipment-note">已使用 3个月12天</small></span>
                 <span class="equipment-hint" id="equipment-hint" hidden></span>
-                <img class="chevron" src="../design-prototype/assets/figma/chevron.svg" alt="" aria-hidden="true">
+                <img class="chevron" src="assets/figma/chevron.svg" alt="" aria-hidden="true">
               </button>
               <button type="button" class="equipment equipment-empty" data-action="equipment" id="equipment-empty-bar" hidden>
                 <span class="equipment-empty-text">关联装备，获取专属服务推荐</span>
@@ -76,8 +76,8 @@
               <div class="personal-benefits">
                 <h2 class="personal-heading"><span></span>专属权益</h2>
                 <div class="benefit-list">
-                  <article class="benefit-card" role="group" tabindex="0" aria-label="权益：新车安全检查，按回车或空格查看权益详情"><img src="../design-prototype/assets/service-bike.svg" alt=""><div class="benefit-copy"><strong>新车安全检查</strong><small>有效期至 2026年12月30日</small></div><vitamin-button type="button" class="benefit-action" variant="secondary" size="s" shape="squared" data-benefit="inspection" aria-label="预约新车安全检查" label="去预约"></vitamin-button></article>
-                  <article class="benefit-card" role="group" tabindex="0" aria-label="权益：6 个月免费安全检查，按回车或空格查看权益详情"><img src="../design-prototype/assets/service-bike.svg" alt=""><div class="benefit-copy"><strong>6 个月免费安全检查</strong><small>有效期至 2026年12月30日</small></div><vitamin-button type="button" class="benefit-action" variant="secondary" size="s" shape="squared" data-benefit="six-month" aria-label="预约 6 个月免费安全检查" label="去预约"></vitamin-button></article>
+                  <article class="benefit-card" role="group" tabindex="0" aria-label="权益：新车安全检查，按回车或空格查看权益详情"><img src="assets/service-bike.svg" alt=""><div class="benefit-copy"><strong>新车安全检查</strong><small>有效期至 2026年12月30日</small></div><vitamin-button type="button" class="benefit-action" variant="secondary" size="s" shape="squared" data-benefit="inspection" aria-label="预约新车安全检查" label="去预约"></vitamin-button></article>
+                  <article class="benefit-card" role="group" tabindex="0" aria-label="权益：6 个月免费安全检查，按回车或空格查看权益详情"><img src="assets/service-bike.svg" alt=""><div class="benefit-copy"><strong>6 个月免费安全检查</strong><small>有效期至 2026年12月30日</small></div><vitamin-button type="button" class="benefit-action" variant="secondary" size="s" shape="squared" data-benefit="six-month" aria-label="预约 6 个月免费安全检查" label="去预约"></vitamin-button></article>
                 </div>
               </div>
               <section class="recommendations" aria-labelledby="recommendations-heading" hidden>
@@ -91,13 +91,13 @@
         </div>
         <nav class="tabbar" aria-label="主导航">
           <button type="button" class="tab is-current" id="home-tab" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-6 8 6v11h-6v-7h-4v7Z"/></svg><span>官方服务</span></button>
-          <a class="tab" href="../design-prototype/my-orders.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM14 4h6v7h-6zM4 14h7v6H4zM14 14h6v6h-6z"/></svg><span>我的订单</span></a>
+          <a class="tab" href="my-orders.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM14 4h6v7h-6zM4 14h7v6H4zM14 14h6v6h-6z"/></svg><span>我的订单</span></a>
         </nav>
       </div>
     </section>
 
     <aside class="journey-panel" aria-labelledby="journey-title">
-      <a class="journey-home" href="../design-prototype/index.html">完整流程</a>
+      <a class="journey-home" href="index.html">完整流程</a>
       <h1 id="journey-title">服务首页 · 场景预览</h1>
       <p class="panel-intro">切换示例场景，查看订单、权益及推荐服务的展示方式。</p>
       <a class="panel-link" href="#home-design-notes" id="home-design-notes-link">查看首页设计说明</a>

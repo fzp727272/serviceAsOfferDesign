@@ -1,0 +1,63 @@
+.vitamin-dialog {
+  box-sizing: border-box;
+  inline-size: min(320px, calc(100% - 2 * var(--vitamin-padding-m)));
+  max-inline-size: none;
+  max-block-size: calc(100% - 2 * var(--vitamin-padding-m));
+  padding: 0;
+  border: 0;
+  border-radius: var(--vitamin-radius-regular);
+  background: var(--vitamin-container-neutral);
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-body-small-regular);
+}
+
+.vitamin-dialog::backdrop {
+  background: var(--vitamin-container-overlay);
+}
+
+.vitamin-dialog [hidden] {
+  display: none;
+}
+
+.vitamin-dialog__body {
+  display: grid;
+  gap: var(--vitamin-padding-xs);
+  padding: var(--vitamin-padding-xl) var(--vitamin-padding-m);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.vitamin-dialog__title,
+.vitamin-dialog__content {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.vitamin-dialog__title {
+  font: var(--vitamin-type-cn-body-medium-bold);
+}
+
+.vitamin-dialog__content {
+  color: var(--vitamin-content-quiet);
+}
+
+.vitamin-dialog vitamin-input {
+  text-align: start;
+}
+
+.vitamin-dialog__actions {
+  display: flex;
+  border-block-start: 1px solid var(--vitamin-border-light);
+}
+
+.vitamin-dialog__actions > vitamin-button {
+  flex: 1 1 0;
+}
+
+.vitamin-dialog__actions > vitamin-button:not([hidden]) + vitamin-button {
+  border-inline-start: 1px solid var(--vitamin-border-light);
+}
+
+.vitamin-dialog__actions button:focus-visible {
+  outline-offset: -3px;
+}

@@ -1,0 +1,13 @@
+.vitamin-search-input-preview-page { margin: var(--vitamin-padding-4xs); min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); font-synthesis: none; }
+.vitamin-search-input-preview-page * { box-sizing: border-box; }
+.vitamin-search-input-preview { display: grid; min-height: 100vh; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-xl); }
+.vitamin-search-input { display: flex; box-sizing: border-box; width: var(--vitamin-search-bar-width, 150px); height: var(--vitamin-search-bar-height, 31px); align-items: center; gap: var(--vitamin-search-bar-gap, var(--vitamin-padding-xs)); padding: 0 16px; border-radius: var(--vitamin-search-bar-radius, 16px); background: var(--vitamin-search-bar-background, var(--vitamin-container-quiet)); color: var(--vitamin-content-quiet); }
+.vitamin-search-input:focus-within { outline: 2px solid var(--vitamin-border-brand); outline-offset: -2px; }
+.vitamin-search-input__icon { display: block; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--vitamin-search-bar-icon, url("icons/search-input-search.svg")) center / contain no-repeat; mask: var(--vitamin-search-bar-icon, url("icons/search-input-search.svg")) center / contain no-repeat; }
+.vitamin-search-input__text { min-width: 0; width: 100%; flex: 1; border: 0; outline: 0; padding: 0; background: transparent; color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.vitamin-search-input__text::placeholder { color: var(--vitamin-content-tertiary); opacity: 1; }
+.vitamin-search-input[data-mode="Dark"] { background: var(--vitamin-search-bar-background, rgba(16, 16, 16, .38)); color: var(--vitamin-content-inverse); }
+.vitamin-search-input[data-mode="Dark"] .vitamin-search-input__text,
+.vitamin-search-input[data-mode="Dark"] .vitamin-search-input__text::placeholder { color: var(--vitamin-content-inverse); }
+.vitamin-search-input__caret { display: block; width: 1px; height: 14px; flex: none; }
+.vitamin-search-input-preview__caption { margin: var(--vitamin-padding-4xs); color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); text-align: center; }

@@ -1,0 +1,6 @@
+.vitamin-status-bar { display: flex; max-width: 100%; height: 44px; box-sizing: border-box; align-items: center; justify-content: space-between; padding: var(--vitamin-padding-xs) var(--vitamin-padding-m); font-family: var(--vitamin-font-cn); }
+.vitamin-status-bar--light { background: var(--vitamin-container-catchy); color: var(--vitamin-content-inverse); }
+.vitamin-status-bar--dark { background: var(--vitamin-container-neutral); color: var(--vitamin-content-neutral); }
+.vitamin-status-bar[transparent] { background: transparent; }
+.vitamin-status-bar__time { width: 54px; flex: none; font: var(--vitamin-type-en-num-medium-bold); letter-spacing: 0.5px; text-align: center; }
+.vitamin-status-bar__icons { width: 66px; height: 12px; object-fit: contain; }

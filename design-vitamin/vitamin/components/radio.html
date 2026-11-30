@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Radio</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="radio.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="radio.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>单选组、checked、disabled</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <fieldset aria-label="颜色">
+        <vitamin-radio type="radio" name="color" value="blue" checked label="蓝色"></vitamin-radio>
+        <vitamin-radio name="color" value="red">红色</vitamin-radio>
+        <vitamin-radio name="color" value="gray" disabled>灰色</vitamin-radio>
+      </fieldset>
+    </template></div>
+    <h2>layout、theme、size</h2>
+    <p>非 default 主题及竖排为工程扩展。</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-radio layout="vertical" theme="default" size="l">默认</vitamin-radio></p>
+      <p><vitamin-radio theme="surface" size="m">填充</vitamin-radio></p>
+      <p><vitamin-radio theme="line" size="s">描边</vitamin-radio></p>
+      <p><vitamin-radio theme="displayBlue">蓝色展示</vitamin-radio></p>
+      <p><vitamin-radio theme="displayGray">灰色展示</vitamin-radio></p>
+    </template></div>
+  </main>
+</body>
+</html>

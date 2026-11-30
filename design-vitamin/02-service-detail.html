@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Service as Offer UX Spec 02 · 服务详情原型"><title>02 · 服务详情 · Service as Offer</title>
+<link rel="stylesheet" href="02-service-detail.css?v=20261106-hero-fix">
+<link rel="stylesheet" href="02-service-detail-restored.css?v=20261113-hero-layout">
+<link rel="stylesheet" href="components/store-time-picker.css?v=20261109-rule-alignment">
+<link rel="stylesheet" href="journey-panel.css?v=20261109">
+  <script src="journey-map.js?v=20261109" defer></script>
+  <script src="service-journey.js?v=20261109-journey-map" defer></script>
+  <link rel="stylesheet" href="vitamin/tokens.css">
+  <script src="vitamin/components/nav-bar.js" defer></script>
+  <script src="components/prototype-nav.js?v=20261109-shared-nav" defer></script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <script src="figma-capture-toolbar.js" defer></script>
+</head>
+<body class="service-detail">
+<div class="stage">
+  <div class="phone"><div class="screen"><div class="app"></div></div></div>
+  <aside class="design-panel" aria-labelledby="detail-design-title">
+    <p class="design-kicker">UX SPEC 02 / SERVICE AS OFFER</p>
+    <h1 id="detail-design-title">服务详情</h1>
+    <p>先了解服务，再比较套餐。用真实场景图、清晰的选择状态和持续可见的价格，帮助用户确认适合自己的服务。</p>
+    <div class="design-facts">
+      <div class="design-fact"><strong>信息层级</strong><span>服务概要 → 套餐选择 → 门店 → 所选套餐内容。保养建议按需展开，减少重复阅读。</span></div>
+      <div class="design-fact"><strong>主要动作</strong><span>底部同步所选套餐与价格；详情可先查看可约门店与时段，意向可带入结算。结算支持“现在预约”或“暂不预约”，支付与预约分别确认。</span></div>
+      <div class="design-fact"><strong>画板与交互</strong><span>桌面保留 402 × 874 评审画板；手机适配实际视口。弹层支持键盘焦点约束、Esc 关闭与焦点返回。</span></div>
+    </div>
+    <div class="design-note">服务内容、价格、门店电话及企业微信码均为评审示意或待接入；生产服务规则与资源需由正式数据确认。</div>
+    <a class="design-link" href="05-order-checkout.html">查看结算页设计稿</a>
+  </aside>
+</div>
+<script src="service-catalog.js?v=20261103-price"></script>
+<script src="booking-fixtures.js"></script>
+<script src="components/store-actions.js?v=20261109"></script>
+<script src="02-service-detail.js?v=20261109-store-actions"></script>
+</body>
+</html>

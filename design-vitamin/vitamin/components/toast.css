@@ -1,0 +1,27 @@
+vitamin-toast { display: contents; }
+.vitamin-toast-mask {
+  position: fixed;
+  inset: 0;
+}
+.vitamin-toast-mask[hidden] { display: none; }
+.vitamin-toast {
+  box-sizing: border-box;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: min(104px, 100%);
+  max-width: min(188px, 100%);
+  padding: var(--vitamin-padding-xl);
+  border-radius: 8px;
+  background: var(--vitamin-container-overlay);
+  color: var(--vitamin-content-inverse);
+  font: var(--vitamin-type-cn-body-small-regular);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.vitamin-toast vitamin-icon { margin-bottom: var(--vitamin-padding-xs); }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Stepper</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="stepper.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="stepper.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>数值、边界和尺寸</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <div><vitamin-stepper name="quantity" size="large" min="1" max="10" default-value="2" aria-label="数量"></vitamin-stepper></div>
+      <div><vitamin-stepper id="stepper-settings" size="medium" value="3" no-can-input aria-label="不可直接输入"></vitamin-stepper></div>
+      <div><vitamin-stepper size="middle" no-min value="0" aria-label="无下限"></vitamin-stepper></div>
+      <div><vitamin-stepper size="small" value="1" disabled aria-label="禁用数量"></vitamin-stepper></div>
+    </template></div>
+    <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>const stepper = document.querySelector('#stepper-settings');
+stepper.name = 'stock';
+stepper.canInput = false;</code></pre></div>
+  </main>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const stepper = document.querySelector('#stepper-settings');
+      stepper.name = 'stock';
+      stepper.canInput = false;
+    });
+  </script>
+</body>
+</html>

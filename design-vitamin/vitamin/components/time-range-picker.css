@@ -1,0 +1,16 @@
+.vitamin-time-range-picker { color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-small-regular); }
+.vitamin-time-range-picker__nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--vitamin-padding-m); }
+.vitamin-time-range-picker button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.vitamin-time-range-picker__nav button { width: 40px; height: 40px; font-size: 24px; }
+.vitamin-time-range-picker__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--vitamin-padding-2xs) 0; text-align: center; }
+.vitamin-time-range-picker__grid span { color: var(--vitamin-content-tertiary); }
+.vitamin-time-range-picker__grid button { aspect-ratio: 1; min-width: 0; }
+.vitamin-time-range-picker__grid small { display: block; font-size: 10px; line-height: 1; }
+.vitamin-time-range-picker__grid button.in-range { background: var(--vitamin-container-commercial-neutral-light); }
+.vitamin-time-range-picker__grid button[aria-pressed="true"] { border-radius: var(--vitamin-radius-round); background: var(--vitamin-container-brand); color: var(--vitamin-content-inverse); }
+.vitamin-time-range-picker__grid button:disabled { color: var(--vitamin-content-tertiary); cursor: not-allowed; }
+.vitamin-time-range-picker__grid button[aria-pressed="true"]:disabled { color: var(--vitamin-content-inverse); }
+.vitamin-time-range-picker__footer { display: flex; gap: var(--vitamin-padding-s); padding-top: var(--vitamin-padding-m); }
+.vitamin-time-range-picker__footer button { flex: 1; padding: var(--vitamin-padding-s); border: 1px solid var(--vitamin-border-brand); color: var(--vitamin-content-brand); }
+.vitamin-time-range-picker__footer button:last-child { background: var(--vitamin-container-brand); color: var(--vitamin-content-inverse); }
+.vitamin-time-range-picker__footer button:disabled { opacity: .38; cursor: not-allowed; }

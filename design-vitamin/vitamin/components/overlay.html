@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C Overlay · Overview Sample</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="overlay.css">
+  <link rel="stylesheet" href="button.css">
+  <script src="button.js" defer></script>
+  <script src="overlay.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-overlay-preview-page">
+  <div class="vitamin-preview-example"><vitamin-overlay label="半透明遮罩">
+    <main class="vitamin-overlay-preview">
+      <div class="vitamin-overlay-preview__surface" aria-hidden="true">
+        <div class="vitamin-overlay" role="img" aria-label="半透明遮罩"></div>
+      </div>
+      <p class="vitamin-overlay-preview__caption">Overlay · rgba(16, 16, 16, 0.6) · opacity 20%</p>
+    </main>
+  </vitamin-overlay><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-overlay label=&quot;半透明遮罩&quot;&gt;
+    &lt;main class=&quot;vitamin-overlay-preview&quot;&gt;
+      &lt;div class=&quot;vitamin-overlay-preview__surface&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;div class=&quot;vitamin-overlay&quot; role=&quot;img&quot; aria-label=&quot;半透明遮罩&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;vitamin-overlay-preview__caption&quot;&gt;Overlay · rgba(16, 16, 16, 0.6) · opacity 20%&lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/vitamin-overlay&gt;</code></pre></div></div>
+  <section aria-label="交互遮罩示例" style="position:relative; padding:2rem">
+    <vitamin-button label="打开局部遮罩" variant="secondary" size="m" id="show-overlay"></vitamin-button>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-overlay interactive position-mode="absolute" z-index="1000" no-catch-move custom-class="example-overlay" custom-style="opacity: 1">
+        <vitamin-button label="关闭遮罩" variant="primary" size="m" id="hide-overlay"></vitamin-button>
+      </vitamin-overlay>
+    </template></div>
+  </section>
+  <section aria-label="禁止点击遮罩关闭示例">
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <button id="show-persistent-overlay" type="button">打开不可点击关闭的遮罩</button>
+      <div id="persistent-overlay-container" hidden style="position:relative; min-height:160px">
+        <vitamin-overlay id="persistent-overlay" visible no-close-on-click-mask position-mode="absolute" no-catch-move label="只能通过按钮关闭">
+          <button id="hide-persistent-overlay" type="button">关闭遮罩</button>
+        </vitamin-overlay>
+      </div>
+    </template></div>
+    <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>const overlay = document.querySelector('#persistent-overlay');
+overlay.catchMove = false;
+overlay.closeOnClickMask = false;</code></pre></div>
+  </section>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const overlay = document.querySelector('vitamin-overlay[interactive]');
+      document.querySelector('#show-overlay').addEventListener('click', () => overlay.show());
+      document.querySelector('#hide-overlay').addEventListener('click', () => overlay.hide());
+      const container = document.querySelector('#persistent-overlay-container');
+      const persistent = document.querySelector('#persistent-overlay');
+      persistent.catchMove = false;
+      persistent.closeOnClickMask = false;
+      document.querySelector('#show-persistent-overlay').addEventListener('click', () => { container.hidden = false; });
+      document.querySelector('#hide-persistent-overlay').addEventListener('click', () => { container.hidden = true; });
+    });
+  </script>
+</body>
+</html>

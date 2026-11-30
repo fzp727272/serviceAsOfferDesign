@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Sticker</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="sticker.css">
+  <script src="sticker.js" defer></script>
+  <style>
+    body { margin: 0; padding: var(--vitamin-padding-xl); font: var(--vitamin-type-cn-body-small-regular); }
+    main { display: grid; gap: var(--vitamin-padding-xl); }
+    h1 { font: var(--vitamin-type-cn-title-small-medium); }
+    h2, h3 { font: var(--vitamin-type-cn-body-small-medium); }
+    .sticker-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vitamin-padding-l); }
+    .sticker-card { min-width: 0; min-height: 80px; padding: var(--vitamin-padding-m); background: var(--vitamin-background-alternative); }
+    .sticker-card h3 { margin: 0 0 var(--vitamin-padding-m); }
+  </style>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Sticker 贴纸</h1>
+    <section id="irregular" aria-labelledby="irregular-title">
+      <h2 id="irregular-title">Irregular · 不规则贴纸</h2>
+      <div class="sticker-grid">
+        <div class="sticker-card"><h3>Small · English</h3><div class="vitamin-preview-example"><vitamin-sticker type="irregular" size="small" text="Sticker"></vitamin-sticker><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-sticker type=&quot;irregular&quot; size=&quot;small&quot; text=&quot;Sticker&quot;&gt;&lt;/vitamin-sticker&gt;</code></pre></div></div></div>
+        <div class="sticker-card"><h3>Large · Chinese</h3><div class="vitamin-preview-example"><vitamin-sticker type="irregular" size="large" language="zh" text="标签"></vitamin-sticker><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-sticker type=&quot;irregular&quot; size=&quot;large&quot; language=&quot;zh&quot; text=&quot;标签&quot;&gt;&lt;/vitamin-sticker&gt;</code></pre></div></div></div>
+      </div>
+    </section>
+    <section id="regular" aria-labelledby="regular-title">
+      <h2 id="regular-title">Regular · 规则贴纸</h2>
+      <p>小程序颜色：<vitamin-sticker color="gold"><span slot="label">新品</span></vitamin-sticker> <vitamin-sticker color="red" size="small">特惠</vitamin-sticker></p>
+      <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>      &lt;vitamin-sticker color="gold"&gt;&lt;span slot="label"&gt;新品&lt;/span&gt;&lt;/vitamin-sticker&gt;
+&lt;vitamin-sticker color="red" size="small"&gt;特惠&lt;/vitamin-sticker&gt;</code></pre></div>
+      <div class="sticker-grid">
+        <div class="sticker-card"><h3>Large · Blue</h3><div class="vitamin-preview-example"><vitamin-sticker type="regular" size="large" color="blue" text="标签"></vitamin-sticker><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-sticker type=&quot;regular&quot; size=&quot;large&quot; color=&quot;blue&quot; text=&quot;标签&quot;&gt;&lt;/vitamin-sticker&gt;</code></pre></div></div></div>
+        <div class="sticker-card"><h3>Small · Gray</h3><div class="vitamin-preview-example"><vitamin-sticker type="regular" size="small" color="gray" text="标签"></vitamin-sticker><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-sticker type=&quot;regular&quot; size=&quot;small&quot; color=&quot;gray&quot; text=&quot;标签&quot;&gt;&lt;/vitamin-sticker&gt;</code></pre></div></div></div>
+      </div>
+    </section>
+    <section id="product" aria-labelledby="product-title">
+      <h2 id="product-title">Product · 商品贴纸</h2>
+      <div class="sticker-grid">
+        <div class="sticker-card"><h3>Large · Brand</h3><div class="vitamin-preview-example"><vitamin-sticker type="product" size="large" color="brand" text="标签"></vitamin-sticker><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-sticker type=&quot;product&quot; size=&quot;large&quot; color=&quot;brand&quot; text=&quot;标签&quot;&gt;&lt;/vitamin-sticker&gt;</code></pre></div></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

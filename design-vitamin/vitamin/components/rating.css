@@ -1,0 +1,29 @@
+:where(body.vitamin-rating-preview-page *, .vitamin-rating, .vitamin-rating *, .vitamin-rating-display, .vitamin-rating-display *) { box-sizing: border-box; }
+body.vitamin-rating-preview-page { margin: var(--vitamin-padding-4xs); min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-en); font-synthesis: none; }
+.vitamin-rating-preview { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-2xl); }
+.vitamin-rating { display: inline-flex; align-items: center; gap: var(--vitamin-padding-2xs); }
+.vitamin-rating[data-size="large"][data-row="single"] { gap: 6px; }
+.vitamin-rating__star { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.vitamin-rating__button { display: inline-flex; flex-direction: column; align-items: center; border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; }
+.vitamin-rating__button:disabled { cursor: not-allowed; opacity: .38; }
+.vitamin-rating__button:focus-visible { outline: 2px solid var(--vitamin-content-brand); outline-offset: 2px; }
+.vitamin-rating:not([data-row="double"]) .vitamin-rating__button span,
+.vitamin-rating[data-row="starsOnly"] .vitamin-rating__result,
+.vitamin-rating[data-row="double"] .vitamin-rating__result { display: none; }
+.vitamin-rating[data-row="double"]:not([data-rating="0"]) .vitamin-rating__button[aria-pressed="false"] span { visibility: hidden; }
+.vitamin-rating[data-size="medium"] .vitamin-rating__star { width: 20px; height: 20px; flex-basis: 20px; }
+.vitamin-rating[source-layout][data-row="single"] { gap: 8px; }
+.vitamin-rating[source-layout][data-row="single"][data-size="medium"] { gap: 16px; }
+.vitamin-rating[source-layout] .vitamin-rating__star { width: 32px; height: 32px; flex-basis: 32px; }
+.vitamin-rating[source-layout][data-row="single"][data-size="medium"] .vitamin-rating__star { width: 24px; height: 24px; flex-basis: 24px; }
+.vitamin-rating[source-layout][data-row="single"] .vitamin-rating__result { margin-left: -4px; color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-body-small-regular); letter-spacing: 0; white-space: nowrap; }
+.vitamin-rating[source-layout][data-row="single"][data-size="medium"] .vitamin-rating__result { margin-left: -8px; }
+.vitamin-rating[source-layout][data-row="double"] { box-sizing: border-box; width: 269px; min-height: 49px; padding: 0 4px 0 9px; gap: 24px; align-items: flex-start; }
+.vitamin-rating[source-layout][data-row="double"] .vitamin-rating__button { flex: 0 0 32px; width: 32px; }
+.vitamin-rating[source-layout][data-row="double"] .vitamin-rating__button span { margin-top: 2px; color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-small); letter-spacing: 0; white-space: nowrap; }
+.vitamin-rating[source-layout][data-row="double"] .vitamin-rating__button[aria-pressed="true"] span { color: var(--vitamin-content-neutral); }
+.vitamin-rating-display { display: inline-flex; align-items: center; gap: var(--vitamin-padding-3xs); }
+.vitamin-rating-display img { width: 24px; height: 24px; }
+.vitamin-rating-display[data-size="medium"] img { width: 20px; height: 20px; }
+.vitamin-rating-display[data-size="small"] img { width: 16px; height: 16px; }
+.vitamin-rating-preview__caption { margin: var(--vitamin-padding-4xs); color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); }

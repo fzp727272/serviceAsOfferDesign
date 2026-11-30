@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Collapse</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="collapse.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <style>body{margin:var(--vitamin-padding-4xs);padding:var(--vitamin-padding-l);font:var(--vitamin-type-cn-body-small-regular);background:var(--vitamin-background-alternative)}main{display:grid;gap:var(--vitamin-padding-l)}</style>
+  <script src="collapse.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <h1>Collapse 折叠分组</h1>
+  <main>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-collapse type="tag" arrow-position="right" title="运动项目">
+        <summary>
+          <span class="vitamin-collapse__title" slot="title">运动项目</span>
+          <span class="vitamin-collapse__action">
+            <span class="vitamin-collapse__when-closed">展开<img class="vitamin-collapse__chevron" src="icons/collapse-chevron-down.svg" alt=""></span>
+            <span class="vitamin-collapse__when-open">收起<img class="vitamin-collapse__chevron" src="icons/collapse-chevron-up.svg" alt=""></span>
+          </span>
+        </summary>
+        <div class="vitamin-collapse__tags"><span class="vitamin-collapse__tag">跑步</span><span class="vitamin-collapse__tag">徒步</span></div>
+      </vitamin-collapse>
+    </template></div>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-collapse type="custom" arrow-position="left" title="配送说明" open>
+        <summary>
+          <span class="vitamin-collapse__chevron-closed"><img class="vitamin-collapse__chevron" src="icons/collapse-chevron-down-small.svg" alt=""></span>
+          <span class="vitamin-collapse__chevron-open"><img class="vitamin-collapse__chevron" src="icons/collapse-chevron-up-small.svg" alt=""></span>
+          <span class="vitamin-collapse__title">配送说明</span>
+        </summary>
+        <div class="vitamin-collapse__custom">自定义配送内容。</div>
+      </vitamin-collapse>
+    </template></div>
+  </main>
+</body>
+</html>

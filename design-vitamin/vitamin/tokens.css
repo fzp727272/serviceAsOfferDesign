@@ -1,0 +1,137 @@
+/* Vitamin C 文件本地变量和样式快照（2026-11-11）；来源与模式见 references/tokens.md。 */
+:root {
+  /* color / Vitamin C */
+  --vitamin-content-neutral: #101010;
+  --vitamin-content-quiet: #616161;
+  --vitamin-content-tertiary: #949494;
+  --vitamin-content-inverse: #ffffff;
+  --vitamin-content-brand: #3643ba;
+  --vitamin-content-on-brand: #7affa6;
+  --vitamin-content-on-brand-neutral: #ffffff;
+  --vitamin-content-on-brand-quiet: #e1e3f5;
+  --vitamin-content-on-media: #7affa6;
+  --vitamin-content-on-media-neutral: #ffffff;
+  --vitamin-content-on-gray-background: #ededed;
+  --vitamin-container-brand: #3643ba;
+  --vitamin-container-neutral: #ffffff;
+  --vitamin-container-quiet: #f5f4f5;
+  --vitamin-container-catchy: #101010;
+  --vitamin-container-gray: #ededed;
+  --vitamin-container-overlay: rgba(16, 16, 16, 0.6);
+  --vitamin-container-commercial-catchy: #ffcd4e;
+  --vitamin-container-commercial-neutral: #e1e3f5;
+  --vitamin-container-commercial-neutral-light: #f0f1ff;
+  --vitamin-background-main: #ffffff;
+  --vitamin-background-alternative: #f8f8f8;
+  --vitamin-border-brand: #3643ba;
+  --vitamin-border-neutral: #949494;
+  --vitamin-border-catchy: #101010;
+  --vitamin-border-quiet: #e1e0df;
+  --vitamin-border-inverse: #ffffff;
+  --vitamin-border-light: #ededed;
+  --vitamin-status-negative: #d70321;
+  --vitamin-status-warning: #db6900;
+  --vitamin-status-positive: #149b65;
+  --vitamin-status-info: #3643ba;
+
+  /* padding：外部引用链的当前解析快照，单位 px。 */
+  --vitamin-padding-4xs: 0px;
+  --vitamin-padding-3xs: 2px;
+  --vitamin-padding-2xs: 4px;
+  --vitamin-padding-xs: 8px;
+  --vitamin-padding-s: 12px;
+  --vitamin-padding-m: 16px;
+  --vitamin-padding-l: 20px;
+  --vitamin-padding-xl: 24px;
+  --vitamin-padding-2xl: 32px;
+  --vitamin-padding-3xl: 40px;
+  --vitamin-padding-4xl: 48px;
+  --vitamin-padding-5xl: 64px;
+  --vitamin-padding-6xl: 80px;
+  --vitamin-padding-7xl: 96px;
+  --vitamin-padding-8xl: 128px;
+  --vitamin-padding-9xl: 160px;
+
+  /* 本地 border-radius；Button 上游变量单独保留。 */
+  --vitamin-radius-regular: 0px;
+  --vitamin-radius-round: 999px;
+  --vitamin-spacing-2xs: 4px;
+  --vitamin-spacing-xs: 8px;
+  --vitamin-spacing-s: 12px;
+  --vitamin-spacing-m: 16px;
+  --vitamin-spacing-l: 20px;
+  --vitamin-spacing-xl: 24px;
+  --vitamin-radius-main: 0px;
+  --vitamin-radius-full: 999px;
+
+  /* 字体 fallback 是工程补充；目标环境应提供授权字体。 */
+  --vitamin-font-cn: "Source Han Sans CN", "PingFang SC", sans-serif;
+  --vitamin-font-en: "Decathlon Text", sans-serif;
+  --vitamin-font-en-display: "Decathlon Display", sans-serif;
+  --vitamin-font-weight-medium: 500;
+  --vitamin-font-body-small-size: 14px;
+  --vitamin-font-body-small-line-height: 20px;
+  --vitamin-font-auxiliary-medium-size: 12px;
+  --vitamin-font-auxiliary-medium-line-height: 18px;
+
+  /* 文字样式映射为 font shorthand；字距及 Link 装饰须另行应用。 */
+  --vitamin-type-letter-spacing: 0.5px;
+  --vitamin-type-link-decoration: underline;
+  --vitamin-type-cn-title-extral-large: 700 32px/48px var(--vitamin-font-cn);
+  --vitamin-type-cn-title-large: 700 28px/42px var(--vitamin-font-cn);
+  --vitamin-type-cn-title-medium: 700 24px/36px var(--vitamin-font-cn);
+  --vitamin-type-cn-title-small-bold: 700 20px/30px var(--vitamin-font-cn);
+  --vitamin-type-cn-title-small-medium: 500 20px/30px var(--vitamin-font-cn);
+  --vitamin-type-cn-title-small-regular: 400 20px/30px var(--vitamin-font-cn);
+  --vitamin-type-cn-body-large-bold: 700 18px/26px var(--vitamin-font-cn);
+  --vitamin-type-cn-body-large-regular: 400 18px/26px var(--vitamin-font-cn);
+  --vitamin-type-cn-body-medium-bold: 700 16px/24px var(--vitamin-font-cn);
+  --vitamin-type-cn-body-medium-medium: 500 16px/24px var(--vitamin-font-cn);
+  --vitamin-type-cn-body-medium-regular: 400 16px/24px var(--vitamin-font-cn);
+  --vitamin-type-cn-body-small-bold: 700 14px/20px var(--vitamin-font-cn);
+  --vitamin-type-cn-body-small-medium: 500 14px/20px var(--vitamin-font-cn);
+  --vitamin-type-cn-body-small-regular: 400 14px/20px var(--vitamin-font-cn);
+  --vitamin-type-cn-auxiliary-medium-bold: 700 12px/18px var(--vitamin-font-cn);
+  --vitamin-type-cn-auxiliary-medium-medium: 500 12px/18px var(--vitamin-font-cn);
+  --vitamin-type-cn-auxiliary-medium-regular: 400 12px/18px var(--vitamin-font-cn);
+  --vitamin-type-cn-auxiliary-small: 400 10px/14px var(--vitamin-font-cn);
+  --vitamin-type-cn-auxiliary-small2: 400 10px/10px var(--vitamin-font-cn);
+  --vitamin-type-cn-link-large-medium: 500 14px/20px var(--vitamin-font-cn);
+  --vitamin-type-cn-link-large-regular: 400 14px/20px var(--vitamin-font-cn);
+  --vitamin-type-cn-link-medium-medium: 500 12px/18px var(--vitamin-font-cn);
+  --vitamin-type-cn-link-medium-regular: 400 12px/18px var(--vitamin-font-cn);
+  --vitamin-type-cn-link-small-medium: 500 10px/14px var(--vitamin-font-cn);
+  --vitamin-type-cn-link-small-regular: 400 10px/14px var(--vitamin-font-cn);
+
+  --vitamin-type-en-title-extral-large: 600 32px/48px var(--vitamin-font-en-display);
+  --vitamin-type-en-title-large: 600 28px/42px var(--vitamin-font-en-display);
+  --vitamin-type-en-title-medium: 600 24px/36px var(--vitamin-font-en-display);
+  --vitamin-type-en-title-small-bold: 600 20px/30px var(--vitamin-font-en-display);
+  --vitamin-type-en-title-small-medium: 500 20px/30px var(--vitamin-font-en-display);
+  --vitamin-type-en-title-small-regular: 400 20px/30px var(--vitamin-font-en-display);
+  --vitamin-type-en-body-large-bold: 600 18px/26px var(--vitamin-font-en);
+  --vitamin-type-en-body-large-regular: 400 18px/26px var(--vitamin-font-en);
+  --vitamin-type-en-body-medium-bold: 600 16px/24px var(--vitamin-font-en);
+  --vitamin-type-en-body-medium-medium: 500 16px/24px var(--vitamin-font-en);
+  --vitamin-type-en-body-medium-regular: 400 16px/24px var(--vitamin-font-en);
+  --vitamin-type-en-body-small-bold: 600 14px/20px var(--vitamin-font-en);
+  --vitamin-type-en-body-small-medium: 500 14px/20px var(--vitamin-font-en);
+  --vitamin-type-en-body-small-regular: 400 14px/20px var(--vitamin-font-en);
+  --vitamin-type-en-auxiliary-medium-bold: 600 12px/18px var(--vitamin-font-en);
+  --vitamin-type-en-auxiliary-medium-medium: 500 12px/18px var(--vitamin-font-en);
+  --vitamin-type-en-auxiliary-medium-regular: 400 12px/18px var(--vitamin-font-en);
+  --vitamin-type-en-auxiliary-small-bold: 600 10px/14px var(--vitamin-font-en);
+  --vitamin-type-en-auxiliary-small-regular: 400 10px/14px var(--vitamin-font-en);
+  --vitamin-type-en-num-extral-large: 600 24px/24px var(--vitamin-font-en-display);
+  --vitamin-type-en-num-large: 600 16px/16px var(--vitamin-font-en-display);
+  --vitamin-type-en-num-medium-bold: 600 14px/14px var(--vitamin-font-en-display);
+  --vitamin-type-en-num-medium-regular: 400 14px/14px var(--vitamin-font-en);
+  --vitamin-type-en-num-small-bold: 600 12px/12px var(--vitamin-font-en-display);
+  --vitamin-type-en-num-small-regular: 400 12px/12px var(--vitamin-font-en);
+  --vitamin-type-en-num-extral-small-bold: 600 10px/10px var(--vitamin-font-en-display);
+  --vitamin-type-en-num-extral-small-regular: 400 10px/10px var(--vitamin-font-en);
+
+  /*  Shadow。 */
+  --vitamin-shadow: 0 12px 12px 0 rgba(16, 16, 16, 0.04);
+}
+

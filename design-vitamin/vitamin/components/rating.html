@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Rating</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="rating.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="rating.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>评分属性</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-rating rate="3" size="large" row="single" show-result allow-clear></vitamin-rating></p>
+      <p><vitamin-rating default-value="2" size="medium" row="starsOnly" disabled></vitamin-rating></p>
+      <p><vitamin-rating source-layout row="double" show-result star-span="4px" text-width="48px"></vitamin-rating></p>
+    </template></div>
+    <h2>评分文字列表</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-rating id="custom-rating" row="double" show-result></vitamin-rating>
+    </template>
+      <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>document.querySelector('#custom-rating').rateList = ['差', '一般', '好'];</code></pre></div>
+    </div>
+    <h2>评分摘要</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-rating-display size="large">4.8</vitamin-rating-display></p>
+      <p><vitamin-rating-display size="medium">4.8</vitamin-rating-display></p>
+      <p><vitamin-rating-display size="small">4.8</vitamin-rating-display></p>
+    </template></div>
+  </main>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      document.querySelector('#custom-rating').rateList = ['差', '一般', '好'];
+    });
+  </script>
+</body>
+</html>

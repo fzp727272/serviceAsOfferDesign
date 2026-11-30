@@ -1,0 +1,10 @@
+:where(body.vitamin-overlay-preview-page *, .vitamin-overlay, .vitamin-overlay *) { box-sizing: border-box; }
+body.vitamin-overlay-preview-page { margin: 0; min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); font-synthesis: none; }
+.vitamin-overlay-preview { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-2xl); }
+.vitamin-overlay-preview__surface { width: 80px; height: 90px; background: var(--vitamin-container-neutral); }
+.vitamin-overlay { width: 100%; height: 100%; background: var(--vitamin-container-overlay); opacity: 0.2; }
+.vitamin-overlay--interactive { inset: 0; width: auto; height: auto; display: flex; align-items: center; justify-content: center; background: transparent; opacity: 1; }
+.vitamin-overlay--interactive::before { position: absolute; inset: 0; background: var(--vitamin-container-overlay); opacity: 0.2; content: ""; pointer-events: none; }
+.vitamin-overlay__content { position: relative; max-width: 100%; max-height: 100%; overflow: auto; }
+.vitamin-overlay--interactive[hidden] { display: none; }
+.vitamin-overlay-preview__caption { margin: 0; color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); letter-spacing: var(--vitamin-type-letter-spacing); text-align: center; }

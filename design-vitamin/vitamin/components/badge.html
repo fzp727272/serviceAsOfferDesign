@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Badge</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="badge.css">
+  <style>body{margin:var(--vitamin-padding-4xs);padding:var(--vitamin-padding-xl);font:var(--vitamin-type-cn-body-small-regular)}.vitamin-badge-examples{display:flex;flex-wrap:wrap;gap:var(--vitamin-padding-2xl)}.vitamin-badge-sample{display:flex;min-width:100px;align-items:center;gap:var(--vitamin-padding-s)}</style>
+  <script src="badge.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main class="vitamin-badge-examples" aria-label="Badge representative variants">
+    <div class="vitamin-badge-sample"><div class="vitamin-preview-example"><vitamin-badge type="count" variant="count-1-9" count="9" label="Badge count example: 9"></vitamin-badge><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-badge
+  type=&quot;count&quot;
+  variant=&quot;count-1-9&quot;
+  count=&quot;9&quot;
+  label=&quot;Badge count example: 9&quot;
+&gt;&lt;/vitamin-badge&gt;</code></pre></div></div></div>
+    <div class="vitamin-badge-sample"><div class="vitamin-preview-example"><vitamin-badge type="count" variant="count-10-99" count="99" label="Badge count example: 99"></vitamin-badge><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-badge
+  type=&quot;count&quot;
+  variant=&quot;count-10-99&quot;
+  count=&quot;99&quot;
+  label=&quot;Badge count example: 99&quot;
+&gt;&lt;/vitamin-badge&gt;</code></pre></div></div></div>
+    <div class="vitamin-badge-sample"><div class="vitamin-preview-example"><vitamin-badge type="count" variant="count-over-99" count="99+" label="Badge count example: more than 99"></vitamin-badge><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-badge
+  type=&quot;count&quot;
+  variant=&quot;count-over-99&quot;
+  count=&quot;99+&quot;
+  label=&quot;Badge count example: more than 99&quot;
+&gt;&lt;/vitamin-badge&gt;</code></pre></div></div></div>
+    <div class="vitamin-badge-sample"><div class="vitamin-preview-example"><vitamin-badge type="dot" color="red"></vitamin-badge><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-badge type=&quot;dot&quot; color=&quot;red&quot;&gt;&lt;/vitamin-badge&gt;</code></pre></div></div></div>
+    <div class="vitamin-badge-sample"><div class="vitamin-preview-example"><vitamin-badge type="dot" color="blue"></vitamin-badge><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-badge type=&quot;dot&quot; color=&quot;blue&quot;&gt;&lt;/vitamin-badge&gt;</code></pre></div></div></div>
+    <div class="vitamin-badge-sample"><div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-badge text="120" aria-label="120 条消息"></vitamin-badge>
+    </template></div></div>
+  </main>
+</body>
+</html>
