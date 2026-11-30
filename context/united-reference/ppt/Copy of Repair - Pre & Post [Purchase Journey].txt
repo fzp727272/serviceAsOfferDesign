@@ -1,0 +1,1537 @@
+E-Commerce | NBM| Repair
+Repair - Pre & Post Purchase Journey
+UX Research Share-out
+Oct ‘26
+
+Context
+01
+Research objectives & approach
+
+02
+Journey & Key insights
+
+03
+Next steps
+04
+Q&A
+05
+Summary
+
+Vanessa
+PM
+NBMC
+Lucia
+UXR
+UF
+Clement
+PD 
+NBMC
+Busra
+GPM
+DECIDE
+NBMC Team
+
+Context
+01
+Click on the image placeholder to upload picture.
+Find this template when you click in the arrow near the + to add a slide
+
+For Decathlon, Repair is more than a service: it’s a primary reason customers choose us over the competition. It acts as a key enabler for other business models and guarantees the ultimate durability of our products.
+We help you do it yourself: Empowering user autonomy through accessible spare parts and DIY guidance.
+We maintain your products: Extending the lifespan of gear, whether bought, rented, or leased.
+We repair your products: Providing reliable services with our extended network of certified experts.
+We refurbish & certify:  Restoring value to meet Decathlon's quality standards for Second Life.
+Higher Customer Lifetime Value (CLTV): Repair customers demonstrate superior lifetime spend and retention.
+Durable Reassurance: Differentiates Decathlon by guaranteeing long-term support for durable sports goods.
+Store Footfall & Basket Lift:  Generates frequent store visits, driving incremental cross-category sales.
+
+Long-Term Equipment Trust: Positions Decathlon ahead of competitors as the trusted lifelong gear partner.
+Challenges
+Omni-CX: How do we provide the best Omni-channel experience to our customers (understanding, finding, booking, and advocating in just one click)?
+DIY Empowerment: How do we enable our customers to be our primary "technicians" by making DIY easier and more accessible?
+AI Integration: How do we leverage AI capabilities to improve our TX (Teammate Experience), CX, and daily operations (diagnostics, admin tasks)?
+Vanessa
+Value & Business Impact
+Repair value proposition
+Repair has two main aims in Decathlon: 
+Value Driver
+It provides reassurance to customers investing in durable goods, creating a unique value proposition that differentiates Decathlon through long-term product support.
+it acts as a powerful loyalty engine: Repair customers demonstrate a higher CLTv, visit stores more frequently (generating additional sales), and trust Decathlon over other retailers for their long-term equipment needs
+
+Operational Enabler
+It sustains the entire circular loop (Second Life, Rental)
+Fulfills our legal warranty obligations.
+
+Repair is not profitable on its own, but it is essential for Decathlon’s global profitability.
+Without it, warranty costs would increase (replacing vs. repairing).Furthermore, it acts as a powerful loyalty engine:
+Repair customers demonstrate a x higher CLTv, visit stores more frequently (generating additional sales), and trust Decathlon over other retailers for their long-term equipment needs
+
+Strategic performance note: 
+While Spare Parts is not a circular business model, it is a critical circular strategy. Promoting Spare Parts is financially efficient as it empowers user autonomy and reduces workshop dependency ("Repair it yourself").
+However, our core focus remains on Customer Satisfaction: providing the right solution, whether autonomous (spare parts) or assisted (workshop) based on the customer's specific need.
+
+Pop quiz  💭😎💭
+Vanessa
+
+A
+15%
+B
+23%
+C
+49%
+D
+58%
+Q. REVAMP YTD
+What percentage of our circularity online GMV is directly driven by the Repair ecosystem (spare parts)?
+
+
+Vanessa
+
+Q. REVAMP YTD
+What percentage of our circularity online GMV is directly driven by the Repair ecosystem (spare parts)?
+
+
+A
+15%
+B
+23%
+C
+49%
+D
+58%
+Vanessa
+It’s 49%. Repair isn’t a niche service, it powers half of our total business. So, Fixing friction in spare parts and fitment isn’t just a UX tweak, it directly protects our core revenue.
+Let's see where we should focus to drive that growth.
+
+Research objectives & approach
+
+02
+Click on the image placeholder to upload picture.
+Find this template when you click in the arrow near the + to add a slide
+Lucia
+
+Post
+Purchase
+Research framework
+Pre
+Purchase
+1 Phase:
+Do users consider repairability and spare parts when deciding to buy a bike?
+2 Phases
+
+
+
+
+
+Research framework
+Pre
+Purchase
+2 Phase:
+Post
+Purchase
+How users handle real-world repair scenarios, including:
+Fixing broken parts and routine maintenance
+Finding compatible spare parts online
+Deciding between DIY vs. professional servicing (video tutorials, tool requirements, workshop booking etc.)
+
+2 Phases
+
+
+
+
+
+Research objectives &
+set up
+
+02
+
+Post
+Purchase
+Pre purchase journey context - Why we are doing that? 
+Pre
+Purchase
+To discover how upfront repair and maintenance information acts as a “safety net” that builds trust, reduces anxiety, and drives the user's decision to purchase a bike.
+
+Our goal is to understand exactly how repair visibility acts as a conversion driver
+
+Warranty
+Spare part availability
+Workshop services
+…
+
+
+Is upfront repair information an enabler or a deciding factor for users when choosing a product online?
+Does knowing a product is easily repairable increase a user's willingness to pay a premium or choose Decathlon over competitors?
+01 · Information
+Information Availability:
+02. · Details
+
+Discovery & Expectations:
+03 · Value
+
+Perception of Value:
+Research questions - What we want to discover? 
+
+What specific repair information (e.g., spare part availability, warranty details, DIY video or difficulty …) do users expect to find on the PLP / PDP/ before buying?
+
+Product category & Countries
+
+Research focus 
+
+The core markets: 
+
+FR, ES: represent the highest commercial volume
+
+Secondary markets: 
+
+DE, NL to “mix similar behavior” from previous context
+Cycling is our absolute top category: 
+47% of all products that get repaired
+31,1% of all products that receive maintenance.<
+Quantitative data from the M&R Discovery
+Quantitative data -Databricks
+
+Qualitative Interviews
+Methodology - How?
+1.Retrospective Journey Mapping:
+Reconstruct the user's exact buying path to uncover trust triggers and maintenance anxieties
+2. Competitor Benchmarking:
+Observe how users evaluate repairability, warranties, and spare parts across different brands.
+Canyon
+BMC
+Decathlon
+3. Co-Creation & Prioritization:
+Users rank repair data (like parts availability and workshop costs) to reveal what ultimately drives their purchase intent
+
+Component 1 (Interview & Browsing):
+Component 2 (Co-Creation):
+1
+2
+3
+1
+2
+3
+
+Participants
+Interview setup
+
+See Interview
+Recent Experience: Purchased adult bike within the last 3 to 6 months
+Digital Intent: Purchased online OR heavily researched online before buying in-store.
+Brand Mix: 50% Decathlon Buyers | 50% Competitor Buyers (e.g., Canyon, Cube, Trek).
+8 sessions x 75 minutes = 600 minutes min of direct user feedback
+
+Research
+Insights
+03
+Click on the image placeholder to upload picture.
+Find this template when you click in the arrow near the + to add a slide
+
+Step back … What we already know? 
+
+First impressions
+Speed dating
+30 chrome tabs
+Deep dive
+2-3 contenders
+The one
+Information sheets
+Features, specs, usage and care, etc.
+Card
+Price, photo,
+brand,  name, discount, and reviews.
+
+Above the fold
+Media gallery, colours, reviews, key words, size, materials. 
+Below the fold
+Shipping, warranty, returns, product, main feature. 
+LESS PRODUCT INFO
+
+More products
+MORE PRODUCT INFO
+
+Fewer products
+Shopping is 
+like dating
+From google or PLP users only see a product card. 
+
+There users would open many tabs as a sort of preselection.
+
+They then quickly check each tab (without going deep into each product).
+
+They keep track of the top ones for further exploration and quickly dismissed the others.
+
+First impressions
+Speed dating
+
+Deep dive
+
+The one
+Side sheets
+Card
+
+Above the fold
+Below the fold
+High-stake purchases may require a deeper dive
+MAIN INFO FOR HIGH STAKES
+Several key features
+Several reviews
+Durability
+Warranty and return
+Testing (e.g. climbing rope)
+Social media and influencers
+
+Pre-purchase research
+
+New insights:
+Deep Dive
+
+What is "Durability" to our users?
+
+It isn’t just strong materials it is a psychological safety net that guarantees a hassle-free, expert-crafted investment.
+
+Freedom from "Day-to-Day" disruption
+Users associate durability directly with uninterrupted daily life.
+
+The Ultimate "Proof of expertise"
+Users don't have the technical skills to evaluate specification perfectly (eg. carbon versus aluminum), so they rely on durability claims as proof of brand expertise.
+
+
+Warranties are the "Tangible measure" of durability
+Because users cannot physically touch the bike to test its strength online, they use the warranty as the literal measurement of durability.
+
+
+The 4 dimensions of durability
+E-Bikes: The Battery is the durability
+While mechanical bike buyers look at the frame or brakes, E-bike buyers view durability almost entirely through the lens of the battery.
+
+
+
+Generic warranties are perceived as bare-minimum legalities, while highly visible, detailed coverage breakdowns act as a powerful pre-purchase proof of quality that actively neutralizes buyer anxiety
+The Warranty as a Pre-Purchase proof of quality
+
+When a warranty is reduced to a generic "2-year standard" badge, users stop seeing it as a promise of quality and start treating it as a bare-minimum legal requirement.
+
+USERS treat extended, transparent coverage (e.g., 6 years vs. 2 years) as "included insurance" that actively justifies higher prices and prevents them from buying from generalist retailers
+
+
+Number of users impacted: 8 out of 8 users explicitly utilized warranty information to feel secure before purchasing, and at least 4 users explicitly complained that standard, summarized warranty badges lacked the necessary detail to reduce their purchase anxiety.
+
+
+Opportunity Framing
+How could we highlight the product's durability?
+HMW 01
+verified
+Warranty proof of durability
+How might we transform the warranty from a vague post-purchase legal policy into a highly visible, prominent "proof of durability" during the pre-purchase phase?
+HMW 02
+fact_check
+Transparent coverage breakdown
+How might we display Decathlon's extra repair value-adds (Eg. spare parts availability, local store workshop support, and assembly guides…) to actively boost buying confidence?
+
+
+
+The Strategic Implication
+Who users are expecting to see repair information during their bike purchase? 
+
+TOP TIER
+Baseline Filters
+Title, Price, Photos, Colors, Reviews…
+Must be instantly clear to keep the user from leaving.
+
+Every single user placed these in their most important group.
+
+The Pre-Purchase Reality: Deal-Breakers vs. Deal-Makers
+
+Following our understanding of what durability means to our users, we need to look at how that translates to the actual screen.During our co-creation sessions, a fascinating narrative flip occurred.When users first land on a product page, baseline elements like price, photos, and sizes act strictly as a filter.We call these the 'Deal-Breakers.' However, these basics do not drive the final purchase.When we forced users to pick elements that actually boosted their buying confidence, 6 out of 8 shifted to post-purchase features: repair services, Product assembly,  warranties, and sometimes video tutorials.These 'Deal-Makers' act as the ultimate safety net, answering the user's subconscious anxiety and pushing them to click 'Add to Cart' but just if we place it in the right moment. 
+
+The Strategic Implication
+Three distinct psychological layers to match the user's decision-making flow:
+TOP TIER
+Baseline Filters
+Title, Price, Photos, Colors, Reviews…
+Must be instantly clear to keep the user from leaving.
+MIDDLE TIER
+The Hero Features
+Video Tutorials, In-store Workshop services & Assembly
+The prominent "Deal-Makers" that prove immediate brand support
+
+The Strategic Implication
+Three distinct psychological layers to match the user's decision-making flow:
+MIDDLE TIER
+The Hero Features
+Video Tutorials, In-store Workshop services & Assembly
+The prominent "Deal-Makers" that prove immediate brand support
+Heavily prioritized “Repair workshop services” in his mental model:to ensure he has a fallback expert... It answers the reactive side of ownership.
+Building a bike is a two-person job anyway.
+It's hard to do it on your own. You need someone holding this, and another one holding that... 
+Assembly
+Awareness for in-store workshop 
+“Integrating videos directly on the page saves me from scrolling through 100 YouTube videos and would heavily influence my decision, over another bike, which is slightly better, but does not come with this, honestly.”
+Video tutorials specifically for Durability
+
+Ambiguous “95% assembled” delivery claims trigger buyer panic, transforming the convenience of home delivery into a stressful chore unless neutralized by clear unboxing videos and fully assembled “Ready to Ride” options.
+5 out of 8 users (62.5%): Expressed explicit anxiety, frustration, or unexpected friction regarding how a home-delivered bike would be assembled.
+
+The Strategic Implication
+Three distinct psychological layers to match the user's decision-making flow:
+TOP TIER
+Baseline Filters
+Title, Price, Photos, Colors, Reviews…
+Must be instantly clear to keep the user from leaving.
+MIDDLE TIER
+The Hero Features
+Video Tutorials, In-store Workshop services & Assembly
+The prominent "Deal-Makers" that prove immediate brand support
+LOWER TIER
+The Silent Reassurers
+Maintenance, Booking system & Spare Parts
+Placed further down to silently guarantee a supported long-term lifecycle
+
+The Strategic Implication
+Three distinct psychological layers to match the user's decision-making flow:
+Since the bike is new, I don't need to prioritize spare parts today, it's something for later in the bike's life... Before buying, I don't have these questions, but I use this group to answer doubts after I own the bike
+Spare part confidence
+LOWER TIER
+The Silent Reassurers
+Maintenance, Booking system & Spare Parts
+Placed further down to silently guarantee a supported long-term lifecycle
+Schedule a time, an appointment to repair and fix your bike, so … It shows that the website experts know the bike and will be able to help with any issues... Boosts confidence to know I can maintain the full life of the bike with the exact same provider.
+Simply knowing they are there, safely tucked below the fold, proves that the bike's long-term lifecycle is fully supported, reinforcing passive trust in Decathlon.
+
+
+Because users are buying a brand-new bike, they do not expect it to break immediately, so spare parts are not their top priority on day one.
+
+However, explicitly seeing that parts are available acts as a crucial trust signal.
+Since the bike is new, I don't need to prioritize spare parts today, it's something for later in the bike's life... Before buying, I don't have these questions, but I use this group to answer doubts after I own the bike
+
+When buying high-ticket items online, users fear being left stranded if something goes wrong. 
+
+Workshops placed lower down act as a silent safety net building trust without cluttering checkout.
+Promoting our physical store workshops acts as a massive offline safety net. Users don't need to book an appointment right then, but knowing they aren't dependent on their own skills and have a local expert available provides immense peace of mind.
+
+
+Burying high value services (eg. lifetime warranties, workshop support, and spare parts) under vague labels like “Usage & Care” leads users to scroll past our most critical trust-building advantages
+5 out of 8 users scrolled past it without clicking
+Usage & care panel
+
+Opportunity Framing
+
+How could we highlight the product's durability?
+HMW 01
+verified
+Warranty proof of durability
+How might we transform the warranty from a vague post-purchase legal policy into a highly visible, prominent "proof of durability" during the pre-purchase phase?
+HMW 02
+fact_check
+Transparent coverage breakdown
+How might we display Decathlon's extra repair value-adds (Eg. spare parts availability, local store workshop support, and assembly guides…) to actively boost buying confidence?
+
+MIDDLE TIER
+The Hero Features
+Video Tutorials, In-store Workshop services & Assembly
+The prominent "Deal-Makers" that prove immediate brand support
+
+Opportunity Framing
+
+How could we highlight the product's durability?
+HMW 02
+fact_check
+Transparent coverage breakdown
+How might we display Decathlon's extra repair value-adds (Eg. spare parts availability, local store workshop support, and assembly guides…) to actively boost buying confidence?
+
+MIDDLE TIER
+The Hero Features
+Video Tutorials, In-store Workshop services & Assembly
+The prominent "Deal-Makers" that prove immediate brand support
+HMW 03
+fact_check
+Usage & care Visual impact 
+How might we rename & structure maintenance services within the “Usage & Care” section to naturally match the user's decision-making flow?
+
+
+
+LOWER TIER
+The Silent Reassurers
+Maintenance, Booking system & Spare Parts
+Placed further down to silently guarantee a supported long-term lifecycle
+HMW 01
+verified
+Warranty proof of durability
+How might we transform the warranty from a vague post-purchase legal policy into a highly visible, prominent "proof of durability" during the pre-purchase phase?
+
+Executive Summary - BIKE Pre-Purchase Journey
+Information Availability & Expectations
+1
+2
+Deal-Makers (Deciders)
+Warranties & Assembly Videos
+Directly close the high-ticket bike sale by eliminating purchase and assembly anxiety upfront.
+Enablers (Trust Anchors)
+Spare Parts & Workshop Booking
+Prove long-term bike longevity and establish brand authority without cluttering the direct “buy box”
+
+Next steps
+
+Next steps
+Vanessa
+
+Opportunities - Next Steps
+HMW 02
+fact_check
+Transparent coverage breakdown
+How might we display Decathlon's extra repair value-adds (Eg. spare parts availability, local store workshop support, and assembly guides…) to actively boost buying confidence?
+
+MIDDLE TIER
+The Hero Features
+Video Tutorials, In-store Workshop services & Assembly
+The prominent "Deal-Makers" that prove immediate brand support
+HMW 03
+fact_check
+Usage & care Visual impact 
+How might we rename & structure maintenance services within the “Usage & Care” section to naturally match the user's decision-making flow?
+
+
+
+LOWER TIER
+The Silent Reassurers
+Maintenance, Booking system & Spare Parts
+Placed further down to silently guarantee a supported long-term lifecycle
+HMW 01
+verified
+Warranty proof of durability
+How might we transform the warranty from a vague post-purchase legal policy into a highly visible, prominent "proof of durability" during the pre-purchase phase?
+Solution
+
+5 min break
+
+Context
+Post - purchase Journey 
+Pre
+Purchase
+Post
+Purchase
+
+Post-Purchase journey context - Why we are doing that? 
+Pre
+Purchase
+To map the behavioral flow and mental models of cyclists when a bike breaks down or requires maintenance, and to identify how digital tools can guide them smoothly from diagnosis to a completed repair.
+
+Our goal is to understand exactly how repair touchpoints drive user autonomy, fitment confidence, and long-term retention
+Break-Fix & Diagnosis
+Spare Part Sourcing & Compatibility
+The "DIY vs. Expert" Decision Matrix
+Post
+Purchase
+
+Target
+Users setup - Who?
+
+Low
+Low
+Low
+the
+first timer
+the
+familiar
+Maintain & Repair Experience Discovery
+Details 
+Previous discovery defined repair DIY users
+
+Low
+Low
+Low
+the
+familiar
+Target
+Users setup
+
+the
+first timer
+Maintain & Repair Experience Discovery
+Details 
+Previous discovery defined repair DIY users
+"If I had the information and a video, I'd try it. Knowledge is easy to learn, but it's more about accessibility"
+Repair confidence level
+Low
+High
+Owns specific tools
+Low
+High
+Search for information
+Low
+High
+Diagnostic importance
+Low
+High
+
+Target
+the
+first timer
+Users setup
+
+Maintain & Repair Experience Discovery
+Details 
+Previous discovery defined repair DIY users
+the
+familiar
+"Changing the inner tube was intuitive for me, I've been doing it since I was a kid"
+
+Repair confidence level
+Low
+High
+Owns specific tools
+Low
+High
+Search for information
+Low
+High
+Diagnostic importance
+Low
+High
+
+Research questions - What we want to discover? 
+
+
+Fitment Proof: Verified visual cues securing checkout commitment.
+Off-Site Drops: Missing technical specs driving forum abandonment.
+02 · PURCHASE CONFIDENCE
+Search & Compatibility
+Trade-Off Drivers: Tooling costs, time, and safety risk barriers.
+DIY Guidance: Micro-video checklists enabling autonomous repair.
+03 · REPAIR ROUTING
+DIY vs. Workshop Matrix
+Entry Points: Initial search routing across external platforms.
+Plain Language: Acoustic symptom discovery bypassing technical terms.
+01 · THE TRIGGER
+Break-Fix & Diagnosis
+Seamless Bailout: Frictionless transition from failed DIY to workshop.
+04 · OMNICHANNEL
+Handover & Retention
+
+Methodology - How we have done it?
+
+Menu Navigation
+KANO SURVEY
+N = 204
+Feature Delight Mapping
+Quantified necessity vs. delighter attributes across global cycling markets (FR,ES,DE) .
+INTERVIEWS
+N = 8
+Market Discovery
+In-depth qualitative exploration across FR, DE, NL
+UN-MODERATED TEST
+N = 15
+Live Decathlon Testing
+Cross country (FR,ES,DE) analysis about searching for spare part, booking system and video tutorial.
+BEHAVIORAL & ANALYTICS
+Data
+Trafic & Conversion Mapping
+Analyzed entry touchpoints, landing pages, and conversion in Amplitude and sales data from Databricks
+BEHAVIORAL & ANALYTICS
+Mixed-methods
+
+Methodology - How we have done it?
+
+
+Mixed-methods
+INTERVIEWS
+N = 8
+Market Discovery
+In-depth qualitative exploration across FR, DE, NL
+UN-MODERATED TEST
+N = 15
+Live Decathlon Testing
+Cross country (FR,ES,DE) analysis about searching for spare part, booking system and video tutorial.
+Data
+Trafic & Conversion Mapping
+Analyzed entry touchpoints, landing pages, and conversion in Amplitude and sales data from Databricks
+KANO SURVEY
+N = 204
+Feature Delight Mapping
+Quantified necessity vs. delighter attributes across global cycling markets (FR,ES,DE) .
+BEHAVIORAL & ANALYTICS
+Retrospective Journey
+1
+Competitor Benchmarking:
+2
+Kano Prioritization
+3
+
+Methodology - How we have done it?
+
+
+Mixed-methods
+BEHAVIORAL & ANALYTICS
+Data
+Trafic & Conversion Mapping
+Analyzed entry touchpoints, landing pages, and conversion in Amplitude and sales data from Databricks
+N = 204
+Feature Delight Mapping
+Quantified necessity vs. delighter attributes across global cycling markets (FR,ES,DE) .
+INTERVIEWS
+N = 8
+Market Discovery
+In-depth qualitative exploration across FR, DE, NL
+UN-MODERATED TEST
+N = 15
+Live Decathlon Testing
+Cross country (FR,ES,DE) analysis about searching for spare part, booking system and video tutorial.
+
+Methodology - How we have done it?
+
+Mixed-methods
+KANO SURVEY
+N = 204
+Feature Delight Mapping
+Quantified necessity vs. delighter attributes across global cycling markets (FR,ES,DE) .
+BEHAVIORAL & ANALYTICS
+BEHAVIORAL & ANALYTICS
+Data
+Trafic & Conversion Mapping
+Analyzed entry touchpoints, landing pages, and conversion in Amplitude and sales data from Databricks
+INTERVIEWS
+N = 8
+Market Discovery
+In-depth qualitative exploration across FR, DE, NL
+UN-MODERATED TEST
+N = 15
+Live Decathlon Testing
+Cross country (FR,ES,DE) analysis about searching for spare part, booking system and video tutorial.
+
+How DIY users are buying “Spare parts” online?
+Repair Journey
+
+"I need to understand what is wrong with my bike and get diagnostic advice”
+I need to find the replacement parts compatible with my specific bike
+I need to confirm 100% fit, assess repair feasibility, and complete checkout.
+I need guidance while installing the part
+I search for advice online
+I find a different product options
+I select compatible spare parts and tools to repair
+I receive support while I repair my product
+Discover
+Search 
+Select &  buy
+Support
+Cycling Maintain & Repair Journey by yourself (DIY)
+
+
+
+
+I check online information about the problem that I have with my bike
+Discover phase: Problem Identification
+😰
+Off-site diagnostic reality
+I search for advice online
+Discover
+What users do:
+Physical sensory trigger:
+Breakdowns detected via noises, slipping chains, or worn pads.
+
+Retail catalog bypass:
+(0% start directly from concrete retail website) & bypass retail menus.
+
+Friction & Anxieties
+Lack of technical knowledge
+
+
+Stage 1: Discovery what we call the 'pre-store' moment.
+Cyclists do not follow scheduled maintenance calendars. They discover issues through sensory cues: hearing an alarming squeak, feeling a slipping chain, or seeing worn pads.
+The critical insight here is the external bypass: because riders lack engineering terms, 0% start by browsing our e-commerce.
+Instead, 57.1% type plain symptoms into Google, and 37.5% turn to AI tools or TikTok clips to diagnose the breakdown before ever reaching a store or website.
+
+
+Discover phase: Problem Identification
+Action
+53,3%
+Google: [Model] + [Symptom]
+8 out of 15 users from un-moderated test
+
+37,5%
+Start consulting AI
+& Videos tools
+3 out of 8 users from interviews
+Auto-diagnostic Anxiety
+
+Cyclists think in plain-language bike models and sensory symptoms, not in mechanical taxonomy. Misdiagnosing the problem means buying the wrong part and dealing with painful return shipping. 
+
+
+Discover phase: Opportunities
+HMW 01
+verified
+AI Search Visibility & GEO (Generative Engine Optimization)
+
+How might we structure our compatibility data so AI search engines cite Decathlon as the primary authority for bike diagnostic advice?
+
+HMW 02
+verified
+Symptom-Based Organic SEO (Google Search)
+
+How might we turn non-technical queries: like “squeaking brakes” into direct spare part recommendations?
+
+Cycling Maintain & Repair Journey by yourself (DIY): Search
+I find a different product options
+I select compatible spare parts and tools to repair
+I receive support while I repair my product
+Search 
+Select &  buy
+Support
+I search for advice online
+Discover
+"I need to understand what is wrong with my bike and get diagnostic advice”
+I need to find the replacement parts compatible with my specific bike
+I need to confirm 100% fit, assess repair feasibility, and complete checkout.
+I need guidance while installing the part
+
+
+
+
+“Compatophobia*" is the intense anxiety and fear of purchasing an incorrect spare part due to technical guesswork over millimeter dimensions, or unknown specs.
+73%
+Struggle to Diagnose
+High anxiety of ordering wrong components
+11 out of 15 users from un-moderated test
+
+100% 
+of interviewed cyclists reported experiencing this hesitation
+Psychological & Behavioral Principle
+*compatibility + phobia
+
+Video tutorials are not just post-purchase manuals, they act as pre-purchase conversion drivers, allowing DIY buyers to visually confirm their skills before committing to a purchase
+75%
+YouTube & Tiktok
+DIY shoppers spontaneously watch video tutorials
+11 out of 15 users from un-moderated test
+
+Psychological & Behavioral Principle
+“I need a short manual, a small video where the person is saying 'okay, now you have to remove this seat and place this one'... I need to see in my eyes how it works before I buy.”
+
+2. Search phase: Search for the correct product
+I check the manual guide of my sport product
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+Landing on  
+PLP
+Landing on  
+PDP
+24.0%
+22.3%
+😓
+Discover
+I search for advice online
+Discover
+What users do
+When user land on PLP: 
+Scanning upfront information (Eg. Product title, images,…).
+Search on filters “bike name filer”.
+I find a different product options
+Search 
+Search 
+Trust Indicator PDP. 
+An explicit "Guaranteed 100% Fit" badge positioned directly on the PDP Buy Box.
+Moving into the Search Phase, First, 70% of our spare part traffic lands directly from external search engines, 22.3% on Product Listing Pages and 24.0% on Product Detail Pages due to they come from google. let's look at how cyclists actually land on storefront from google and what happens when he arrive on PLP. 
+
+
+2. Search phase: Search for the correct product
+I check the manual guide of my sport product
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+Landing on  
+PLP
+Landing on  
+PDP
+24.0%
+22.3%
+😓
+Discover
+I search for advice online
+Discover
+I find a different product options
+Search 
+Search 
+What they expect
+Some clues about their “bike name”
+A dedicated "Bike Model" filter in the PLP sidebar or on the top of PLP to pre-filter catalog grids effectively
+
+2. Search phase: Search for the correct product
+I check the manual guide of my sport product
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+😓
+Friction & Anxieties
+No technical knowledge to know what fit their bikes
+Overwhelmed from huge volume of options 
+Landing on  
+PLP
+Landing on  
+PDP
+24.0%
+22.3%
+Discover
+I search for advice online
+Discover
+I find a different product options
+Search 
+Search 
+
+Search phase: Search for correct product
+I check the manual guide of my sport product
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+When forced to guess if a part fits, the purchase becomes a risk:
+Users abandon their cart and exit to Google, ChatGPT, or YouTube to verify the compatibility, destroying conversion and long-term trust.
+Consequence
+😓
+Landing on  
+PLP
+Landing on  
+PDP
+24.0%
+22.3%
+Discover
+I search for advice online
+Discover
+I find a different product options
+Search 
+Search 
+
+Badge in PDP
+36,3%
+Attractive
+Performance
+13,2%
+Compatibility Tool PLP
+42,2%
+21,6%
+Booking System
+30,4%
+13,2%
+Find brake pads for concrete bike - compatibility tool
+0/5
+1/5
+Find tutorials
+0/5
+1/5
+Must-be
+9,8%
+13,2%
+42,2%
+21,6%
+30,4%
+40,7%
+1/5
+2/15
+1/5 (3/5 partially)
+2/15
+Indifferent
+Find cleaning/ maintenance products
+4/5
+FR
+DE
+4/5
+Find brake pads
+ES
+5/5
+13/15
+Total
+Find booking system
+3/5
+5/5
+5/5
+13/15
+Un- moderated test Decathlon
+Find brake pads
+4/5
+4/5
+5/5
+13/15
+Navigate from menu to find:
+Detailed analysis
+
+I search for advice online
+Discover
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+I find a different product options
+Search 
+😓
+Search phase: Search for correct product
+Landing on  
+PLP
+Landing on  
+PDP
+24.0%
+22.3%
+Searching an exact bike model and getting apparel instead of spare parts triggers instant exit.Assuming the retailer lacks the part, 100% of tested users bounce off-site to external search engines and marketplaces
+
+Decathlon Navigation Menu
+Deep dive
+When sourcing spare parts, checking fitment, or looking for DIY tutorials, 100% of users treat it as a commercial shopping task, starting directly inside the Cycling sport catalog and completely ignoring “Services” menus. 
+However, the moment they want to book a professional mechanic, 80% go straight to the global “Services” menu, mentally classifying labor as a human service.
+Our strategic rule:
+Keep spare parts and fitment checkers embedded inside our Sport category pages, and reserve the “Services” menu strictly for in-store mechanic bookings.
+
+When sourcing spare parts, checking fitment, or looking for DIY tutorials, 100% of users treat it as a commercial shopping task, starting directly inside the Cycling sport catalog and completely ignoring 'Services' menus. 
+However, the moment they want to book a professional mechanic, 80% go straight to the global 'Services' menu, mentally classifying labor as a human service.
+Our strategic rule is simple: keep spare parts and fitment checkers embedded inside our Sport category pages, and reserve the 'Services' menu strictly for in-store mechanic bookings
+
+
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+😓
+Search phase: Search for correct product
+Discover
+I search for advice online
+Discover
+I find a different product options
+Search 
+Search 
+Landing on  
+PLP
+22.3%
+Landing on  
+PDP
+24.0%
+What users do
+When user land on PDP: 
+Scan the PDP for compatibility trust signals to re-confirm fitment upon landing from external search (e.g., Google, Chat GPT)
+What they expect
+Fitment stated in terms of their bike model name (e.g., "Fits Rockrider ST 520") rather than technical part name
+
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+😓
+Search phase: Search for correct product
+Discover
+I search for advice online
+Discover
+I find a different product options
+Search 
+Search 
+Landing on  
+PLP
+22.3%
+Landing on  
+PDP
+24.0%
+Reaction to compatible product feature
+Friction & Anxieties
+Users know their bike model, not technical part specs or complex compatibility codes
+If their bike model isn't listed, users assume it won't fit.  
+
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+😓
+Search phase: Search for correct product
+Discover
+I search for advice online
+Discover
+I find a different product options
+Search 
+Search 
+Landing on  
+PLP
+22.3%
+Landing on  
+PDP
+24.0%
+Reaction to compatible product feature
+Builds trust, empowers users, and drastically reduces purchase anxiety while creating a lasting positive impression
+
+Search phase: Opportunities
+HMW 03
+verified
+Prominent Category-Level Model Filter (PLP)
+
+How might we enable model bike-level filtering directly on the PLP so users only see compatible parts?
+
+
+HMW 04
+verified
+Above-the-Fold Fitment Confirmation Badge (PDP)
+
+How might we display clear fitment confirmation on the PDP to eliminate return shipping anxiety at checkout?
+
+
+
+HMW 05
+verified
+Model-Aware Internal Search Engine Indexing
+
+How might we optimize internal search so model-level queries (e.g., “Rockrider ST 520 brake pads”) immediately surface compatible parts?
+
+Cycling Maintain & Repair Journey by yourself (DIY): Select & Buy
+I find a different product options
+I select compatible spare parts and tools to repair
+I receive support while I repair my product
+Search 
+Select &  buy
+Support
+I search for advice online
+Discover
+"I need to understand what is wrong with my bike and get diagnostic advice”
+I need to find the replacement parts compatible with my specific bike
+I need to confirm 100% fit, assess repair feasibility, and complete checkout.
+I need guidance while installing the part
+
+
+
+
+Search 
+I check the manual guide of my sport product
+Spare parts availability satisfaction is rated 7.5
+I select compatible spare parts and tools to repair
+Select &  buy
+Select & buy phase:  PDP Decision Matrix
+😓
+What users do
+Search for installation videos to evaluate DIY feasibility, safety, and tool requirements before committing to a purchase
+
+Un-moderate tests results: 13 out of 15 users failed to locate the bike brake repair tutorial section, with only 3 achieving partial success
+
+
+
+
+Search 
+I check the manual guide of my sport product
+Spare parts availability satisfaction is rated 7.5
+I select compatible spare parts and tools to repair
+Select &  buy
+Select & buy phase:  PDP Decision Matrix
+😓
+What they expect
+Integrated how-to / installation videos directly on the PDP.
+Friction & Anxieties
+Missing Video Guidance in PDP: forces users off-site to external platforms (e.g., YouTube, TikTok), increasing the risk of drop-off.
+"Product Not Found" States: causes immediate frustration and site abandonment
+
+
+
+
+Search 
+I check the manual guide of my sport product
+Spare parts availability satisfaction is rated 7.5
+I select compatible spare parts and tools to repair
+Select &  buy
+Select & buy phase:  Support page
+Frustration
+When a user expects a quick tutorial but is redirected to a “Product Not Found” error on a disconnected subdomain*, it generates immediate rejection, instantly breaking their shopping momentum and driving them off-site to competitors or YouTube
+*support.decathlon.es / conseilsport.decathlon.fr
+
+
+
+
+Search 
+I check the manual guide of my sport product
+Spare parts availability satisfaction is rated 7.5
+I select compatible spare parts and tools to repair
+Select &  buy
+Select & buy phase:  PDP Decision Matrix
+The spare part PDP acts as the final decision hub.
+
+By verifying compatibility and accessing tools, videos, and DIY difficulty levels, users either gain checkout confidence for home repair or pivot to professional store installation.
+Expectation
+Bounce
+The spare part PDP, es donde necesita reconfirmar la compatibilidad y tener accesso a la herramientas que necesitan, los video y la dificultad de reparacion (HOw to do it yourself). 
+
+
+
+
+Search 
+I check the manual guide of my sport product
+Spare parts availability satisfaction is rated 7.5
+I select compatible spare parts and tools to repair
+Select &  buy
+Select & buy phase:  PDP Video Standards
+
+Video tipo de video
+
+DLX1
+Honestly, I've never checked the manual of anything in my whole life... I find it much easier to just go on YouTube and look at a video. The first thing I would love to see is going to be the tools, because if I don't have the required tools in the first place, it's just a waste of time for me to watch a 10-minute video
+I find it much easier to just go on YouTube and look at a video. The first thing I would love to see is going to be the tools, because if I don't have the required tools in the first place, it's just a waste of time for me to watch a 10-minute video
+To drive DIY conversion, PDP videos must be 1-to-2 minute fluff-free gesture guides, paired with an upfront tools checklist so users can evaluate repair feasibility before clicking Buy
+
+Search 
+I check the manual guide of my sport product
+Spare parts availability satisfaction is rated 7.5
+I select compatible spare parts and tools to repair
+Select &  buy
+Select & buy phase:  DIY Pivot to Workshop
+When DIY repairs exceed household tool limits, technical skills, or safety comfort, too time to fix, users “wave, the white flag and pivot to the Workshop 
+More information from M&D discovery
+
+Search 
+I check the manual guide of my sport product
+Spare parts availability satisfaction is rated 7.5
+I select compatible spare parts and tools to repair
+Select &  buy
+Select & buy phase:  5 pillars for VIDEO
+
+Video tipo de video
+
+DLX1
+Honestly, I've never checked the manual of anything in my whole life... I find it much easier to just go on YouTube and look at a video. The first thing I would love to see is going to be the tools, because if I don't have the required tools in the first place, it's just a waste of time for me to watch a 10-minute video
+1. Upfront Tool Checklist: Displays required tools before video playback to prevent wasted time.
+2. 1- 2 Min Max Length: Fluff-free technical execution with zero channel intros
+3. Gesture Close-Ups: Action-oriented micro-steps designed for physical mirroring
+4. Feasibility Audit: Helps users evaluate self-repair capability vs. booking a mechanic
+5. Native PDP Placement: Positioned under the add to cart to eliminate off-site bounce to YouTube
+Users expectations
+Our research shows that effective PDP repair videos must meet five strict criteria:
+they must be under two minutes with zero creator fluff, offer close-up gesture guidance, be embedded natively on the PDP, and, most importantly, provide an upfront tools checklist. 
+If shoppers don't know whether household tools are enough, watching a video feels like a waste of time. 
+ Providing this transparency upfront gives users the confidence to buy immediately or pivot seamlessly to a professional workshop booking
+
+
+Select & Buy phase: Opportunities
+HMW 05
+verified
+Video Tutorials & Required Tools
+
+How might we display step-by-step videos and required tools directly on the PDP to build repair confidence?
+
+
+HMW 06
+verified
+Seamless Tool Purchasing
+
+How might we allow users to seamlessly add required tools to their cart directly from the PDP video guidance?
+
+
+HMW 04
+verified
+Above-the-Fold Fitment Confirmation Badge (PDP)
+
+How might we display clear fitment confirmation on the PDP to eliminate return shipping anxiety at checkout?
+
+
+
+
+Cycling Maintain & Repair Journey by yourself (DIY): Support
+I find a different product options
+I select compatible spare parts and tools to repair
+I receive support while I repair my product
+Search 
+Select &  buy
+Support
+I search for advice online
+Discover
+"I need to understand what is wrong with my bike and get diagnostic advice”
+I need to find the replacement parts compatible with my specific bike
+I need to confirm 100% fit, assess repair feasibility, and complete checkout.
+I need guidance while installing the part
+
+
+
+
+I select compatible spare parts and tools to repair
+Select &  buy
+I check the manual guide of my sport product
+I check the manual guide of my sport product
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+Spare parts availability satisfaction is rated 7.5
+I check video to fix
+I search for advice online
+I find a different product options
+I receive support while I repair my product
+Discover
+Search 
+Support
+Support phase:  VIdeo check & Installation
+Upon receiving the spare part, users shift from buying to building:
+Skip static PDFs: Recheck video guides
+Follow step-by-step: Visual gestures enable quick, confident assembly.
+Achieve DIY success: Autonomous repairs drive long-term brand loyalty
+When a user receives a spare part, their journey transitions from purchase validation to DIY execution, psychological empowerment, and long-term brand retention
+
+they bypass static PDF manuals 
+rely on short (1–2 min) video
+mirror hands-on gestures step-by-step, achieving a seamless and autonomous installation.
+
+
+
+
+I select compatible spare parts and tools to repair
+Select &  buy
+I check the manual guide of my sport product
+I check the manual guide of my sport product
+I check the compatibility of the spare parts and the tools  I need to repair my bike 
+Spare parts availability satisfaction is rated 7.5
+I check video to fix
+I search for advice online
+I find a different product options
+I receive support while I repair my product
+Discover
+Search 
+Support
+Support phase:  VIdeo check & Installation
+When DIY repairs exceed household tool limits, technical skills, or safety comfort, too time to fix, users “wave, the white flag and pivot to the Workshop. 
+
+
+
+
+Support phase: Opportunities
+HMW 07
+verified
+Physical-to-Digital Bridge
+
+How might we connect the physical spare part to its digital ecosystem so users can instantly access PDP video guides and tools upon unboxing?
+
+
+HMW 08
+verified
+Post-Purchase Habit Building
+
+How might we leverage the user’s purchase history to create a dedicated hub for reparable products, building long-term repair habits and brand retention?
+
+
+Decir que este ultimo se conecta con el siguiente discubrimeinto, de que se esperan los usuarios cuando llegan a una web donde saben que han comprado la bici. 
+
+What happen when user return on website where they bought their bike or spare parts?
+Repair Journey:
+
+When returning to the website where they bought their bike, users expect the brand to already "know" their bike specs and link them automatically to their customer account especially if they are logged-in  
+Entonces estos nos da la otras opportunidades de crear una experiencia personalizada y unificada en diferentes steps, eg. search results, PLP, dashboard etc. 
+7 out of 8 interviewed users (87.5%): Explicitly stated that if they are logged in or if their bike/vehicle is registered in their account, they expect category pages and search results to be automatically pre-filtered for their exact model.
+
+
+7 out of 8 interviewed users (87.5%): Explicitly stated that if they are logged in or if their bike/vehicle is registered in their account, they expect category pages and search results to be automatically pre-filtered for their exact model.
+4 out of 8 interviewed users (50.0%): Operated under a false sense of security during testing because seeing their saved vehicle image at the top made them assume the product grid below was already pre-filtered.
+5 out of 8 interviewed users (62.5%): Complained about the physical friction of having to locate frame serial numbers manually, reinforcing their expectation that buying a bike online should automatically save it to their profile.
+5 out of 8 interviewed users 62.5%): Didn't see the Compatibility tool on PLP, they skipped the fitment tool due to banner blindness, mistaking it for an ad.
+
+Users lack plain sensory vocabulary (e.g., noises, slipping chains)
+Symptom-based SEO & AI diagnostic indexing (GEO)
+73% Compatophobia:
+internal search returns apparel instead of parts
+PLP Bike Model filter compatibility 
+Missing/hidden PDP tutorials or  to evaluate repair feasibility
+Hard to re-find videos during physical installation
+QR video Links & "My products" Account Hub
+Missing bike model filters causes catalog overwhelm
+Missing required tool confirmations
+PDP 100% Fit Badge & compatibility
+I search for advice online
+I find a different product options
+I select compatible spare parts and tools to repair
+I receive support while I repair my product
+Discover
+Search 
+Select &  buy
+Support
+"I need to understand what is wrong with my bike and get diagnostic advice”
+I need to find the replacement parts compatible with my specific bike
+I need to confirm 100% fit, assess repair feasibility, and complete checkout.
+I need guidance while installing the part
+PDP Video tutorials & upfront tool checklists
+
+
+
+
+So… from where we should start to improve our online experience? 
+Repair Journey:
+
+Kano Model + Qualitative Feedback
+Decide where to invest development resources based on what users truly value
+The 5 Features Tested
+Compatibility Tool (PLP)
+1
+
+Kano Model + Qualitative Feedback
+Decide where to invest development resources based on what users truly value
+The 5 Features Tested
+
+
+100% Fit Badge (PDP)
+2
+
+Kano Model + Qualitative Feedback
+Decide where to invest development resources based on what users truly value
+The 5 Features Tested
+
+
+In-Store Booking Appointment (PDP)
+3
+
+Kano Model + Qualitative Feedback
+Decide where to invest development resources based on what users truly value
+The 5 Features Tested
+
+
+Video Tutorial + Tool Checklist (PDP)
+4
+
+Kano Model + Qualitative Feedback
+Decide where to invest development resources based on what users truly value
+The 5 Features Tested
+
+My Reparable Products Dashboard (Account)
+5
+
+Kano Model + Qualitative Feedback
+Decide where to invest development resources based on what users truly value
+The 5 Features Tested
+
+
+Functional
+Feature Present
+"How would you feel if the website includes this feature?"
+
+
+Dysfunctional
+Feature Absent
+"How would you feel if the website does NOT include it and you have to resolve it yourself?"
+
+Validated Sample:
+204 Cyclists surveyed
+50% First-timers | 50% Familiars
+Possible answers: 
+
+Kano Model + Qualitative Feedback
+Decide where to invest development resources based on what users truly value
+The 5 Features Tested
+
+
+Features users don't expect, but love when present
+Impact: Drives customer delight and brand differentiation. 
+🌟 DELIGHTERS ("WOW" Factors) 
+Directly linked to user satisfaction and conversion speed.                     Impact: The better we execute these, the higher the conversion rate.
+🚀 PERFORMANCE DRIVERS (The More, The Better)
+Mandatory features. Their presence isn't praised, but absence frustrates.
+Impact: Minimum hygiene factors required to operate. 
+🛡️ BASIC EXPECTATIONS (Must-Haves)                                               
+Users simply don't care whether these features exist or not.
+Impact: Save dev resources by NOT building them right now. 
+🛑 INDIFFERENT (Low Priority)
+
+Video + Tool
+45,6%
+9,8%
+Reparable Dashboard
+39,2%
+9,3%
+2,5%
+24%
+1,5%
+32,4%
+Badge in PDP
+36,3%
+Attractive
+Performance
+13,2%
+Compatibility Tool PLP
+42,2%
+21,6%
+Must-be
+9,8%
+24%
+4,4%
+16,7%
+Indifferent
+Booking System
+30,4%
+13,2%
+30,4%
+40,7%
+Complete Kano analysis
+Kano Model + Qualitative Feedback Results
+
+"To understand the true impact of each idea, we mapped the level of Delight generated if built (Y-axis) against the level of Frustration if NOT built (X-axis).
+This reveals three strategic pillars:
+Conversion Accelerators (Green): The Compatibility Tool and Fit Badge are essential because they eliminate purchase doubt and risk directly in the catalog and product page.
+Delight & Retention Drivers (Purple): Video + Tools and the Reparable Dashboard create long-term brand differentiation and customer loyalty.
+Drop Zone / Low Priority (Yellow): The Booking System sits in the neutral zone 40.7% of users are indifferent to having it on the PDP, allowing us to save engineering resources by not building it there."
+
+"In our discrete Kano evaluation, 4 out of 5 features emerged as official Delighters (Category A), while 1 feature fell into Indifference (Category I).
+Why are 4 features Delighters? Because users do not expect these advanced tools on a typical cycling store, so introducing them creates immediate value and brand preference.
+How do we differentiate among the 4 Delighters? By looking at their secondary Performance score (O):
+Compatibility Tool (PLP) has the strongest Performance backing (21.6% O), making it our primary conversion engine.
+Video Tutorials (PDP) is our strongest pure Delighter (45.6% A).
+100% Fit Badge (PDP) and Reparable Dashboard round out the top tier with ~36–39% delight.
+What do we drop? In-Store Booking (PDP), where 40.7% of users are Indifferent, saving us development effort."
+
+
+#1 Priority: Conversion accelerators
+Eliminating purchase friction across Catalog & Product Page
+Compatibility Tool | PLP 
+
+User Value:
+Pre-filters catalog instantly for user bike
+﻿﻿Saves search time & prevents ordering wrong parts (110 qualitative mentions)
+Business Value:
+Speeds up time-to-cart & boosts checkout rate
+Reduces wrong-part returns & support tickets
+
+
+100% Fit Badge | PDP
+
+User Value:
+Instant visual “ check” confirmation before add to cart
+﻿﻿Eliminates dense technical specification reading (99 qualitative mentions)
+Business Value:
+Neutralizes “Compatophobia” at decision point
+Prevents off-site exits to cross-check fit elsewhere
+
+#2 Priority: Delight & Retention Drivers
+Driving self-service empowerment and long-term customer loyalty
+Video Tutorial + Tool Checklist | PDP
+
+User Value:
+Validates DIY repair feasibility before buying
+Shows required tool checklist upfront (95 mentions)
+Centralizes guides on PDP; stops YouTube exits (83 mentions)
+Business Value:
+Retains high-intent purchase traffic on-site
+Unlocks direct tool cross-selling next to buy box
+
+
+Reparable Products | Account Dashboard 
+
+User Value:
+Replaces static order receipts with active bike profile
+﻿﻿1-click ordering for exact compatible wear parts
+Direct access to official tutorials & manuals (64 mentions)
+Business Value:
+Maximizes Customer Lifetime Value (LTV) via check orders
+Incentivizes account registration and login frequency
+Before this research, we already knew a compatibility tool was relevant to our users, but awareness isn’t enough.
+We now know the exact touchpoints where to integrate it, across the PLP and PDP to turn user demand into direct business revenue.
+
+
+#3 Priority: In-Store Workshop Booking System
+Data-backed rationale: A conditional safety net, not a primary purchase driver
+In-Store Workshop Booking | PDP
+
+User value
+DIY-First Mindset: Respects user behavior where 63.1% default to self-repair to save money(the #1 driver for DIY).
+Peace of Mind - Secondary Safety Net: Only used when repairs fail (70 mentions)
+Business Value:
+PDP focus: Keeps the product page clean and laser-focused on direct checkout. 
+Alternative Placement
+Keep in dedicated Store / Workshop Services page
+Surface conditionally only after order placement or via support
+
+Making spare part lookup as effortless as modern AI turns repair anxiety into a WOW moment ensuring Decathlon is always the default choice.
+If we deliver a “WOW” experience that makes finding spare parts as effortless and instant as modern AI are doing, we don't just complete a sale, we build the positive brand recall that brings users straight back to Decathlon every single time that they need a new spare parts.
+
+
+Executive Summary
+Transforming repair anxiety into Brand Retention
+1. Neutralize Fit Friction
+Eliminate Compatophobia on PLPs and search through instant model-based filters and 100% fit badges in PDP.
+2. Accelerate PDP Checkout
+Convert hesitation into purchases with 1-minute video guides and one-click upfront tool checklists.
+3. Drive Repeat Loyalty
+Turn one-time fixes into lasting habits via packaging QR links and a personalized Virtual Garage Hub.
+
+Documentation links:
+Miro board - Research Set-up & Analysis 
+Research plan & detailed information
+Pre-purchase Journey:
+Co-creation analysis
+Users Interviews: P.1 + P.2 + P.3
+Post-purchase Journey:
+Kano Analysis + Access to UsertTesting data
+Quantitative data from DataBricks
+Users Interviews: P.1 + P.2 + P.3
+Interviews analysis
+Kano analysis from interviews
+Un-moderated tests: ES+ES.2, FR, DE
+Implication
+
+Q&A
+
+Thank you !

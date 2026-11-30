@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vitamin C 微信小程序组件使用文档">
+  <title>Vitamin C Components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=mobile-source-1">
+</head>
+<body>
+  <header class="app-header">
+    <button class="icon-button menu-trigger" id="menu-trigger" type="button" aria-label="打开组件菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#v-button" aria-label="Vitamin C 组件文档首页">
+      <span class="brand-mark">V</span>
+      <span>Vitamin C</span>
+    </a>
+    <div class="header-meta">
+      <span id="component-count"></span>
+      <a href="./API.md">API Index</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <label class="search-box" for="component-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="component-search" type="search" placeholder="搜索组件" autocomplete="off">
+        </label>
+      </div>
+      <nav id="component-menu" aria-label="组件列表"></nav>
+    </aside>
+
+    <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="关闭组件菜单"></button>
+
+    <main class="content" id="content" tabindex="-1">
+      <noscript>该文档需要启用 JavaScript 才能展示组件示例。</noscript>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script src="./plugin-preview-data.js?v=mobile-source-1"></script>
+  <script src="./preview-examples.js?v=mobile-source-1"></script>
+  <script src="./mobile-docs.js?v=mobile-source-1"></script>
+</body>
+</html>
