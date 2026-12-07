@@ -1,0 +1,4 @@
+.vitamin-searchbar-demo { display: flex; box-sizing: border-box; align-items: flex-start; gap: 9px; padding-left: var(--vitamin-padding-m); background: transparent; font-family: var(--vitamin-font-cn); }
+.vitamin-searchbar-demo__field { --vitamin-search-bar-width: 286px; --vitamin-search-bar-height: 44px; --vitamin-search-bar-gap: var(--vitamin-padding-s); --vitamin-search-bar-radius: 35px; --vitamin-search-bar-background: rgba(0, 16, 24, 0.4); --vitamin-search-bar-icon: url("icons/search.svg"); display: block; flex: none; min-width: 0; }
+.vitamin-searchbar-demo__scan img { width: 24px; height: 24px; flex: none; }
+.vitamin-searchbar-demo__scan { display: grid; width: 44px; height: 44px; flex: none; box-sizing: border-box; place-items: center; padding: var(--vitamin-padding-2xs); border: 0; border-radius: 80px; background: rgba(0, 16, 24, 0.4); }

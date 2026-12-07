@@ -1,0 +1,30 @@
+.vitamin-radio-group { display: flex; gap: var(--vitamin-padding-m); border: 0; margin: var(--vitamin-padding-4xs); padding: var(--vitamin-padding-4xs); }
+.vitamin-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vitamin-padding-s);
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-body-medium-regular);
+}
+.vitamin-radio input { width: 16px; height: 16px; margin: var(--vitamin-padding-4xs); accent-color: var(--vitamin-content-brand); }
+.vitamin-radio[data-theme="default"] { gap: var(--vitamin-padding-xs); font: var(--vitamin-type-cn-body-small-regular); letter-spacing: 0; }
+.vitamin-radio[data-theme="default"] input { appearance: none; width: 20px; height: 20px; flex: none; border: 0; background: transparent url("./icons/radio-default-20.svg") center / 20px 20px no-repeat; cursor: pointer; }
+.vitamin-radio[data-theme="default"] input:checked { background-image: url("./icons/radio-selected-20.svg"); }
+.vitamin-radio[data-theme="default"] input:disabled { cursor: not-allowed; }
+.vitamin-radio[data-theme="default"] input:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: 2px; }
+.vitamin-radio[data-layout="vertical"] { flex-direction: column; }
+.vitamin-radio[data-theme]:not([data-theme="default"]) { box-sizing: border-box; justify-content: center; min-height: 40px; padding: 0 var(--vitamin-padding-m); background: var(--vitamin-background-alternative); }
+.vitamin-radio[data-theme]:not([data-theme="default"]) input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.vitamin-radio[data-theme="line"] { outline: 1px solid var(--vitamin-border-light); background: transparent; }
+.vitamin-radio[data-theme="displayBlue"], .vitamin-radio[data-theme="displayGray"] { background: color-mix(in srgb, var(--vitamin-container-brand) 8%, transparent); }
+.vitamin-radio[data-theme="displayBlue"] { color: var(--vitamin-content-brand); }
+.vitamin-radio[data-theme="displayGray"] { color: var(--vitamin-content-quiet); }
+.vitamin-radio[data-theme="surface"]:has(input:checked) { background: color-mix(in srgb, var(--vitamin-container-brand) 8%, transparent); color: var(--vitamin-content-brand); }
+.vitamin-radio[data-theme="line"]:has(input:checked) { outline-color: var(--vitamin-border-brand); color: var(--vitamin-content-brand); }
+.vitamin-radio[data-theme]:not([data-theme="default"]):has(input:focus-visible) { outline: 2px solid var(--vitamin-border-brand); outline-offset: 2px; }
+.vitamin-radio:has(input:disabled) { opacity: .38; }
+.vitamin-radio[data-size="m"]:not([data-theme="default"]) { min-height: 32px; padding: 0 var(--vitamin-padding-s); }
+.vitamin-radio[data-size="s"]:not([data-theme="default"]) { min-height: 28px; padding: 0 var(--vitamin-padding-s); }
+.vitamin-radio[data-theme^="display"][data-size="l"] { min-height: 20px; padding: 0 var(--vitamin-padding-2xs); }
+.vitamin-radio[data-theme^="display"][data-size="m"] { min-height: 16px; padding: 0 var(--vitamin-padding-2xs); }
+.vitamin-radio[data-theme^="display"][data-size="s"] { min-height: 12px; padding: 0 var(--vitamin-padding-3xs); }

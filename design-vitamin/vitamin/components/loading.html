@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C Loading · Modal</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="loading.css">
+  <script src="loading.js" defer></script>
+  <script src="loading-list.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-loading-preview-page">
+  <main class="vitamin-loading-preview">
+    <p class="vitamin-loading-preview__caption">列表状态不阻挡交互；全屏状态由调用方结束。</p>
+    <div class="vitamin-preview-example"><vitamin-loading-list label="列表加载中" show-loading></vitamin-loading-list><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-loading-list label=&quot;列表加载中&quot; show-loading&gt;&lt;/vitamin-loading-list&gt;</code></pre></div></div>
+    <button type="button" onclick="const loading = document.querySelector('vitamin-loading'); loading.showLoading = true; setTimeout(() => { loading.showLoading = false; }, 2000)">显示加载遮罩 2 秒</button>
+  </main>
+  <div class="vitamin-preview-example"><vitamin-loading label="正在加载"></vitamin-loading><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-loading label=&quot;正在加载&quot;&gt;&lt;/vitamin-loading&gt;</code></pre></div></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <button id="show-attribute-loading" type="button">显示属性控制的加载遮罩 2 秒</button>
+    <div id="attribute-loading" hidden><vitamin-loading label="加载中" show-loading></vitamin-loading></div>
+  </template></div>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      document.querySelector('#show-attribute-loading').addEventListener('click', () => {
+        const container = document.querySelector('#attribute-loading');
+        container.hidden = false;
+        setTimeout(() => { container.hidden = true; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

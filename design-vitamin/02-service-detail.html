@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Service as Offer UX Spec 02 · 服务详情原型"><title>02 · 服务详情 · Service as Offer</title>
+<link rel="stylesheet" href="02-service-detail.css?v=20261106-hero-fix">
+<link rel="stylesheet" href="02-service-detail-restored.css?v=20261206-store-summary">
+<link rel="stylesheet" href="components/store-time-picker.css?v=20261206-checkout-store-list">
+<link rel="stylesheet" href="journey-panel.css?v=20261109">
+  <script src="journey-map.js?v=20261109" defer></script>
+  <script src="service-journey.js?v=20261109-journey-map-popup" defer></script>
+  <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="vitamin/components/price.css">
+  <link rel="stylesheet" href="vitamin/components/popup.css">
+  <script src="vitamin/components/price.js"></script>
+  <script src="vitamin/components/popup.js"></script>
+  <script src="vitamin/components/nav-bar.js" defer></script>
+  <script src="vitamin/components/button.js" defer></script>
+  <script src="components/prototype-nav.js?v=20261109-shared-nav" defer></script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <script src="figma-capture-toolbar.js" defer></script>
+</head>
+<body class="service-detail">
+<div class="stage">
+  <div class="phone"><div class="screen"><div class="app"></div></div></div>
+  <aside class="design-panel" aria-labelledby="detail-design-title">
+    <p class="design-kicker">UX SPEC 02 / SERVICE AS OFFER</p>
+    <h1 id="detail-design-title">服务详情</h1>
+    <p>先了解服务，再比较套餐。用真实场景图、清晰的选择状态和持续可见的价格，帮助用户确认适合自己的服务。</p>
+    <div class="design-facts">
+      <div class="design-fact"><strong>信息层级</strong><span>服务概要 → 套餐选择 → 适用门店 → 套餐包含。保养建议按需展开，减少重复阅读。</span></div>
+      <div class="design-fact"><strong>主要动作</strong><span>适用门店只展示店名、距离和地址。可约日期和时段仅供查看，弹层可直接进入结算；结算支持“现在预约”或“暂不预约”。</span></div>
+      <div class="design-fact"><strong>画板与交互</strong><span>桌面保留 402 × 874 评审画板；手机适配实际视口。弹层支持键盘焦点约束、Esc 关闭与焦点返回。</span></div>
+    </div>
+    <div class="design-note">服务内容、价格、门店与可约时段均为评审示意；实际资源以正式数据为准。</div>
+    <a class="design-link" href="05-order-checkout.html">查看结算页设计稿</a>
+  </aside>
+</div>
+<script src="service-catalog.js?v=20261203-switcher-blurb"></script>
+<script src="benefit-fixtures.js"></script>
+<script src="booking-fixtures.js"></script>
+<script src="02-service-detail.js?v=20261206-checkout-store-list"></script>
+</body>
+</html>

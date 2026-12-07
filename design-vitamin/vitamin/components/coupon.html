@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin Coupon</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="coupon.css">
+  <link rel="stylesheet" href="icon.css">
+  <link rel="stylesheet" href="button.css">
+  <link rel="stylesheet" href="input.css">
+  <link rel="stylesheet" href="dialog.css">
+  <link rel="stylesheet" href="toast.css">
+  <script src="icon.js" defer></script>
+  <script src="coupon.js" defer></script>
+  <script src="button.js" defer></script>
+  <script src="input.js" defer></script>
+  <script src="dialog.js" defer></script>
+  <script src="toast.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+  <style>
+    .coupon-demo__intro { color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+    .coupon-demo__section { margin-top: var(--vitamin-padding-xl); }
+    .coupon-demo__section h2 { margin: 0 0 var(--vitamin-padding-s); font: var(--vitamin-type-cn-body-medium-medium); }
+    .coupon-demo__item + .coupon-demo__item { margin-top: var(--vitamin-padding-l); }
+    .coupon-demo__item h3 { margin: 0 0 var(--vitamin-padding-xs); font: var(--vitamin-type-cn-auxiliary-medium-medium); }
+    .coupon-demo__item p { margin: var(--vitamin-padding-2xs) 0 0; color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-small); }
+    .coupon-demo__item details { margin-top: var(--vitamin-padding-xs); color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+    .coupon-demo__item summary { cursor: pointer; }
+    .coupon-demo__item pre { margin: var(--vitamin-padding-xs) 0 0; padding: var(--vitamin-padding-xs); overflow-wrap: anywhere; white-space: pre-wrap; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .coupon-demo__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vitamin-padding-s); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+    .coupon-demo__controls label { display: flex; align-items: center; gap: var(--vitamin-padding-2xs); }
+    .coupon-demo__controls button { padding: var(--vitamin-padding-2xs) var(--vitamin-padding-xs); border: 1px solid var(--vitamin-border-brand); background: var(--vitamin-container-neutral); color: var(--vitamin-content-brand); font: inherit; cursor: pointer; }
+    .coupon-demo .vitamin-coupon__action button:not(:disabled):active { opacity: .65; }
+    .coupon-demo__controls button:focus-visible, .coupon-demo .vitamin-coupon button:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main class="coupon-demo">
+    <h1>Coupon · 属性用法</h1>
+    <p class="coupon-demo__intro">角标、按钮和禁用状态通过各自的属性配置；组件没有 Status 属性。</p>
+    <p class="coupon-demo__intro">点击券身可查看详情。领取、兑换和去使用仅为本地模拟。</p>
+    <div class="coupon-demo__controls">
+      <label><input id="simulate-failure" type="checkbox">模拟领取／兑换失败</label>
+      <button id="reset-preview" type="button">重置预览</button>
+    </div>
+
+    <section class="coupon-demo__section" aria-labelledby="ordinary-heading">
+      <h2 id="ordinary-heading">基础属性与模拟领取</h2>
+      <article class="coupon-demo__item" data-status="Available" data-demo-action="claim" data-completion-index="0">
+        <h3>金额、说明与操作</h3>
+        <vitamin-coupon tag="商品券" coupon-value="500" usage="满1000元可用" title="全国满300减30元" description="2025.02.20 - 2025.05.20" action-text="领取"></vitamin-coupon>
+      </article>
+      <article class="coupon-demo__item" data-status="Used">
+        <h3>自定义角标与整体禁用</h3>
+        <vitamin-coupon tag="商品券" corner="used" custom-corner-img="icons/coupon-seal-inner.svg" coupon-value="500" usage="满1000元可用" title="全国满300减30元" description="2025.02.20 - 2025.05.20" disabled></vitamin-coupon>
+      </article>
+    </section>
+
+    <section class="coupon-demo__section" aria-labelledby="rewards-heading">
+      <h2 id="rewards-heading">操作禁用与模拟兑换</h2>
+      <article class="coupon-demo__item" data-status="Not Redeemable">
+        <h3>禁用操作</h3>
+        <vitamin-coupon tag="商品券" coupon-value="500" usage="满1000元可用" title="全国满300减30元" sub-title="微信支付自动支付" sub-title-icon="wepay-fill" description="2025.02.20 - 2025.05.20" action-text="燃值不足" action-disabled price-info="消耗2000燃值">
+          <vitamin-icon slot="sub-title-icon" name="wepay-fill" size="size14"></vitamin-icon>
+          <vitamin-icon slot="action-icon" name="fire-fill" size="size12"></vitamin-icon>
+        </vitamin-coupon>
+      </article>
+      <article class="coupon-demo__item" data-status="Redeemable" data-demo-action="redeem" data-completion-index="7" data-fuel="2000燃值">
+        <h3>副标题、图标与燃值</h3>
+        <vitamin-coupon tag="商品券" coupon-value="500" usage="满1000元可用" title="全国满300减30元" sub-title="微信支付自动支付" sub-title-icon="wepay-fill" description="2025.02.20 - 2025.05.20" action-text="立即兑换" price-info="消耗2000燃值"></vitamin-coupon>
+      </article>
+    </section>
+
+    <section class="coupon-demo__section" aria-labelledby="mini-heading">
+      <h2 id="mini-heading">小程序额外角标和属性示例</h2>
+      <article class="coupon-demo__item" data-status="tobeCollected" data-demo-action="redeem" data-completion-index="13" data-fuel="50燃值">
+        <h3>tobeCollected · 待领取</h3>
+        <vitamin-coupon tag="全场券" corner="tobeCollected" coupon-value="免邮" coupon-value-unit="" usage="无门槛" title="全国满300减30元(标题)" sub-title="微信支付抵扣" sub-title-icon="wepay-fill" description="22.1210 - 22.12.30" action-text="50燃值" action-type="secondery" action-icon="fire-fill" detail-info="优惠券详情说明"></vitamin-coupon>
+      </article>
+      <p class="coupon-demo__intro">小程序另有整体 disabled 和按钮 actionDisabled 两种独立属性；HTML 中前者只改变外观，后者阻止动作。两者不自动设置角标。</p>
+    </section>
+    <section class="coupon-demo__section">
+      <h2>自定义数据与回调</h2>
+      <p>仅回显本地数据，不执行领取或跳转。</p>
+      <div class="vitamin-preview-example"><template data-preview-usage>
+        <vitamin-coupon id="api-coupon" title="示例优惠券" coupon-value="20" action-text="查看操作"></vitamin-coupon>
+      </template></div>
+      <p id="api-result" role="status"></p>
+      <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>const coupon = document.querySelector('#api-coupon');
+const output = document.querySelector('#api-result');
+coupon.customerData = { id: 'example' };
+coupon.onCouponTap = data => { output.textContent = `券身：${data.id}`; };
+coupon.onActionTap = data => { output.textContent = `操作：${data.id}`; };</code></pre></div>
+    </section>
+  </main>
+  <vitamin-dialog id="redeem-dialog"></vitamin-dialog>
+  <vitamin-toast id="claim-toast"></vitamin-toast>
+  <script>
+    document.querySelectorAll('.coupon-demo__item').forEach((item) => {
+      const coupon = item.querySelector('vitamin-coupon');
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      const pre = document.createElement('pre');
+      const code = document.createElement('code');
+      const feedback = document.createElement('p');
+      summary.textContent = '查看 HTML';
+      code.textContent = coupon.outerHTML;
+      feedback.setAttribute('role', 'status');
+      pre.append(code);
+      details.append(summary, pre);
+      item.append(feedback, details);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const redeemDialog = document.querySelector('#redeem-dialog');
+      const claimToast = document.querySelector('#claim-toast');
+      const failure = document.querySelector('#simulate-failure');
+      const busy = new Set();
+      const completed = history.state?.completedCoupons ?? {};
+      const reportDialogError = (error) => console.error(error.errMsg);
+      const apiCoupon = document.querySelector('#api-coupon');
+      const apiResult = document.querySelector('#api-result');
+      apiCoupon.customerData = { id: 'example' };
+      apiCoupon.onCouponTap = data => { apiResult.textContent = `券身：${data.id}`; };
+      apiCoupon.onActionTap = data => { apiResult.textContent = `操作：${data.id}`; };
+
+      document.querySelector('#reset-preview').addEventListener('click', () => {
+        failure.checked = false;
+        history.replaceState(null, '');
+        window.location.reload();
+      });
+      document.querySelectorAll('.coupon-demo__item').forEach((item, index) => {
+        const coupon = item.querySelector('vitamin-coupon');
+        const feedback = item.querySelector('[role="status"]');
+        const completionIndex = item.dataset.completionIndex ?? String(index);
+        coupon.customerData = { action: item.dataset.demoAction || '', fuel: item.dataset.fuel || '' };
+        if (item.dataset.completionIndex && completed[completionIndex]) markReadyToUse(item, coupon, completed[completionIndex] === 'claim');
+
+        coupon.onCouponTap = () => {
+          const detailUrl = new URL('coupon-detail.html', window.location.href);
+          const fields = {
+            title: coupon.title,
+            couponValue: coupon.couponValue,
+            couponValueUnit: coupon.couponValueUnit,
+            tag: coupon.tag,
+            usage: coupon.usage,
+            validity: coupon.description,
+            subtitle: coupon.subTitle,
+            cost: coupon.priceInfo,
+            description: coupon.detailInfo,
+          };
+          for (const [name, value] of Object.entries(fields)) {
+            if (value || name === 'couponValueUnit') detailUrl.searchParams.set(name, value);
+          }
+          const preview = new URLSearchParams(window.location.search).get('preview');
+          if (preview === 'overview') detailUrl.searchParams.set('preview', preview);
+          window.location.assign(detailUrl);
+        };
+
+        coupon.onActionTap = (data) => {
+          if (busy.has(coupon)) return;
+          if (data.action === 'claim') {
+            runOperation(item, coupon, 'claim', completionIndex);
+          } else if (data.action === 'redeem') {
+            redeemDialog.showModal({
+              title: '确认兑换',
+              content: `确认消耗${data.fuel}兑换「${coupon.title}」吗？`,
+              confirmText: '确认兑换',
+              success: ({ confirm }) => {
+                if (confirm) runOperation(item, coupon, 'redeem', completionIndex);
+              },
+              fail: reportDialogError,
+            });
+          } else if (data.action === 'use') {
+            feedback.textContent = '模拟跳转到优惠券使用页面。';
+          }
+        };
+      });
+
+      function markReadyToUse(item, coupon, isClaim) {
+        coupon.corner = isClaim ? 'claimed' : 'exchanged';
+        coupon.customCornerImg = '';
+        coupon.actionType = 'secondery';
+        coupon.actionIcon = '';
+        coupon.priceInfo = '';
+        coupon.actionText = '去使用';
+        coupon.customerData = { action: 'use', fuel: '' };
+        item.querySelector('h3').textContent += ' → 待使用（模拟）';
+        item.querySelector('code').textContent = coupon.cloneNode(false).outerHTML;
+      }
+
+      function runOperation(item, coupon, action, index) {
+        if (busy.has(coupon)) return;
+        const feedback = item.querySelector('[role="status"]');
+        const shouldFail = failure.checked;
+        const isClaim = action === 'claim';
+        const verb = isClaim ? '领取' : '兑换';
+        busy.add(coupon);
+        coupon.actionDisabled = true;
+        if (!isClaim) feedback.textContent = `${verb}中…`;
+        window.setTimeout(() => {
+          coupon.actionDisabled = false;
+          if (shouldFail) {
+            const title = `${verb}失败：模拟网络异常，请重试。`;
+            if (isClaim) claimToast.show({ title, icon: 'error-warning' });
+            else feedback.textContent = title;
+          } else {
+            markReadyToUse(item, coupon, isClaim);
+            completed[index] = action;
+            history.replaceState({ completedCoupons: completed }, '');
+            const title = `${verb}成功，可去使用。`;
+            if (isClaim) claimToast.show({ title, icon: 'success' });
+            else feedback.textContent = title;
+          }
+          busy.delete(coupon);
+        }, 500);
+      }
+
+    });
+  </script>
+</body>
+</html>

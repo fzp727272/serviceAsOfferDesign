@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · StatusBar</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="status-bar.css">
+  <script src="status-bar.js" defer></script>
+  <style>
+    body { margin: 0; font: var(--vitamin-type-cn-body-small-regular); background: var(--vitamin-background-alternative); }
+    section { margin-bottom: var(--vitamin-padding-xl); }
+    .vitamin-preview-example > vitamin-status-bar { width: calc(100% + 2 * var(--vitamin-padding-l)); max-width: none; margin-inline: calc(-1 * var(--vitamin-padding-l)); }
+    .status-preview-backdrop { background: var(--vitamin-container-catchy); margin-inline: calc(-1 * var(--vitamin-padding-l)); }
+  </style>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <section><h2>Prospect=Black · Transparent=no</h2><div class="vitamin-preview-example"><vitamin-status-bar prospect="black" time="9:41"></vitamin-status-bar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-status-bar prospect=&quot;black&quot; time=&quot;9:41&quot;&gt;&lt;/vitamin-status-bar&gt;</code></pre></div></div></section>
+    <section><h2>Prospect=White · Transparent=yes</h2><div class="vitamin-preview-example"><div class="status-preview-backdrop"><vitamin-status-bar prospect="white" transparent time="9:41"></vitamin-status-bar></div><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-status-bar prospect=&quot;white&quot; transparent time=&quot;9:41&quot;&gt;&lt;/vitamin-status-bar&gt;</code></pre></div></div></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Tag</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="tag.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="tag.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>type、size、round</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-tag type="surface" size="l" text="填充"></vitamin-tag></p>
+      <p><vitamin-tag type="line" size="m" round text="描边"></vitamin-tag></p>
+      <p><vitamin-tag type="displayBlue" size="s" bold>新品</vitamin-tag></p>
+      <p><vitamin-tag type="displayGray" size="s">仅供展示</vitamin-tag></p>
+    </template></div>
+    <h2>文本、金额、状态与热区</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-tag id="tag-hotzone" text="已选" selected hot-zone-lr="0px" hot-zone-tb="0px"></vitamin-tag></p>
+      <p><vitamin-tag amount="￥99" disabled></vitamin-tag></p>
+      <p><vitamin-tag><span slot="text">自定义标签</span></vitamin-tag></p>
+    </template></div>
+    <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>const tag = document.querySelector('#tag-hotzone');
+tag.hotZoneLR = '0px';
+tag.hotZoneTB = '0px';</code></pre></div>
+  </main>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const tag = document.querySelector('#tag-hotzone');
+      tag.hotZoneLR = '0px';
+      tag.hotZoneTB = '0px';
+    });
+  </script>
+</body>
+</html>

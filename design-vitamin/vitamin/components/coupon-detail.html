@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>优惠券详情 · Vitamin Coupon</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="coupon.css">
+  <link rel="stylesheet" href="nav-bar.css">
+  <script src="nav-bar.js" defer></script>
+  <script src="coupon.js" defer></script>
+  <style>
+    html { background: var(--vitamin-background-alternative); }
+    body { max-width: 375px; min-height: 100vh; margin: 0 auto; background: var(--vitamin-background-main); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-small-regular); }
+    main { padding: var(--vitamin-padding-l); overflow-wrap: anywhere; }
+    .coupon-detail__coupon { margin-bottom: var(--vitamin-padding-l); }
+    .coupon-detail__fields { margin: var(--vitamin-padding-s) 0 0; }
+    .coupon-detail__fields > div { padding-block: var(--vitamin-padding-s); border-bottom: 1px solid var(--vitamin-border-light); }
+    .coupon-detail__fields dt { font: var(--vitamin-type-cn-body-medium-medium); }
+    .coupon-detail__fields dd { margin: var(--vitamin-padding-2xs) 0 0; color: var(--vitamin-content-quiet); white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <vitamin-nav-bar variant="title" title="优惠券详情"></vitamin-nav-bar>
+  <main>
+    <article id="coupon-info" hidden>
+      <vitamin-coupon id="coupon-face" class="coupon-detail__coupon"></vitamin-coupon>
+      <dl class="coupon-detail__fields">
+        <div><dt>使用门槛</dt><dd data-field="usage"></dd></div>
+        <div><dt>有效期</dt><dd data-field="validity"></dd></div>
+        <div hidden><dt>使用方式</dt><dd data-field="subtitle"></dd></div>
+        <div hidden><dt>兑换消耗</dt><dd data-field="cost"></dd></div>
+        <div><dt>使用说明</dt><dd data-field="description"></dd></div>
+      </dl>
+    </article>
+    <h1 id="missing-coupon">暂无优惠券信息，请返回预览选择一张优惠券。</h1>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const previewUrl = new URL('coupon.html', window.location.href);
+    if (params.get('preview') === 'overview') previewUrl.searchParams.set('preview', 'overview');
+    document.querySelector('vitamin-nav-bar').addEventListener('navbar-back', (event) => {
+      const previousUrl = window.navigation?.entries()[window.navigation.currentEntry.index - 1]?.url;
+      if (previousUrl === previewUrl.href || document.referrer === previewUrl.href) return;
+      event.preventDefault();
+      window.location.replace(previewUrl);
+    });
+
+    if (params.get('title')) {
+      const coupon = document.querySelector('#coupon-face');
+      const couponValue = params.get('couponValue') ?? params.get('value');
+      const couponValueUnit = params.get('couponValueUnit') ?? (params.has('value') ? '' : null);
+      const couponAttributes = {
+        title: params.get('title'),
+        'coupon-value': couponValue,
+        'coupon-value-unit': couponValueUnit,
+        tag: params.get('tag'),
+        usage: params.get('usage'),
+        description: params.get('validity'),
+        'sub-title': params.get('subtitle'),
+      };
+      for (const [name, value] of Object.entries(couponAttributes)) {
+        if (value !== null) coupon.setAttribute(name, value);
+      }
+
+      document.querySelectorAll('[data-field]').forEach((field) => {
+        const value = params.get(field.dataset.field);
+        if (field.parentElement.hidden) field.parentElement.hidden = !value;
+        if (field.matches('p')) field.hidden = !value;
+        field.textContent = value || (field.dataset.field === 'description' ? '暂无补充说明' : '未提供');
+      });
+      document.querySelector('#missing-coupon').hidden = true;
+      document.querySelector('#coupon-info').hidden = false;
+    }
+  </script>
+</body>
+</html>

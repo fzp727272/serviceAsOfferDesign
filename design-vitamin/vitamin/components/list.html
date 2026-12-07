@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · List</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="list.css">
+  <link rel="stylesheet" href="icon.css">
+  <link rel="stylesheet" href="switch.css">
+  <link rel="stylesheet" href="sticker.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="icon.js" defer></script>
+  <script src="switch.js" defer></script>
+  <script src="sticker.js" defer></script>
+  <script src="list.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>基础行与分隔线</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-list type="basic-level-1" title="标题" sub-text="说明文字" perfix-icon="attention" suffix-icon="chevron-right" show-title-note underline="light"></vitamin-list>
+      <vitamin-list type="basic-level-2" secondary-title="二级标题" underline="dark" show-chevron="false"></vitamin-list>
+      <vitamin-list title="旧说明属性" note="详情" show-note="false" underline="none"></vitamin-list>
+    </template></div>
+    <h2>双行、标签与图片</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-list type="two-lines-basic" title="标题" description="这里显示说明文字" note="详情" show-note="true"></vitamin-list>
+      <vitamin-list type="two-lines-address" title="地址" subtitle="副标题" tags='["默认","常用"]' description="地址说明"></vitamin-list>
+      <vitamin-list type="two-lines-address" title="地址" tag-1="家" tag-2="常用" description="地址说明"></vitamin-list>
+      <vitamin-list type="cell0" title="头像" photo-src="icons/list-photo.png" photo-alt="头像示意"></vitamin-list>
+    </template></div>
+    <h2>开关与内容插槽</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-list type="switch" title="通知" aria-label="通知开关" switch-checked="false"></vitamin-list>
+      <vitamin-list type="switch" title="禁用开关" switch-disabled></vitamin-list>
+      <vitamin-list><a slot="title" href="indexes.html">浏览城市索引</a></vitamin-list>
+    </template></div>
+    <h2>自定义内容插槽</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-list show-title-note>
+        <vitamin-icon slot="prefix-icon" name="attention" size="size20"></vitamin-icon>
+        <span slot="title">门店信息</span>
+        <img slot="title-note" src="icons/list-title-note.svg" alt="">
+        <span slot="note">营业中</span>
+        <vitamin-icon slot="suffix-icon" name="chevron-right" size="size16"></vitamin-icon>
+      </vitamin-list>
+      <vitamin-list type="two-lines-address" title="收货地址">
+        <vitamin-sticker slot="tag-1" color="gold">家</vitamin-sticker>
+        <vitamin-sticker slot="tag-2" color="blue">常用</vitamin-sticker>
+        <span slot="description">自定义地址说明</span>
+      </vitamin-list>
+      <vitamin-list type="cell0" title="自定义头像">
+        <span slot="photo" class="vitamin-cell__photo"><img src="icons/list-photo.png" alt="头像示意"></span>
+      </vitamin-list>
+    </template></div>
+  </main>
+</body>
+</html>

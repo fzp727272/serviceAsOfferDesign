@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · BackToTop</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="back-to-top.css">
+  <style>body{min-height:180vh;margin:var(--vitamin-padding-xl);font:var(--vitamin-type-cn-body-small-regular);background:linear-gradient(#fff 0 70%,#f2f2f2 70%)}.vitamin-back-to-top-demo{position:fixed;right:var(--vitamin-padding-xl);bottom:var(--vitamin-padding-xl)}</style>
+  <script src="back-to-top.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <p>滚动页面后，使用返回顶部按钮回到页面顶部。</p>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-back-to-top class="vitamin-back-to-top-demo" label="返回顶部" show="true" position="fixed" z-index="999" bottom="70px" right="8px"></vitamin-back-to-top>
+  </template></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <div style="position:relative;height:48px">
+      <vitamin-back-to-top aria-label="返回页首" position="absolute" bottom="0" right="0">
+        <img slot="icon" src="icons/collapse-chevron-up.svg" alt="">
+      </vitamin-back-to-top>
+    </div>
+  </template></div>
+</body>
+</html>

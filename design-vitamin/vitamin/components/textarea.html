@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Textarea</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="textarea.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="textarea.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>输入、字数与状态</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-textarea label="评价" placeholder="请填写评价" required maxlength="150" word-count></vitamin-textarea>
+      <vitamin-textarea label="备注" value="已提交" readonly word-count="false"></vitamin-textarea>
+      <vitamin-textarea label="禁用" value="不可编辑" disabled></vitamin-textarea>
+    </template></div>
+    <h2>静态布局与 status</h2>
+    <p>静态布局仅展示视觉状态；编辑输入请使用上面的原生输入示例。</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-textarea status="Active" label="标题" required placeholder="请输入" word-count>
+        <div class="vitamin-textarea-row">
+          <div class="vitamin-textarea-row__label">标题<span class="vitamin-textarea-row__required">*</span></div>
+          <div class="vitamin-textarea-row__field">
+            <div class="vitamin-textarea-demo__placeholder">请输入</div>
+            <span class="vitamin-textarea-row__count">0/150</span>
+          </div>
+        </div>
+      </vitamin-textarea>
+    </template></div>
+    <h2>独立输入布局</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-textarea class="vitamin-textarea-interactive vitamin-textarea-interactive--independent">
+        <img class="vitamin-textarea-independent__icon" src="icons/textarea-edit.svg" alt="" aria-hidden="true">
+        <textarea id="textarea-independent-live" maxlength="150" aria-label="打卡描述" placeholder="请填写打卡的描述、规则"></textarea>
+        <span class="vitamin-textarea-interactive__count" aria-live="polite">0/150</span>
+      </vitamin-textarea>
+    </template></div>
+  </main>
+</body>
+</html>

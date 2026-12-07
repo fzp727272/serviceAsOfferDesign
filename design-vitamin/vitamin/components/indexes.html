@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Indexes</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="indexes.css">
+  <script src="indexes.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body style="margin:var(--vitamin-padding-4xs);font:var(--vitamin-type-cn-body-small-regular);background:#f2f2f2">
+  <div class="vitamin-preview-example"><vitamin-indexes has-top label="按首字母浏览城市">
+   <main class="vitamin-indexes" aria-label="按首字母浏览城市">
+    <div class="vitamin-indexes__content">
+      <section aria-labelledby="index-A">
+        <h2 class="vitamin-indexes__group-title" id="index-A">A</h2>
+        <ul class="vitamin-indexes__list"><li class="vitamin-indexes__item">鞍山</li></ul>
+      </section>
+      <section aria-labelledby="index-B">
+        <h2 class="vitamin-indexes__group-title" id="index-B">B</h2>
+        <ul class="vitamin-indexes__list">
+          <li class="vitamin-indexes__item">北京</li><li class="vitamin-indexes__item">蚌埠</li><li class="vitamin-indexes__item">保定</li><li class="vitamin-indexes__item">包头</li><li class="vitamin-indexes__item">北海</li>
+        </ul>
+      </section>
+      <section aria-labelledby="index-C">
+        <h2 class="vitamin-indexes__group-title" id="index-C">C</h2>
+        <ul class="vitamin-indexes__list">
+          <li class="vitamin-indexes__item">成都</li><li class="vitamin-indexes__item">重庆</li><li class="vitamin-indexes__item">常州</li><li class="vitamin-indexes__item">常德</li><li class="vitamin-indexes__item">长春</li><li class="vitamin-indexes__item">长沙</li><li class="vitamin-indexes__item">长熟</li>
+        </ul>
+      </section>
+      <p class="vitamin-indexes__notice">示例仅展示 Figma 中可见的 A–C 城市数据。</p>
+    </div>
+    <nav class="vitamin-indexes__letters" aria-label="字母索引">
+      <a href="#index-A" aria-label="A">A</a><a href="#index-B" aria-label="B">B</a><a href="#index-C" aria-label="C">C</a>
+      <span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>W</span><span>X</span><span>Y</span><span>Z</span>
+    </nav>
+   </main>
+  </vitamin-indexes><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-indexes has-top label=&quot;按首字母浏览城市&quot;&gt;
+   &lt;main class=&quot;vitamin-indexes&quot; aria-label=&quot;按首字母浏览城市&quot;&gt;
+    &lt;div class=&quot;vitamin-indexes__content&quot;&gt;
+      &lt;section aria-labelledby=&quot;index-A&quot;&gt;
+        &lt;h2 class=&quot;vitamin-indexes__group-title&quot; id=&quot;index-A&quot;&gt;A&lt;/h2&gt;
+        &lt;ul class=&quot;vitamin-indexes__list&quot;&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;鞍山&lt;/li&gt;&lt;/ul&gt;
+      &lt;/section&gt;
+      &lt;section aria-labelledby=&quot;index-B&quot;&gt;
+        &lt;h2 class=&quot;vitamin-indexes__group-title&quot; id=&quot;index-B&quot;&gt;B&lt;/h2&gt;
+        &lt;ul class=&quot;vitamin-indexes__list&quot;&gt;
+          &lt;li class=&quot;vitamin-indexes__item&quot;&gt;北京&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;蚌埠&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;保定&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;包头&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;北海&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+      &lt;section aria-labelledby=&quot;index-C&quot;&gt;
+        &lt;h2 class=&quot;vitamin-indexes__group-title&quot; id=&quot;index-C&quot;&gt;C&lt;/h2&gt;
+        &lt;ul class=&quot;vitamin-indexes__list&quot;&gt;
+          &lt;li class=&quot;vitamin-indexes__item&quot;&gt;成都&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;重庆&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;常州&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;常德&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;长春&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;长沙&lt;/li&gt;&lt;li class=&quot;vitamin-indexes__item&quot;&gt;长熟&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+      &lt;p class=&quot;vitamin-indexes__notice&quot;&gt;示例仅展示 Figma 中可见的 A–C 城市数据。&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;vitamin-indexes__letters&quot; aria-label=&quot;字母索引&quot;&gt;
+      &lt;a href=&quot;#index-A&quot; aria-label=&quot;A&quot;&gt;A&lt;/a&gt;&lt;a href=&quot;#index-B&quot; aria-label=&quot;B&quot;&gt;B&lt;/a&gt;&lt;a href=&quot;#index-C&quot; aria-label=&quot;C&quot;&gt;C&lt;/a&gt;
+      &lt;span&gt;D&lt;/span&gt;&lt;span&gt;E&lt;/span&gt;&lt;span&gt;F&lt;/span&gt;&lt;span&gt;G&lt;/span&gt;&lt;span&gt;H&lt;/span&gt;&lt;span&gt;I&lt;/span&gt;&lt;span&gt;J&lt;/span&gt;&lt;span&gt;K&lt;/span&gt;&lt;span&gt;L&lt;/span&gt;&lt;span&gt;M&lt;/span&gt;&lt;span&gt;N&lt;/span&gt;&lt;span&gt;O&lt;/span&gt;&lt;span&gt;P&lt;/span&gt;&lt;span&gt;Q&lt;/span&gt;&lt;span&gt;R&lt;/span&gt;&lt;span&gt;S&lt;/span&gt;&lt;span&gt;T&lt;/span&gt;&lt;span&gt;W&lt;/span&gt;&lt;span&gt;X&lt;/span&gt;&lt;span&gt;Y&lt;/span&gt;&lt;span&gt;Z&lt;/span&gt;
+    &lt;/nav&gt;
+   &lt;/main&gt;
+  &lt;/vitamin-indexes&gt;</code></pre></div></div>
+  <button id="short-indexes" type="button">只显示 A–C 索引</button>
+  <button id="restore-indexes" type="button">恢复全部索引</button>
+  <output id="selected-index" aria-live="polite"></output>
+  <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>const list = document.querySelector('vitamin-indexes');
+list.indexes = ['A', 'B', 'C'];
+list.hasTop = true;
+list.addEventListener('change', event => {
+  document.querySelector('#selected-index').textContent = `当前索引：${event.detail.current}`;
+});</code></pre></div>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const list = document.querySelector('vitamin-indexes');
+      const original = [...list.querySelectorAll('.vitamin-indexes__letters a, .vitamin-indexes__letters span')].map(item => item.textContent.trim());
+      document.querySelector('#short-indexes').addEventListener('click', () => { list.indexes = ['A', 'B', 'C']; list.hasTop = true; });
+      document.querySelector('#restore-indexes').addEventListener('click', () => { list.indexes = original; });
+      list.addEventListener('change', event => { document.querySelector('#selected-index').textContent = `当前索引：${event.detail.current}`; });
+    });
+  </script>
+</body>
+</html>

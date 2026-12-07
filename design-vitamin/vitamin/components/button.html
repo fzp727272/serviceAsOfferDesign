@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Button</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="button.css">
+  <link rel="stylesheet" href="icon.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="icon.js" defer></script>
+  <script src="button.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>variant</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-button variant="primary" label="Primary"></vitamin-button></p>
+      <p><vitamin-button variant="secondary" label="Secondary"></vitamin-button></p>
+      <p><vitamin-button variant="tertiary" label="Tertiary"></vitamin-button></p>
+      <p style="background:var(--vitamin-container-brand)"><vitamin-button variant="fourth" label="Fourth"></vitamin-button></p>
+      <p><vitamin-button variant="warn" label="Warn"></vitamin-button></p>
+      <p><vitamin-button variant="fifth" label="Fifth"></vitamin-button></p>
+      <p><vitamin-button variant="sixth" label="Sixth"></vitamin-button></p>
+      <p><vitamin-button variant="text-blue" label="Text blue"></vitamin-button></p>
+      <p><vitamin-button variant="text-black" label="Text black"></vitamin-button></p>
+      <p style="background:var(--vitamin-container-brand)"><vitamin-button variant="text-white" label="Text white"></vitamin-button></p>
+      <p><vitamin-button variant="text-gray" label="Text gray"></vitamin-button></p>
+    </template></div>
+    <h2>size、shape、disabled</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-button size="l" shape="squared" label="Large"></vitamin-button></p>
+      <p><vitamin-button size="m" shape="rounded" label="Medium"></vitamin-button></p>
+      <p><vitamin-button size="s" round label="Small"></vitamin-button></p>
+      <p><vitamin-button size="xs" label="Extra small"></vitamin-button></p>
+      <p><vitamin-button size="xxs" disabled label="禁用"></vitamin-button></p>
+    </template></div>
+    <h2>内容、图标与宽度</h2>
+    <p>图标使用小程序字体，是工程示例。</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-button type="button" name="action" value="buy" text="购买" aria-label="购买商品" icon-start="cart" icon-end="chevron-right"></vitamin-button></p>
+      <p><vitamin-button text="继续" icon-prefix="cart" icon-suffix="chevron-right"></vitamin-button></p>
+      <p><vitamin-button label="显示文字" is-hide-slot>被隐藏的默认内容</vitamin-button></p>
+      <p><vitamin-button text="全宽" width-fix-mode="widthFix" font-size="14px" custom-style="opacity: 0.8"></vitamin-button></p>
+      <p><vitamin-button><span slot="label">自定义标签</span></vitamin-button></p>
+      <p><vitamin-button>
+        <vitamin-icon slot="start-icon" name="cart" size="size20"></vitamin-icon>
+        <span slot="label">查看购物车</span>
+        <vitamin-icon slot="end-icon" name="chevron-right" size="size20"></vitamin-icon>
+      </vitamin-button></p>
+    </template></div>
+  </main>
+</body>
+</html>

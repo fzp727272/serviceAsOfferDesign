@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C Tips</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="tips.css">
+  <script src="tips.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-tips-preview-page">
+  <main class="vitamin-tips-preview">
+    <div class="vitamin-preview-example"><vitamin-tips text="文案内容" arrow-direction="lower-right" color="black" show-del></vitamin-tips><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-tips text=&quot;文案内容&quot; arrow-direction=&quot;lower-right&quot; color=&quot;black&quot; show-del&gt;&lt;/vitamin-tips&gt;</code></pre></div></div>
+    <p class="vitamin-tips-preview__caption">ArrowDirection=Lower Right · Color=Black · Show Del=Yes</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-tips text="取货时出示此码" position="upperMiddle" color="blue" show-close><span>取货码</span></vitamin-tips>
+      <vitamin-tips id="tip-without-arrow" no-show-arrow aria-label="取货提示" max-line="2" max-width="220px" z-index="99">
+        <span>取货码</span><span slot="content">取货时出示此码</span>
+      </vitamin-tips>
+    </template></div>
+    <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>document.querySelector('#tip-without-arrow').showArrow = false;</code></pre></div>
+  </main>
+  <script>document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('#tip-without-arrow').showArrow = false;
+    document.querySelectorAll('vitamin-tips').forEach(tip => tip.show());
+  });</script>
+</body>
+</html>

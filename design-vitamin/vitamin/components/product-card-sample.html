@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C Product Card · ImagePlaceholder Canvas Sample</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="product-card-sample.css">
+  <script src="product-card-sample.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-product-card-preview-page">
+  <main class="vitamin-product-card-preview">
+    <div class="vitamin-preview-example"><vitamin-product-card-sample title="MT500 山地徒步灵活弹性手套 - 黑色" badge="新品" currency="¥" current="79" decimal=".9" price-label="79.9元"></vitamin-product-card-sample><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-product-card-sample
+  title=&quot;MT500 山地徒步灵活弹性手套 - 黑色&quot;
+  badge=&quot;新品&quot;
+  currency=&quot;¥&quot;
+  current=&quot;79&quot;
+  decimal=&quot;.9&quot;
+  price-label=&quot;79.9元&quot;
+&gt;&lt;/vitamin-product-card-sample&gt;</code></pre></div></div>
+    <p class="vitamin-product-card-preview__note">Figma 页面样例；商品照片资源未包含在此静态预览中</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-product-card-sample href="#details" title="查看手套详情" image-label="商品图片占位"></vitamin-product-card-sample>
+      <vitamin-product-card-sample title="自定义商品图片">
+        <span slot="media">商品图片</span>
+      </vitamin-product-card-sample>
+    </template></div>
+    <p id="details" tabindex="-1">Web 扩展 · 商品详情示例：MT500 山地徒步手套</p>
+  </main>
+</body>
+</html>

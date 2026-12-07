@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>我的装备与权益</title>
+  <script>
+    const destination = new URL("equipment-library.html", location.href);
+    destination.search = location.search;
+    destination.searchParams.set("mode", "select");
+    location.replace(destination);
+  </script>
+</head>
+<body><a href="equipment-library.html?mode=select">进入我的装备与权益</a></body>
+</html>

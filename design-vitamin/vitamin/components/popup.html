@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin Popup</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { margin: 0; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-small-regular); }
+    .popup-preview { box-sizing: border-box; position: relative; width: min(375px, 100%); min-height: 640px; margin: 0 auto; padding: var(--vitamin-padding-xl); background: var(--vitamin-background-main); }
+    .popup-preview h1 { margin: 0 0 var(--vitamin-padding-xs); font: var(--vitamin-type-cn-title-small-medium); }
+    .popup-preview p { margin: 0 0 var(--vitamin-padding-m); color: var(--vitamin-content-quiet); }
+    .popup-preview__buttons { display: grid; gap: var(--vitamin-padding-s); }
+    .popup-preview__buttons button { min-height: 44px; padding: var(--vitamin-padding-s); border: 1px solid var(--vitamin-border-brand); background: var(--vitamin-container-neutral); color: var(--vitamin-content-brand); font: inherit; cursor: pointer; }
+    .popup-preview__status { margin-top: var(--vitamin-padding-xl); color: var(--vitamin-content-quiet); }
+    .popup-preview .vitamin-popup__body p { margin: 0; }
+    .popup-preview__buttons button:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: 2px; }
+  </style>
+  <script src="popup.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main class="popup-preview">
+    <h1>通用弹层</h1>
+    <p>确认、取消会通知调用方；点遮罩等同取消，右上角关闭不触发取消。</p>
+    <div class="popup-preview__buttons">
+      <button type="button" data-direction="up">打开底部弹层</button>
+      <button type="button" data-direction="down">打开顶部弹层</button>
+      <button type="button" data-direction="left">打开右侧弹层</button>
+    </div>
+    <div class="popup-preview__status" role="status" aria-live="polite">请选择弹出方向</div>
+    <div class="vitamin-preview-example"><vitamin-popup id="popup" direction="up" title="弹层标题" show-close-btn cancel-btn-text="取消" confirm-btn-text="确定">
+      <p slot="body">这是弹层内容。点击确认或取消，或使用右上角关闭按钮。</p>
+    </vitamin-popup><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-popup
+  id=&quot;popup&quot;
+  direction=&quot;up&quot;
+  title=&quot;弹层标题&quot;
+  show-close-btn
+  cancel-btn-text=&quot;取消&quot;
+  confirm-btn-text=&quot;确定&quot;
+&gt;
+      &lt;p slot=&quot;body&quot;&gt;这是弹层内容。点击确认或取消，或使用右上角关闭按钮。&lt;/p&gt;
+    &lt;/vitamin-popup&gt;</code></pre></div></div>
+    <p>sub-title 当前仅保存属性，不渲染副标题。</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <button id="open-styled-popup" type="button">打开自定义弹层</button>
+      <vitamin-popup id="styled-popup" title="自定义弹层" sub-title="副标题" direction="up" position-mode="fixed" z-index="1000" show-close-btn confirm-btn-text="确定" custom-body-style="padding: 16px" custom-side-module-style="max-width: 100%" custom-footer-style="gap: 8px">
+        <p slot="body">自定义正文间距。</p>
+        <span slot="footer">底部补充内容</span>
+      </vitamin-popup>
+    </template></div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const popup = document.querySelector('#popup');
+      const status = document.querySelector('.popup-preview__status');
+      document.querySelector('#open-styled-popup').addEventListener('click', () => document.querySelector('#styled-popup').open());
+      document.querySelectorAll('.popup-preview__buttons button').forEach(button => {
+        button.addEventListener('click', () => {
+          popup.direction = button.dataset.direction;
+          popup.open();
+        });
+      });
+      popup.addEventListener('confirm', () => { status.textContent = '已确认'; });
+      popup.addEventListener('cancel', () => { status.textContent = '已取消'; });
+      popup.querySelector('.vitamin-popup__close').addEventListener('click', () => { status.textContent = '已关闭'; });
+    });
+  </script>
+</body>
+</html>

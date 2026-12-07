@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · NavBar verified variants</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="search-input.css">
+  <link rel="stylesheet" href="nav-bar.css">
+  <script src="search-input.js" defer></script>
+  <script src="nav-bar.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-navbar-demo-page">
+  <main class="vitamin-navbar-demo">
+    <section>
+      <h2>Title · Light</h2>
+      <div class="vitamin-preview-example"><vitamin-nav-bar title="标题" can-back="false" home-href="index.html"></vitamin-nav-bar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-nav-bar title=&quot;标题&quot; can-back=&quot;false&quot; home-href=&quot;index.html&quot;&gt;&lt;/vitamin-nav-bar&gt;</code></pre></div></div>
+    </section>
+    <section>
+      <h2>Search · Light</h2>
+      <div class="vitamin-preview-example"><vitamin-nav-bar variant="search" home-href="nav-bar.html"></vitamin-nav-bar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-nav-bar variant=&quot;search&quot; home-href=&quot;nav-bar.html&quot;&gt;&lt;/vitamin-nav-bar&gt;</code></pre></div></div>
+    </section>
+    <section>
+      <h2>Search+back · Dark</h2>
+      <div class="vitamin-preview-example"><vitamin-nav-bar variant="search-back" theme="dark" home-href="nav-bar.html"></vitamin-nav-bar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-nav-bar variant=&quot;search-back&quot; theme=&quot;dark&quot; home-href=&quot;nav-bar.html&quot;&gt;&lt;/vitamin-nav-bar&gt;</code></pre></div></div>
+    </section>
+    <section>
+      <h2>Logo · Light</h2>
+      <div class="vitamin-preview-example"><vitamin-nav-bar variant="logo"></vitamin-nav-bar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-nav-bar variant=&quot;logo&quot;&gt;&lt;/vitamin-nav-bar&gt;</code></pre></div></div>
+    </section>
+    <section>
+      <h2>属性别名与搜索文案</h2>
+      <div class="vitamin-preview-example"><template data-preview-usage>
+        <vitamin-nav-bar type="search" mode="Light" placeholder="搜索商品" time="10:30" home-href="nav-bar.html"></vitamin-nav-bar>
+      </template></div>
+    </section>
+  </main>
+</body>
+</html>

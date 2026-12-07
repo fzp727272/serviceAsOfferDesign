@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Searchbar snapshot</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="search-input.css">
+  <link rel="stylesheet" href="searchbar.css">
+  <script src="search-input.js" defer></script>
+  <script src="searchbar.js" defer></script>
+  <style>body{width:375px;min-height:44px;margin:var(--vitamin-padding-4xs);background:var(--vitamin-container-brand);font:var(--vitamin-type-cn-body-small-regular)}</style>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <p>此示例仅覆盖页面级 Scan+Search 快照，不是 Figma Search 主组件集；返回、城市选择、筛选与搜索状态尚未实现。</p>
+  <div class="vitamin-preview-example"><vitamin-searchbar placeholder="搜索商品/运动/款号" aria-label="搜索商品、运动或款号" scan-label="扫码"></vitamin-searchbar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-searchbar
+  placeholder=&quot;搜索商品/运动/款号&quot;
+  aria-label=&quot;搜索商品、运动或款号&quot;
+  scan-label=&quot;扫码&quot;
+&gt;&lt;/vitamin-searchbar&gt;</code></pre></div></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-searchbar placeholder="搜索" aria-label="搜索商品" scan-label="扫描商品" value="跑步" disabled></vitamin-searchbar>
+  </template></div>
+  <output aria-live="polite"></output>
+  <script>
+    const status = document.querySelector('output');
+    document.addEventListener('vitamin-searchbar-submit', e => { status.textContent = `提交的查询：${e.detail.query}`; });
+    document.addEventListener('vitamin-searchbar-scan', () => { status.textContent = '已收到扫码请求；预览不调用相机。'; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Logo</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="logo.css">
+  <script src="logo.js" defer></script>
+  <style>
+    body { margin: var(--vitamin-padding-xl); font: var(--vitamin-type-cn-body-small-regular); background: var(--vitamin-background-main); }
+    .logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--vitamin-padding-m); }
+    figure { margin: 0; }
+    .preview { display: flex; align-items: center; justify-content: center; min-height: 160px; background: var(--vitamin-container-quiet); }
+    .preview--dark { background: var(--vitamin-container-brand); }
+    figcaption { margin-top: var(--vitamin-padding-xs); }
+  </style>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <div class="logos">
+    <figure><div class="preview"><div class="vitamin-preview-example"><vitamin-logo type="favicon-white" width="120px"></vitamin-logo><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-logo type=&quot;favicon-white&quot; width=&quot;120px&quot;&gt;&lt;/vitamin-logo&gt;</code></pre></div></div></div><figcaption>favicon-white</figcaption></figure>
+    <figure><div class="preview"><div class="vitamin-preview-example"><vitamin-logo type="favicon-brand" width="120px"></vitamin-logo><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-logo type=&quot;favicon-brand&quot; width=&quot;120px&quot;&gt;&lt;/vitamin-logo&gt;</code></pre></div></div></div><figcaption>favicon-brand</figcaption></figure>
+    <figure><div class="preview"><div class="vitamin-preview-example"><vitamin-logo type="symbol-brand" width="120px"></vitamin-logo><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-logo type=&quot;symbol-brand&quot; width=&quot;120px&quot;&gt;&lt;/vitamin-logo&gt;</code></pre></div></div></div><figcaption>symbol-brand</figcaption></figure>
+    <figure><div class="preview preview--dark"><div class="vitamin-preview-example"><vitamin-logo type="symbol-white" width="120px"></vitamin-logo><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-logo type=&quot;symbol-white&quot; width=&quot;120px&quot;&gt;&lt;/vitamin-logo&gt;</code></pre></div></div></div><figcaption>symbol-white</figcaption></figure>
+    <figure><div class="preview"><div class="vitamin-preview-example"><vitamin-logo type="complete-brand" width="120px"></vitamin-logo><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-logo type=&quot;complete-brand&quot; width=&quot;120px&quot;&gt;&lt;/vitamin-logo&gt;</code></pre></div></div></div><figcaption>complete-brand</figcaption></figure>
+    <figure><div class="preview preview--dark"><div class="vitamin-preview-example"><vitamin-logo type="complete-white" width="120px"></vitamin-logo><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-logo type=&quot;complete-white&quot; width=&quot;120px&quot;&gt;&lt;/vitamin-logo&gt;</code></pre></div></div></div><figcaption>complete-white</figcaption></figure>
+    <figure><div class="preview"><div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-logo src="icons/logo-complete-brand.svg" alt="迪卡侬标志" width="120px"></vitamin-logo>
+    </template></div></div><figcaption>自定义图片与替代文本</figcaption></figure>
+  </div>
+</body>
+</html>

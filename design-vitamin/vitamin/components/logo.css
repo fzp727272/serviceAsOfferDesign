@@ -1,0 +1,12 @@
+.vitamin-logo { display: inline-block; width: 120px; height: auto; object-fit: contain; }
+.vitamin-logo__canvas { display: inline-block; position: relative; aspect-ratio: 1; overflow: hidden; }
+.vitamin-logo__canvas::before { content: ""; display: block; width: 200px; max-width: 100%; }
+.vitamin-logo__canvas--favicon-white { background: var(--vitamin-content-inverse); }
+.vitamin-logo__canvas--favicon-brand { background: var(--vitamin-content-brand); }
+.vitamin-logo__canvas .vitamin-logo {
+  position: absolute;
+  inset: 20.28% 12.37% 17.55% 12.51%;
+  width: 75.12%;
+  height: 62.17%;
+}
+.vitamin-logo__canvas--symbol-white .vitamin-logo { inset: 19.17% 12.38% 18.67% 12.5%; }

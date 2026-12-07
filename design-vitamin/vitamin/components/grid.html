@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="grid.css">
+  <title>Vitamin Grid</title>
+  <script src="grid.js" defer></script>
+  <style>
+    vitamin-grid { gap: var(--vitamin-padding-xs); margin: var(--vitamin-padding-m); }
+    vitamin-grid > div { padding: var(--vitamin-padding-m); background: var(--vitamin-container-quiet); }
+  </style>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <div class="vitamin-preview-example"><vitamin-grid id="grid"><div>第一列</div><div>第二列</div><div>第三列</div></vitamin-grid><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-grid id=&quot;grid&quot;&gt;&lt;div&gt;第一列&lt;/div&gt;&lt;div&gt;第二列&lt;/div&gt;&lt;div&gt;第三列&lt;/div&gt;&lt;/vitamin-grid&gt;
+&lt;script&gt;
+  document.addEventListener(&#x27;DOMContentLoaded&#x27;, () =&gt; {
+    document.querySelector(&#x27;#grid&#x27;).columns = [&#x27;1&#x27;, &#x27;120px&#x27;, 2];
+  });
+&lt;/script&gt;</code></pre></div></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelector('#grid').columns = ['1', '120px', 2];
+    });
+  </script>
+</body>
+</html>

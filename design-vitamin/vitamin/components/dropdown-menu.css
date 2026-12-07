@@ -1,0 +1,17 @@
+:where(body.vitamin-dropdown-preview-page *, .vitamin-dropdown-menu, .vitamin-dropdown-menu *) { box-sizing: border-box; }
+body.vitamin-dropdown-preview-page { margin: var(--vitamin-padding-4xs); min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); font-synthesis: none; }
+.vitamin-dropdown-preview { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-2xl); }
+.vitamin-dropdown-menu { display: flex; width: 160px; height: 32px; align-items: center; justify-content: space-between; padding: var(--vitamin-padding-4xs) var(--vitamin-padding-xs); background: var(--vitamin-container-neutral); }
+.vitamin-dropdown-menu__price,
+.vitamin-dropdown-menu__filter { display: flex; height: 32px; flex: 0 0 auto; align-items: center; gap: var(--vitamin-padding-3xs); padding: var(--vitamin-padding-4xs) var(--vitamin-padding-s); white-space: nowrap; }
+.vitamin-dropdown-menu__price { background: var(--vitamin-container-neutral); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-dropdown-menu__price img,
+.vitamin-dropdown-menu__filter img { display: block; width: 12px; height: 12px; flex: 0 0 12px; }
+.vitamin-dropdown-menu__filter { color: var(--vitamin-content-brand); font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-dropdown-menu__filter-label { font: var(--vitamin-type-cn-auxiliary-medium-bold); }
+.vitamin-dropdown-menu__count { font: var(--vitamin-type-en-num-extral-small-bold); }
+.vitamin-dropdown-preview__caption { margin: var(--vitamin-padding-4xs); color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); text-align: center; }
+.vitamin-dropdown-menu { position: relative; }
+.vitamin-dropdown-menu > button { border: 0; background: transparent; cursor: pointer; }
+.vitamin-dropdown-menu > button:disabled { color: var(--vitamin-content-quiet); cursor: default; }
+.vitamin-dropdown-menu > [slot$="-panel"] { position: absolute; inset: 100% 0 auto; z-index: 1; padding: var(--vitamin-padding-xs); background: var(--vitamin-container-neutral); }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Tabs Type 1</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="tabs.css">
+  <script src="tabs.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body style="margin:var(--vitamin-padding-4xs);font:var(--vitamin-type-cn-body-small-regular)">
+  <div class="vitamin-preview-example"><vitamin-tabs selected-index="0"><div class="vitamin-tabs" role="tablist" aria-label="商品分类">
+    <div class="vitamin-tabs__item" role="tab" aria-selected="true">运动球鞋</div>
+    <div class="vitamin-tabs__item" role="tab" aria-selected="false">服装类</div>
+    <div class="vitamin-tabs__item" role="tab" aria-selected="false">背包类</div>
+    <div class="vitamin-tabs__item" role="tab" aria-selected="false">器械类</div>
+    <div class="vitamin-tabs__item" role="tab" aria-selected="false">配件类</div>
+  </div></vitamin-tabs><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-tabs selected-index=&quot;0&quot;&gt;&lt;div class=&quot;vitamin-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;商品分类&quot;&gt;
+    &lt;div class=&quot;vitamin-tabs__item&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;&gt;运动球鞋&lt;/div&gt;
+    &lt;div class=&quot;vitamin-tabs__item&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;服装类&lt;/div&gt;
+    &lt;div class=&quot;vitamin-tabs__item&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;背包类&lt;/div&gt;
+    &lt;div class=&quot;vitamin-tabs__item&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;器械类&lt;/div&gt;
+    &lt;div class=&quot;vitamin-tabs__item&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;配件类&lt;/div&gt;
+  &lt;/div&gt;&lt;/vitamin-tabs&gt;</code></pre></div></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-tabs id="availability" aria-label="库存分类" type="underline" scrollable default-active-key="all" position="relative"></vitamin-tabs>
+  </template></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-tabs aria-label="配送方式">
+      <button slot="item" type="button">自提</button>
+      <button slot="item" type="button">配送</button>
+    </vitamin-tabs>
+  </template></div>
+  <p role="status" id="category"></p>
+  <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>const tabs = document.querySelector('#availability');
+tabs.enableFirstScroll = true;
+tabs.enableAnimation = true;
+tabs.addEventListener('onChange', event => {
+  document.querySelector('#category').textContent = `当前分类：${event.detail.data.name}`;
+});
+tabs.items = [
+  { key: 'all', name: '全部' },
+  { key: 'archived', name: '已归档', disabled: true },
+  { key: 'available', name: '有货', badge: 3, badgeType: 'negative' }
+];</code></pre></div>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelector('#availability');
+      tabs.enableFirstScroll = true;
+      tabs.enableAnimation = true;
+      tabs.addEventListener('onChange', event => {
+        document.querySelector('#category').textContent = `当前分类：${event.detail.data.name}`;
+      });
+      tabs.items = [{ key: 'all', name: '全部' }, { key: 'archived', name: '已归档', disabled: true }, { key: 'available', name: '有货', badge: 3, badgeType: 'negative' }];
+    });
+  </script>
+</body>
+</html>

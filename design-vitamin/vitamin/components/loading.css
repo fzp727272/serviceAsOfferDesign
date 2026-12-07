@@ -1,0 +1,13 @@
+:where(body.vitamin-loading-preview-page *, .vitamin-loading-mask, .vitamin-loading-mask *, .vitamin-loading-list, .vitamin-loading-list *, .vitamin-loading, .vitamin-loading *) { box-sizing: border-box; }
+body.vitamin-loading-preview-page { margin: 0; min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); font-synthesis: none; }
+.vitamin-loading-preview { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-2xl); }
+.vitamin-loading { display: flex; width: 104px; height: 104px; align-items: center; justify-content: center; border-radius: 8px; background: color-mix(in srgb, var(--vitamin-container-neutral) 80%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.vitamin-loading-preview__caption { margin: 0; color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); letter-spacing: var(--vitamin-type-letter-spacing); text-align: center; }
+.vitamin-loading-mask { position: fixed; inset: 0; z-index: 9999999; display: flex; align-items: center; justify-content: center; background: transparent; }
+.vitamin-loading-list { display: flex; height: 56px; width: 100%; align-items: center; justify-content: center; }
+.vitamin-loading-mask[hidden], .vitamin-loading-list[hidden] { display: none; }
+.vitamin-loading-spinner { position: relative; flex: none; width: 48px; height: 48px; overflow: hidden; border-radius: 50%; background: conic-gradient(var(--vitamin-content-brand) 10%, transparent 90%); -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 80%, #000 100%, transparent 100%); mask: radial-gradient(closest-side, transparent 80%, #000 80%, #000 100%, transparent 100%); transform: rotateX(-46deg) rotateY(28deg); animation: vitamin-loading-spin 1s linear infinite; }
+.vitamin-loading-spinner::after { content: ""; position: absolute; top: 0; left: 45%; width: 5px; height: 5px; border-radius: 50%; background: var(--vitamin-content-brand); }
+.vitamin-loading-list__scale { width: 48px; height: 48px; transform: scale(.5); }
+@keyframes vitamin-loading-spin { from { transform: rotateX(-46deg) rotateY(28deg) rotateZ(0); } to { transform: rotateX(-46deg) rotateY(28deg) rotateZ(-1turn); } }
+@media (prefers-reduced-motion: reduce) { .vitamin-loading-spinner { animation: none; } }

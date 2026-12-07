@@ -1,0 +1,37 @@
+:where(body.vitamin-tips-preview-page *, .vitamin-tips, .vitamin-tips *) { box-sizing: border-box; }
+body.vitamin-tips-preview-page { margin: var(--vitamin-padding-4xs); min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); font-synthesis: none; }
+.vitamin-tips-preview { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-xl); }
+.vitamin-tips { position: relative; display: flex; flex-direction: column; align-items: flex-end; }
+.vitamin-tips[hidden], .vitamin-tips__close[hidden], .vitamin-tips__arrow[hidden] { display: none; }
+.vitamin-tips__bubble { display: flex; width: 98px; max-width: 343px; align-items: flex-start; gap: var(--vitamin-padding-xs); padding: 7px var(--vitamin-padding-s); color: var(--vitamin-content-inverse); background: var(--vitamin-container-overlay); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.vitamin-tips__bubble p { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; flex: 1 1 0; min-width: 0; margin: var(--vitamin-padding-4xs); font: var(--vitamin-type-cn-auxiliary-medium-regular); text-align: justify; }
+.vitamin-tips__close { display: flex; flex: 0 0 18px; width: 18px; height: 18px; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.vitamin-tips__close:focus-visible { outline: 2px solid var(--vitamin-content-inverse); }
+.vitamin-tips__close img { display: block; width: 16px; height: 16px; }
+.vitamin-tips__arrow { display: block; flex: 0 0 auto; width: 36px; height: 7px; }
+.vitamin-tips-preview__caption { margin: var(--vitamin-padding-4xs); color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); text-align: center; }
+vitamin-tips { display: contents; }
+vitamin-tips[data-anchored] { display: inline-block; position: relative; }
+vitamin-tips[data-anchored] > .vitamin-tips { position: absolute; width: max-content; }
+.vitamin-tips__bubble { width: max-content; }
+.vitamin-tips[data-position$="Left"] { align-items: flex-start; }
+.vitamin-tips[data-position$="Middle"] { align-items: center; }
+.vitamin-tips[data-position^="upper"] { flex-direction: column-reverse; }
+.vitamin-tips[data-position^="upper"] > img { transform: rotate(180deg); }
+.vitamin-tips:is([data-position="left"], [data-position="right"]) { align-items: center; flex-direction: row; }
+.vitamin-tips[data-position="left"] { flex-direction: row-reverse; }
+.vitamin-tips:is([data-position="left"], [data-position="right"]) > img, .vitamin-tips[data-color="blue"] > img { display: none; }
+.vitamin-tips:is([data-position="left"], [data-position="right"]):not([data-no-arrow])::after { content: ""; flex: none; border-block: 6px solid transparent; border-left: 7px solid var(--tip-arrow, var(--vitamin-container-overlay)); }
+.vitamin-tips[data-position="left"]::after { transform: rotate(180deg); }
+.vitamin-tips[data-color="blue"] { --tip-arrow: var(--vitamin-container-brand); }
+.vitamin-tips[data-color="blue"] .vitamin-tips__bubble { background: var(--tip-arrow); }
+.vitamin-tips[data-color="blue"]:is([data-position^="lower"], [data-position^="upper"]):not([data-no-arrow])::after { content: ""; width: 36px; height: 7px; background: var(--tip-arrow); clip-path: polygon(12px 0,24px 0,18px 100%); }
+.vitamin-tips[data-position^="upper"]::after { transform: rotate(180deg); }
+vitamin-tips[data-anchored] > [data-position^="lower"] { bottom: calc(100% + 4px); }
+vitamin-tips[data-anchored] > [data-position^="upper"] { top: calc(100% + 4px); }
+vitamin-tips[data-anchored] > [data-position$="Left"] { left: calc(50% - 18px); }
+vitamin-tips[data-anchored] > [data-position$="Right"] { right: calc(50% - 18px); }
+vitamin-tips[data-anchored] > [data-position$="Middle"] { left: 50%; transform: translateX(-50%); }
+vitamin-tips[data-anchored] > :is([data-position="left"], [data-position="right"]) { top: 50%; transform: translateY(-50%); }
+vitamin-tips[data-anchored] > [data-position="left"] { left: calc(100% + 4px); }
+vitamin-tips[data-anchored] > [data-position="right"] { right: calc(100% + 4px); }

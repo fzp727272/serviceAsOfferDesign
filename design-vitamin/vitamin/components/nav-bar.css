@@ -1,0 +1,30 @@
+.vitamin-navbar-demo-page { margin: 0; }
+.vitamin-navbar-demo { width: min(375px, 100%); margin: 0 auto; }
+.vitamin-navbar-demo h2 { font: var(--vitamin-type-cn-body-medium-medium); }
+.vitamin-navbar { max-width: 100%; color: var(--vitamin-content-neutral); background: var(--vitamin-container-neutral); font-family: var(--vitamin-font-cn); }
+.vitamin-navbar--dark { color: var(--vitamin-content-inverse); background: var(--vitamin-container-catchy); }
+.vitamin-navbar__status { display: flex; height: 44px; box-sizing: border-box; align-items: center; justify-content: space-between; padding: var(--vitamin-padding-xs) var(--vitamin-padding-m); }
+.vitamin-navbar__time { width: 54px; font: var(--vitamin-type-en-num-large); letter-spacing: 0.5px; text-align: center; }
+.vitamin-navbar__status-icons { width: 66px; height: 12px; object-fit: contain; }
+.vitamin-navbar__main { position: relative; display: flex; height: 48px; box-sizing: border-box; align-items: center; justify-content: space-between; padding: var(--vitamin-padding-xs) var(--vitamin-padding-xs) var(--vitamin-padding-xs) var(--vitamin-padding-s); }
+.vitamin-navbar__actions { display: flex; flex: none; align-items: center; }
+.vitamin-navbar__title + .vitamin-navbar__wechat { margin-inline-start: auto; }
+.vitamin-navbar__back, .vitamin-navbar__home { display: grid; width: 32px; height: 32px; box-sizing: border-box; flex: none; place-items: center; padding: var(--vitamin-padding-2xs); border: 0; background: transparent; color: inherit; cursor: pointer; }
+.vitamin-navbar__home::before { width: 24px; height: 24px; content: ""; background: currentColor; -webkit-mask: url("icons/tabbar-home-unselected-verified.svg") center / contain no-repeat; mask: url("icons/tabbar-home-unselected-verified.svg") center / contain no-repeat; }
+.vitamin-navbar__divider { width: 1px; height: 20px; margin: 0 var(--vitamin-padding-xs); background: currentColor; opacity: .3; }
+.vitamin-navbar--dark .vitamin-navbar__back { border-radius: 50%; background: color-mix(in srgb, var(--vitamin-container-catchy) 20%, transparent); }
+.vitamin-navbar__back img { width: 24px; height: 24px; }
+.vitamin-navbar__title { position: absolute; top: 50%; left: 50%; max-width: calc(100% - 180px); overflow: hidden; transform: translate(-50%, -50%); font: var(--vitamin-type-cn-body-large-bold); letter-spacing: var(--vitamin-type-letter-spacing); text-overflow: ellipsis; white-space: nowrap; }
+.vitamin-navbar__main--with-home .vitamin-navbar__title { max-width: calc(100% - 200px); }
+.vitamin-navbar__wechat { width: 87px; height: 32px; flex: none; object-fit: contain; }
+.vitamin-navbar__main--search { justify-content: flex-start; gap: var(--vitamin-padding-s); padding-right: var(--vitamin-padding-xs); padding-left: var(--vitamin-padding-s); }
+.vitamin-navbar--dark .vitamin-navbar__main--search { padding-right: var(--vitamin-padding-s); }
+.vitamin-navbar__search { min-width: 0; flex: 1; }
+.vitamin-navbar__search vitamin-search-bar { --vitamin-search-bar-width: 100%; --vitamin-search-bar-height: 32px; --vitamin-search-bar-gap: var(--vitamin-padding-xs); --vitamin-search-bar-radius: var(--vitamin-radius-round); --vitamin-search-bar-background: var(--vitamin-container-quiet); display: block; min-width: 0; }
+.vitamin-navbar__search .vitamin-search-input { padding: 0 var(--vitamin-padding-s); color: var(--vitamin-content-tertiary); }
+.vitamin-navbar__search .vitamin-search-input .vitamin-search-input__text, .vitamin-navbar__search .vitamin-search-input .vitamin-search-input__text::placeholder { color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.vitamin-navbar--dark .vitamin-navbar__search vitamin-search-bar { --vitamin-search-bar-background: color-mix(in srgb, var(--vitamin-container-catchy) 20%, transparent); --vitamin-search-bar-icon: url("icons/search.svg"); }
+.vitamin-navbar--dark .vitamin-navbar__search .vitamin-search-input, .vitamin-navbar--dark .vitamin-navbar__search .vitamin-search-input__text, .vitamin-navbar--dark .vitamin-navbar__search .vitamin-search-input__text::placeholder { color: var(--vitamin-content-inverse); }
+.vitamin-navbar__logo { display: block; width: 140px; height: 21px; flex: none; object-fit: contain; }
+.vitamin-navbar__main--logo { justify-content: space-between; padding-left: var(--vitamin-padding-m); }
+.vitamin-navbar__back:focus-visible, .vitamin-navbar__home:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

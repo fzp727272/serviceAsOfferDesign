@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "vitamin-mini-icon";
+  src: url("./icons/vitamin-icon-v0.1.27.ttf") format("truetype");
+  font-display: block;
+}
+
+vitamin-icon { display: inline-flex; position: relative; flex: none; vertical-align: middle; }
+.vitamin-icon__glyph { display: block; width: 1em; height: 1em; font-family: "vitamin-mini-icon"; font-style: normal; font-weight: normal; line-height: 1; }
+.vitamin-icon__badge { position: absolute; left: 100%; top: -8px; margin-left: -8px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--vitamin-container-brand); color: var(--vitamin-content-inverse); font: var(--vitamin-type-en-auxiliary-small-regular); white-space: nowrap; }
+.vitamin-icon__badge[data-color="negative"] { background: var(--vitamin-status-negative); }

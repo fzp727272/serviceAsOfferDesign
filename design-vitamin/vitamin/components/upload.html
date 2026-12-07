@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C Upload · Two Images + Add</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="upload.css">
+  <script src="upload.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-upload-preview-page">
+  <main class="vitamin-upload-preview">
+    <div class="vitamin-preview-example"><vitamin-upload count="2" show-add aria-label="图片上传示意，已选两张图片"></vitamin-upload><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-upload count=&quot;2&quot; show-add aria-label=&quot;图片上传示意，已选两张图片&quot;&gt;&lt;/vitamin-upload&gt;</code></pre></div></div>
+    <p class="vitamin-upload-preview__caption">两张已选图片 + 添加图片入口 · 仅静态展示</p>
+    <p>Web 扩展 · 选择本地图片，点击缩略图移除；不上传文件</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-upload interactive multiple show-add aria-label="本地图片"></vitamin-upload>
+      <vitamin-upload interactive show-add disabled aria-label="禁用图片选择"></vitamin-upload>
+    </template></div>
+  </main>
+</body>
+</html>

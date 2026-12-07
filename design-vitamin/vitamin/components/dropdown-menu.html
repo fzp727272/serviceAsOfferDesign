@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C DropdownMenu · Overview Composite</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="dropdown-menu.css">
+  <script src="dropdown-menu.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-dropdown-preview-page">
+  <main class="vitamin-dropdown-preview">
+    <div class="vitamin-preview-example"><vitamin-dropdown-menu price-label="价格" filter-label="筛选" count="3" aria-label="筛选菜单示例"></vitamin-dropdown-menu><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-dropdown-menu
+  price-label=&quot;价格&quot;
+  filter-label=&quot;筛选&quot;
+  count=&quot;3&quot;
+  aria-label=&quot;筛选菜单示例&quot;
+&gt;&lt;/vitamin-dropdown-menu&gt;</code></pre></div></div>
+    <p class="vitamin-dropdown-preview__caption">Overview 静态组合 · 非 DropdownMenu 交互变体</p>
+    <p>Web 扩展 · 展开条件后选择，Esc 收起</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-dropdown-menu id="choices" count="0">
+        <div slot="price-panel" hidden>
+          <label><input type="radio" name="order" checked>默认排序</label>
+          <label><input type="radio" name="order">价格升序</label>
+        </div>
+        <div slot="filter-panel" hidden><label><input type="checkbox">仅看新品</label></div>
+      </vitamin-dropdown-menu>
+      <vitamin-dropdown-menu disabled price-label="不可用">
+        <span slot="price-label">不可用</span>
+        <span slot="filter-label">筛选</span>
+        <div slot="price-panel" hidden>禁用的选项</div>
+      </vitamin-dropdown-menu>
+    </template></div>
+    <script>
+      addEventListener('DOMContentLoaded', () => {
+        const choices = document.querySelector('#choices');
+        choices.addEventListener('change', ({ target }) => {
+          if (target.type === 'checkbox') choices.setAttribute('count', Number(target.checked));
+          if (target.type === 'radio') choices.setAttribute('price-label', target.parentNode.textContent);
+        });
+      });
+    </script>
+  </main>
+</body>
+</html>
