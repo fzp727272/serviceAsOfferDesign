@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>预约弹层动画回归测试</title>
+<p id="result">点击按钮运行动画测试。</p>
+<button type="button" id="run-test" disabled>运行动画测试</button>
+<iframe title="服务详情" src="../02-service-detail.html?category=bike" style="width: 100%; height: 800px; border: 0"></iframe>
+<script>
+  const result = document.querySelector('#result');
+  const runButton = document.querySelector('#run-test');
+  const frame = document.querySelector('iframe');
+  frame.addEventListener('load', () => { runButton.disabled = false; });
+  runButton.addEventListener('click', async () => {
+    runButton.disabled = true;
+    result.textContent = '运行中…';
+    delete result.dataset.status;
+    let started = false;
+    try {
+      const doc = frame.contentDocument;
+      if (doc.querySelector('dialog[open]')) throw new Error('请先关闭服务详情中的弹窗');
+      const trigger = doc.querySelector('[aria-label="查看更多可约日期和时段"]');
+      if (!trigger) throw new Error('未找到预约入口');
+      trigger.click();
+      started = true;
+      const start = performance.now();
+      let frames = 0;
+      await new Promise((resolve, reject) => {
+        function check() {
+          const dialog = doc.querySelector('[data-store-time-popup] dialog[open]');
+          if (dialog) {
+            frames++;
+            const mask = dialog.parentElement;
+            if (mask.scrollTop !== 0) {
+              reject(new Error(`弹层遮罩发生滚动：${mask.scrollTop}px`));
+              return;
+            }
+          }
+          if (performance.now() - start < 500) requestAnimationFrame(check);
+          else if (!frames) reject(new Error('弹层未打开'));
+          else resolve();
+        }
+        requestAnimationFrame(check);
+      });
+      result.textContent = '通过：弹层打开期间遮罩未滚动';
+      result.dataset.status = 'pass';
+    } catch (error) {
+      result.textContent = `失败：${error.message}`;
+      result.dataset.status = 'fail';
+      console.error(error);
+    } finally {
+      if (started) frame.contentDocument.querySelector('[data-stp-close]')?.click();
+      runButton.disabled = false;
+    }
+  });
+</script>
+</html>

@@ -17,17 +17,6 @@
 .service-detail .service-attributes img{width:15px;height:15px}
 .service-detail .app :is(.service-switcher,.store-selection,.process-section,.maintenance-guide,.arrival-notes,.service-help){margin:0;padding:20px;border:0;background:#fff}
 .service-detail .app :is(.service-switcher h2,.store-selection h2,.section-title,.maintenance-heading){margin:0;font-size:16px;line-height:24px;font-weight:700}
-.service-detail .app .service-switcher-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.service-detail .service-switcher-head>span{color:var(--mid);font-size:12px;white-space:nowrap}
-.service-detail .app .service-options{gap:10px}
-.service-detail .app .service-option{position:relative;min-height:104px;gap:6px;padding:12px;border:1px solid var(--line);box-shadow:none;background:#fff}
-.service-detail .app .service-option[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:var(--container-commercial-light)}
-.service-detail .app .service-option[aria-pressed="true"]:after{content:"";position:absolute;right:0;bottom:0;width:18px;height:18px;background:var(--brand) url("assets/figma/selection-check.svg") center/18px 18px no-repeat}
-.service-detail .app .service-option-name{font-size:14px;line-height:20px;font-weight:700}
-.service-detail .app .service-option-price{font-size:20px;line-height:24px;color:var(--ink);font-variant-numeric:tabular-nums}
-.service-detail .app .service-option[aria-pressed="true"] .service-option-price{color:var(--brand)}
-.service-detail .app .service-option-blurb{font-size:12px;line-height:18px;padding-right:4px}
-.service-detail .app .compare-toggle{min-height:44px;justify-content:space-between;padding:0;margin-top:8px;font-size:13px}
 .service-detail .app .compare-chevron{transform:none}
 .service-detail .app .store-selection{gap:4px}
 .service-detail .app .store-summary-more{min-height:32px;font-size:13px}
@@ -156,8 +145,6 @@
 /* Figma 1049:247: compact package selection and store availability. */
 .service-detail .app :is(.service-switcher,.store-selection,.process-section,.maintenance-guide,.arrival-notes,.service-help){padding-left:16px;padding-right:16px}
 .service-detail .app .service-switcher{padding-top:12px;padding-bottom:12px}
-.service-detail .app .service-options{gap:8px}
-.service-detail .app .service-option{min-height:91px;gap:4px;padding:8px 12px}
 .service-detail .app .store-selection{padding-top:12px;padding-bottom:12px}
 .service-detail .app .store-summary-surface{min-width:0;grid-template-columns:minmax(0,1fr);gap:0}
 .service-detail .store-summary-title{min-width:0}
@@ -187,8 +174,6 @@
 }
 @media(max-width:360px){
  .service-detail .app :is(.hero-copy,.service-switcher,.store-selection,.process-section,.maintenance-guide,.arrival-notes,.service-help){padding-left:16px;padding-right:16px}
- .service-detail .app .service-option{padding:10px}
- .service-detail .app .service-option-name{font-size:13px}
  .service-detail .app .footer{padding-left:16px;padding-right:16px;gap:10px}
  .service-detail .app .footer .primary{width:144px}
  .service-detail .app .footer .purchase-button{width:144px}
@@ -204,10 +189,24 @@
 .service-detail .app .hero-copy h1{font:var(--vitamin-type-cn-title-small-bold)}
 .service-detail .app .service-summary{font:var(--vitamin-type-cn-auxiliary-medium-regular)}
 .service-detail .app .body-scroll > :is(.service-switcher,.store-selection,.process-section,.maintenance-guide,.arrival-notes,.service-help){padding:var(--vitamin-padding-m)}
-.service-detail .app .service-option{min-height:64px;gap:var(--vitamin-padding-2xs);padding:var(--vitamin-padding-xs) var(--vitamin-padding-s)}
-.service-detail .app .service-option-name{font:var(--vitamin-type-cn-auxiliary-medium-medium)}
-.service-detail .app .service-option-blurb{color:var(--vitamin-content-quiet);font:var(--vitamin-type-cn-auxiliary-medium-regular);padding-right:16px}
-.service-detail .app .compare-toggle{margin-top:var(--vitamin-padding-2xs);font:var(--vitamin-type-cn-link-medium-medium)}
+.service-detail .app .service-switcher-head{display:flex;align-items:center;justify-content:space-between;gap:var(--vitamin-padding-xs);margin-bottom:var(--vitamin-padding-xs)}
+.service-detail .app .service-switcher-head h2{font:var(--vitamin-type-cn-body-medium-bold)}
+.service-detail .app .service-options--cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(90px,1fr);grid-template-rows:repeat(3,auto);column-gap:var(--vitamin-padding-xs);row-gap:0;overflow-x:auto;overscroll-behavior-x:contain}
+/* Reserve 16px after three cards and their gaps to reveal the next option. */
+.service-detail .app .service-options--cards:has(.service-option:nth-child(4)){grid-auto-columns:max(84px,calc(33.333% - 13.333px))}
+.service-detail .app .service-options-hint{margin:var(--vitamin-padding-xs) 0 0;color:var(--vitamin-content-quiet);font:var(--vitamin-type-cn-auxiliary-medium-regular)}
+.service-detail .app .service-option{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--vitamin-padding-s);width:100%;min-height:0;padding:var(--vitamin-padding-s) var(--vitamin-padding-m);border:0;border-radius:var(--vitamin-radius-regular);box-shadow:none;background:var(--vitamin-background-main)}
+.service-detail .app .service-options--cards .service-option{grid-column:span 1;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:1 / -1;align-items:start;gap:var(--vitamin-padding-3xs);padding:var(--vitamin-padding-s) var(--vitamin-padding-xs);border:1px solid var(--vitamin-border-light);background:var(--vitamin-background-alternative)}
+.service-detail .app .service-options--cards .service-option[aria-pressed="true"]{border-color:var(--vitamin-border-brand);background:var(--vitamin-container-commercial-neutral-light)}
+.service-detail .app .service-options--cards .service-option:focus-visible{outline-offset:-3px}
+.service-detail .app .service-option-copy{display:grid;gap:var(--vitamin-padding-3xs);justify-items:start}
+.service-detail .app .service-option-name{color:var(--vitamin-content-neutral);font:var(--vitamin-type-cn-body-small-bold)}
+.service-detail .app .service-option-price{display:flex;justify-content:flex-end;min-height:24px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.service-detail .app .service-options--cards .service-option-price{justify-content:flex-start;min-height:0;margin-block-start:var(--vitamin-padding-2xs)}
+.service-detail .app .service-option-blurb{color:var(--vitamin-content-quiet);font:var(--vitamin-type-cn-auxiliary-medium-regular)}
+.service-detail .app .service-options--single{border:0}
+.service-detail .app .service-options--single .service-option{background:var(--vitamin-background-alternative)}
+.service-detail .app .compare-toggle{width:auto;min-height:44px;margin-block:calc(-1 * var(--vitamin-padding-xs));justify-content:flex-end;gap:var(--vitamin-padding-2xs);padding:0;border-radius:var(--vitamin-radius-regular);background:transparent;color:var(--vitamin-content-brand);font:var(--vitamin-type-cn-link-medium-medium);white-space:nowrap}
 .service-detail .app .applicable-stores-head{display:flex;align-items:center;justify-content:space-between;gap:var(--vitamin-padding-2xs)}
 .service-detail .app .store-selection{border-radius:12px}
 .service-detail .app .applicable-stores-title{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--vitamin-padding-xs)}
@@ -236,7 +235,7 @@
 .service-detail .availability-list dt{font:var(--vitamin-type-cn-auxiliary-medium-medium)}
 .service-detail .availability-list dd{margin:var(--vitamin-padding-2xs) 0 0;color:var(--vitamin-content-quiet);font:var(--vitamin-type-cn-auxiliary-medium-regular)}
 .service-detail .app .service-content-summary,.service-detail .app .service-step-list p{font:var(--vitamin-type-cn-auxiliary-medium-regular)}
-.service-detail .app .service-step-list strong{font:var(--vitamin-type-cn-auxiliary-medium-medium)}
+.service-detail .app .service-step-list strong{font:var(--vitamin-type-cn-body-small-bold)}
 .service-detail .app :is(.maintenance-reason-copy p,.maintenance-card .subtle,.maintenance-system ul,.maintenance-outcome,.maintenance-notice p,.arrival-notes .row){font:var(--vitamin-type-cn-auxiliary-medium-regular)}
-.service-detail .app :is(.maintenance-reason-copy strong,.maintenance-system-head strong,.maintenance-notice-title){font:var(--vitamin-type-cn-auxiliary-medium-medium)}
+.service-detail .app :is(.maintenance-reason-copy strong,.maintenance-system-head strong,.maintenance-notice-title){font:var(--vitamin-type-cn-body-small-bold)}
 .service-detail .app .benefit-context-note{margin:0;padding:var(--vitamin-padding-s) var(--vitamin-padding-m);background:var(--vitamin-container-commercial-neutral-light);font:var(--vitamin-type-cn-auxiliary-medium-regular)}

@@ -2077,14 +2077,15 @@ body[data-page="checkout"] .service-section .booking-trigger:active { background
 .booking-trigger-copy { flex: 1; min-width: 0; }
 .booking-trigger-copy .booking-trigger-label { display: block; color: #616161; font-size: 12px; font-weight: 400; line-height: 18px; }
 .booking-trigger-copy strong { display: block; margin-top: 4px; color: #101010; font-size: 14px; font-weight: 600; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.booking-trigger-action { display: flex; align-items: center; justify-content: flex-end; gap: 2px; min-width: 44px; min-height: 44px; color: #3643ba; font-size: 13px; font-weight: 650; }
+.booking-trigger-action { display: flex; align-self: flex-end; align-items: center; justify-content: flex-end; gap: 2px; min-width: 44px; min-height: 20px; color: #3643ba; font-size: 13px; font-weight: 650; }
 .booking-trigger-action img { width: 16px; height: 16px; }
+.booking-trigger-copy strong, .related-products ul { font-size: 14px; }
 body[data-page="checkout"] .service-section .booking-summary { padding: 8px 0; }
 .booking-summary-title { display: block; color: #616161; font-size: 12px; line-height: 18px; }
 .booking-summary strong { display: block; margin-top: 4px; color: #101010; font-size: 14px; font-weight: 600; line-height: 20px; }
 body[data-page="checkout"] .service-section .related-products { margin-top: 12px; }
 .related-products h4 { margin-bottom: 4px; color: #616161; font-size: 12px; line-height: 18px; font-weight: 400; }
-.related-products ul { color: #101010; font-size: 14px; line-height: 20px; font-weight: 600; }
+.related-products ul { color: #101010; line-height: 20px; font-weight: 600; }
 .nav .more:after {
   display: none;
 }

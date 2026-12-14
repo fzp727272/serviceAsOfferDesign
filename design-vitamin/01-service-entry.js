@@ -21,28 +21,11 @@
     document.querySelector("#home-design-notes").open = true;
   });
 
-  function recommendedServiceIds() {
-    return {
-      bike: ["bike-inspection", "bike-maintenance"],
-      other: ["bike-inspection", "bike-maintenance"],
-      racket: ["badminton-stringing"],
-      ski: ["ski-waxing", "ski-maintenance"],
-    }[selectedEquipment.category] || [];
-  }
-
   function renderRecommendations() {
     const section = document.querySelector(".recommendations");
     section.hidden = equipmentState === "none" || !document.querySelector(".personal-benefits").hidden;
     if (section.hidden || typeof serviceCatalog === "undefined") return;
-    const ids = recommendedServiceIds();
-    document.querySelector("#recommended-services").innerHTML = serviceCatalog
-      .filter(service => ids.includes(service.id))
-      .map(service => {
-        const amount = Math.min(...service.options.map(option => option.price));
-        const price = formatServicePrice(amount);
-        const fixed = price.split(".")[1]?.length ?? 0;
-        return `<button type="button" class="recommendation-item" data-service="${escapeHTML(service.id)}" aria-label="${escapeHTML(service.title)}，参考价 ${price} 元起"><span>${escapeHTML(service.title)}</span><span class="recommendation-price"><vitamin-price size="medium" color="primary" fixed="${fixed}" price="${amount}"></vitamin-price><span>起</span></span></button>`;
-      }).join("");
+    renderRecommendedServices(document.querySelector("#recommended-services"), selectedEquipment.category);
   }
 
   function renderEquipment() {
@@ -51,7 +34,7 @@
     const empty = equipmentState === "none";
     const entries = empty ? [] : equipmentBenefits(selectedEquipment.id);
     const picker = new URL("equipment-library.html", location.href);
-    picker.search = new URLSearchParams({ mode: "select", selectedEquipment: selectedEquipment.id, equipmentState, return: location.href });
+    picker.search = new URLSearchParams({ selectedEquipment: selectedEquipment.id, equipmentState, return: location.href });
     bar.hidden = empty;
     document.querySelector("#equipment-totals").hidden = empty;
     emptyBar.hidden = !empty;
@@ -161,7 +144,7 @@
   function serviceCard(service) {
     const price = Math.min(...service.options.map(option => option.price));
     const imageType = service.id === "tennis-stringing" ? "tennis" : service.category;
-    const tags = equipmentState === "has" && recommendedServiceIds().includes(service.id)
+    const tags = equipmentState === "has" && recommendedServiceIds(selectedEquipment.category).includes(service.id)
       ? ["为你推荐", ...service.tags]
       : service.tags;
     const formattedPrice = formatServicePrice(price);
@@ -323,7 +306,7 @@
       return;
     }
     if (event.target.closest('[data-action="equipment"]')) {
-      navigate("equipment-library.html", { mode: "select", selectedEquipment: selectedEquipment.id, equipmentState, return: location.href });
+      navigate("equipment-library.html", { selectedEquipment: selectedEquipment.id, equipmentState, return: location.href });
     }
     if (event.target.closest('[data-action="appointment"]')) {
       const target = orderActionTarget();

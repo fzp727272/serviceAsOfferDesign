@@ -69,8 +69,8 @@ body.vitamin-app[data-page="order"] .presentation .artboard .status-title {
   font-weight: 700;
 }
 body.vitamin-app[data-page="order"] .presentation .artboard .status-sub {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--vitamin-font-auxiliary-medium-size);
+  line-height: var(--vitamin-font-auxiliary-medium-line-height);
 }
 body.vitamin-app[data-page="order"] .presentation .artboard .check {
   width: 44px;
@@ -121,15 +121,15 @@ body.vitamin-app[data-page="order"] .presentation .artboard .body .row {
   min-height: 44px;
   padding: 12px 0;
   border-bottom: 1px solid #ededed;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--vitamin-font-auxiliary-medium-size);
+  line-height: var(--vitamin-font-auxiliary-medium-line-height);
 }
 body.vitamin-app[data-page="order"] .presentation .artboard .body .row:last-child {
   border-bottom: 0;
 }
 body.vitamin-app[data-page="order"] .presentation .artboard .body .row strong {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--vitamin-font-auxiliary-medium-size);
+  line-height: var(--vitamin-font-auxiliary-medium-line-height);
   font-weight: 600;
   color: var(--ink);
 }
@@ -804,8 +804,8 @@ body[data-page="schedule"] .booking-store-divider {
   transform: translateX(-50%);
   background: var(--content-neutral);
   color: #fff;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--vitamin-font-auxiliary-medium-size);
+  line-height: var(--vitamin-font-auxiliary-medium-line-height);
 }
 .payment-loading-toast[hidden] { display: none !important; }
 .loading-indicator {

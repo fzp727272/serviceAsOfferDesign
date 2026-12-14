@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="vitamin/components/tabs.css">
   <link rel="stylesheet" href="vitamin/components/tag.css">
   <link rel="stylesheet" href="vitamin/components/price.css">
-  <link rel="stylesheet" href="01-service-entry.css?v=benefit-label-leading">
+  <link rel="stylesheet" href="01-service-entry.css?v=text-category-tabs">
+  <link rel="stylesheet" href="components/equipment-service-lists.css">
   <link rel="stylesheet" href="journey-panel.css">
   <link rel="stylesheet" href="variants/tab-icons-prototype.css">
   <script src="variants/tab-icons-prototype.js" defer></script>
@@ -26,11 +27,13 @@
   <script src="vitamin/components/price.js" defer></script>
   <script src="journey-map.js" defer></script>
   <script src="service-catalog.js" defer></script>
+  <script src="components/equipment-recommendations.js" defer></script>
   <script src="equipment-data.js" defer></script>
   <script src="benefit-fixtures.js?v=equipment-overview" defer></script>
   <script src="vitamin/components/link.js" defer></script>
   <script src="benefit-list.js?v=benefit-label-leading" defer></script>
-  <script src="01-service-entry.js?v=benefit-preview" defer></script>
+  <script src="01-service-entry.js?v=equipment-unified" defer></script>
+  <link rel="stylesheet" href="body-typography.css">
 </head>
 <body>
   <main class="figma-preview">
@@ -59,7 +62,7 @@
                 </div>
               </div>
             </section>
-            <section class="personal directory-personal" aria-label="我的装备与服务">
+            <section class="personal directory-personal equipment-service-lists" aria-label="我的装备与服务">
               <div class="equipment-header">
                 <h2 class="personal-heading">我的装备</h2>
                 <span id="equipment-totals"></span>
@@ -85,9 +88,9 @@
           <section class="directory" id="service-directory" aria-label="服务目录">
               <vitamin-tabs id="service-category-tabs" type="underline" position="sticky" selected-index="0" aria-label="服务分类">
                 <nav class="category-nav vitamin-tabs" aria-label="服务分类">
-                  <button type="button" class="category vitamin-tabs__item is-active" role="tab" aria-selected="true" data-category="bike" aria-controls="category-bike"><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="16" r="5"/><circle cx="25" cy="16" r="5"/><path d="m7 16 6-10 6 10H7m4-12h5m-2 4h8m3 8L21 3h-4"/></svg><span>自行车</span></button>
-                  <button type="button" class="category vitamin-tabs__item" role="tab" aria-selected="false" data-category="badminton" aria-controls="category-badminton"><svg viewBox="0 0 32 24" aria-hidden="true"><ellipse cx="19" cy="9" rx="6" ry="8" transform="rotate(42 19 9)"/><path d="m14 15-9 8m10-15 7 3m-4-7 6 3m-8 5 6-8"/></svg><span>羽毛球 / 网球</span></button>
-                  <button type="button" class="category vitamin-tabs__item" role="tab" aria-selected="false" data-category="ski" aria-controls="category-ski"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 19 13 4l7 10 4-7 6 12H3Zm7-10 3 2 2-3M4 22h24"/></svg><span>滑雪</span></button>
+                  <button type="button" class="category vitamin-tabs__item is-active" role="tab" aria-selected="true" data-category="bike" aria-controls="category-bike"><span>自行车</span></button>
+                  <button type="button" class="category vitamin-tabs__item" role="tab" aria-selected="false" data-category="badminton" aria-controls="category-badminton"><span>羽毛球 / 网球</span></button>
+                  <button type="button" class="category vitamin-tabs__item" role="tab" aria-selected="false" data-category="ski" aria-controls="category-ski"><span>滑雪</span></button>
                 </nav>
               </vitamin-tabs>
             <div id="service-groups"></div>
@@ -152,7 +155,7 @@
           <ul>
             <li>「我的装备」标题后显示全部装备和权益数量，装备右侧入口可浏览完整权益并切换装备。</li>
             <li>「浏览服务」定位至目录；点击推荐项或目录服务进入对应服务详情，底部「我的订单」进入订单页。</li>
-            <li>分类栏用于定位而非筛选：滚动时同步高亮并吸顶，也可用方向键、Home 和 End 切换。</li>
+            <li>分类栏使用文字与下划线，用于定位而非筛选：滚动时同步高亮并吸顶，也可用方向键、Home 和 End 切换。</li>
           </ul>
           <h3>内容与原型边界</h3>
           <p>目录参考价取该服务各方案中的最低价格并标注「起」，具体方案以服务详情为准。推荐、装备、订单和权益均为示例数据，不代表真实订单、个人推荐结果或权益资格；本原型不进行真实支付或权益兑换。</p>

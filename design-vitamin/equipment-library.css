@@ -22,27 +22,28 @@
 .screen:has(.equipment-selection-footer:not([hidden])) { display: flex; flex-direction: column; }
 .screen:has(.equipment-selection-footer:not([hidden])) .scroll-area { flex: 1; min-height: 0; }
 .equipment-selection-footer { display: flex; flex: none; align-items: center; gap: 12px; padding: 12px 16px max(12px, var(--safe)); border-top: 1px solid var(--line); background: #fff; }
-.equipment-selection-summary { display: grid; flex: 1; min-width: 0; gap: 2px; font-size: 12px; line-height: 18px; }
-.equipment-selection-summary span { color: var(--muted); }
-.equipment-selection-summary strong { overflow: hidden; font-size: 14px; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
-.equipment-selection-footer button { flex: 0 0 160px; min-height: 48px; border: 0; border-radius: 0; background: var(--accent); color: #fff; font-size: 15px; line-height: 22px; font-weight: 650; }
-.equipment-selection-footer button:disabled { background: #bdbdbd; cursor: not-allowed; }
-.equipment-card.equipment-card-selectable { position: relative; display: block; padding: 0; border-color: var(--line); cursor: pointer; }
+.equipment-selection-summary { display: grid; flex: 1; min-width: 0; gap: var(--vitamin-padding-3xs); color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.equipment-selection-summary strong { overflow: hidden; font: var(--vitamin-type-cn-body-small-medium); text-overflow: ellipsis; white-space: nowrap; }
+.equipment-selection-footer vitamin-button { flex: 0 1 160px; min-width: 120px; }
+.equipment-card-selectable { position: relative; cursor: pointer; }
 .equipment-card-selectable:has(input:checked) { border-color: var(--vitamin-border-brand); background: var(--vitamin-container-commercial-neutral-light); }
-.equipment-select { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 88px; padding: 12px; cursor: pointer; }
-.equipment-select:active { background: var(--accent-soft); }
+.equipment-select { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: var(--vitamin-padding-xs); cursor: pointer; }
+.equipment-select .equipment-card-main { grid-area: 1 / 1; }
+.equipment-select-indicator { grid-area: 1 / 2; }
 .equipment-select input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
 .equipment-select-indicator { width: 20px; height: 20px; background: url("vitamin/components/icons/radio-default-20.svg") center / contain no-repeat; }
 .equipment-select input:checked + .equipment-select-indicator { background-image: url("vitamin/components/icons/radio-selected-20.svg"); }
 .equipment-select input:focus-visible + .equipment-select-indicator { outline: 2px solid var(--accent); outline-offset: 3px; }
-.equipment-selection-empty { margin: 0; padding: 16px; color: var(--muted); font-size: 13px; }
-.equipment-rights { padding: var(--vitamin-padding-xs) var(--vitamin-padding-s); border-top: 1px solid var(--vitamin-border-light); background: var(--vitamin-container-neutral); color: var(--muted); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
-.equipment-card-selectable:has(input:checked) .equipment-rights { background: transparent; }
-.equipment-rights .benefit-card { display: flex; align-items: center; justify-content: space-between; gap: var(--vitamin-spacing-xs); }
-.equipment-rights .benefit-card + .benefit-card { border-top: 1px solid var(--vitamin-border-light); }
-.equipment-rights .benefit-copy strong, .equipment-rights .benefit-copy small { display: block; }
-.equipment-rights .benefit-copy strong { color: var(--ink); font: var(--vitamin-type-cn-body-small-bold); }
-.equipment-rights .benefits-link { min-height: 44px; flex: none; }
+.equipment-selection-empty { padding: var(--vitamin-padding-3xl) var(--vitamin-padding-m); background: var(--vitamin-container-neutral); text-align: center; }
+.equipment-selection-empty strong { font: var(--vitamin-type-cn-body-medium-bold); }
+.equipment-selection-empty p { margin: var(--vitamin-padding-xs) 0 0; color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-body-small-regular); }
+.equipment-rights { margin-top: var(--vitamin-padding-s); padding-top: var(--vitamin-padding-s); border-top: 1px solid var(--vitamin-border-light); color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.equipment-rights-heading { color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.equipment-rights .benefit-details { min-width: 0; }
+.equipment-rights .benefit-details small { display: block; color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.equipment-rights, .equipment-recommendation-list { display: grid; gap: var(--vitamin-padding-xs); }
+.equipment-recommendations { margin-top: var(--vitamin-padding-s); padding-top: var(--vitamin-padding-s); border-top: 1px solid var(--vitamin-border-light); }
+.equipment-recommendation-list { margin-top: var(--vitamin-padding-xs); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
 }
@@ -225,99 +226,17 @@ button:focus-visible {
   padding: 12px 0 max(24px, var(--safe));
   background: var(--background);
 }
-.equipment-summary {
-  display: grid;
-  gap: 8px;
-  margin: 0 16px;
-  padding: 12px;
-  border: 1px solid #ededed;
-  background: #fff;
-}
-.equipment-summary-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.equipment-summary-title {
-  margin: 0;
-  font-size: 16px;
-  line-height: 24px;
-}
-.equipment-summary-note {
-  margin: 2px 0 0;
-  color: #949494;
-  font-size: 10px;
-  line-height: 15px;
-}
-.equipment-count {
-  color: var(--accent);
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 32px;
-  white-space: nowrap;
-}
-.equipment-count small {
-  font-size: 12px;
-}
-.equipment-add-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 8px;
-  background: var(--background);
-  color: var(--muted);
-  font-size: 10px;
-}
-.equipment-add-button {
-  min-height: 24px;
-  padding: 0 8px;
-  border: 1px solid #949494;
-  background: #fff;
-  color: var(--accent);
-  font-size: 10px;
-  white-space: nowrap;
-}
 .equipment-tabs {
-  position: sticky;
   top: 92px;
   z-index: 4;
-  display: flex;
-  overflow-x: auto;
-  margin-top: 12px;
-  padding: 0 4px;
   border-bottom: 1px solid var(--line);
-  background: #fff;
+  background: var(--vitamin-container-neutral);
   scrollbar-width: none;
 }
 .equipment-tabs::-webkit-scrollbar {
   display: none;
 }
-.equipment-tab {
-  position: relative;
-  flex: 0 0 auto;
-  min-width: 65px;
-  height: 48px;
-  padding: 0 9px;
-  border: 0;
-  background: #fff;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.equipment-tab[aria-selected="true"] {
-  color: var(--accent);
-  font-weight: 700;
-}
-.equipment-tab[aria-selected="true"]::after {
-  position: absolute;
-  right: 14px;
-  bottom: 0;
-  left: 14px;
-  height: 3px;
-  background: var(--accent);
-  content: "";
-}
+.equipment-tabs .vitamin-tabs__item { min-height: 44px; align-items: center; }
 .equipment-list {
   display: grid;
   gap: 16px;
@@ -337,122 +256,63 @@ button:focus-visible {
 }
 .equipment-group-heading h2 {
   margin: 0;
-  font-size: 16px;
-  line-height: 24px;
+  font: var(--vitamin-type-cn-body-small-bold);
 }
 .equipment-group-heading span {
-  color: var(--muted);
-  font-size: 10px;
+  color: var(--vitamin-content-quiet);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
 }
 .equipment-card {
   display: grid;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid #ededed;
-  background: #fff;
+  padding: var(--vitamin-padding-s);
+  border: 1px solid transparent;
+  background: var(--vitamin-container-neutral);
 }
 .equipment-card-main {
   display: grid;
   grid-template-columns: 58px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: var(--vitamin-padding-xs);
 }
 .equipment-card-main img {
   width: 58px;
   height: 58px;
-  object-fit: cover;
+  object-fit: contain;
   background: var(--soft);
 }
 .equipment-card-copy {
   min-width: 0;
 }
-.equipment-source {
-  display: inline-block;
-  margin-bottom: 3px;
-  padding: 2px 5px;
-  background: #ebf2fe;
-  color: var(--accent);
-  font-size: 10px;
-}
-.equipment-source.other {
-  background: var(--soft);
-  color: var(--muted);
-}
 .equipment-card-copy h3 {
-  overflow: hidden;
   margin: 0;
-  font-size: 14px;
-  line-height: 20px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font: var(--vitamin-type-cn-body-small-bold);
 }
 .equipment-card-copy p {
-  overflow: hidden;
   margin: 2px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.equipment-card-copy small {
-  display: block;
-  overflow: hidden;
-  margin-top: 2px;
-  color: #949494;
-  font-size: 12px;
-  line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.equipment-card-copy .inline-check-icon {
-  width: 16px;
-  height: 16px;
-  margin-left: 0;
-  color: var(--vitamin-content-brand);
-  vertical-align: -3px;
-}
-.equipment-status {
+.equipment-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 8px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 10px;
-  line-height: 15px;
+  gap: var(--vitamin-padding-xs);
+  padding: var(--vitamin-padding-xs) var(--vitamin-padding-m);
+  background: var(--vitamin-container-neutral);
+  color: var(--vitamin-content-quiet);
+  font: var(--vitamin-type-cn-body-small-medium);
 }
-.equipment-status.positive {
-  background: #edf8f2;
-  color: #149b65;
+.equipment-summary-copy { display: grid; gap: var(--vitamin-padding-2xs); }
+.equipment-summary-copy strong { color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-small-bold); }
+.equipment-summary-copy span { font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+.equipment-summary .vitamin-button {
+  min-height: 44px;
 }
-.equipment-status.neutral {
-  background: var(--soft);
-  color: var(--muted);
+.equipment-group-items {
+  display: grid;
+  gap: var(--vitamin-padding-xs);
 }
-.equipment-status-copy {
-  min-width: 0;
-}
-.equipment-status-copy strong {
-  display: block;
-  font-size: 11px;
-}
-.equipment-status-copy small {
-  display: block;
-  margin-top: 1px;
-  color: var(--muted);
-  font-size: 9px;
-}
-.equipment-status button {
-  flex: 0 0 auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  font-weight: 700;
-  white-space: nowrap;
+.equipment-card-copy p {
+  color: var(--vitamin-content-quiet);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
 }
 .live-region {
   position: absolute;

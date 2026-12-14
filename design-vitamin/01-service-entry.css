@@ -135,13 +135,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .wallet .benefit-copy strong { font: var(--vitamin-type-cn-body-small-bold); }
 .wallet-footer { display: flex; justify-content: center; border-top: 1px solid var(--border-light); }
 .wallet-footer .vitamin-link { justify-content: center; width: 100%; min-height: 44px; }
-.directory { margin-top: var(--vitamin-padding-xs); padding-bottom: 18px; }
+.directory {  padding-bottom:var(--vitamin-padding-s); }
 .category-nav { position: sticky; z-index: 3; top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: transparent; }
 .category-nav.vitamin-tabs[data-type] { align-items: stretch; gap: var(--vitamin-spacing-xs); padding: var(--vitamin-padding-xs) var(--vitamin-padding-m); }
 .category-nav.is-stuck { background: var(--vitamin-background-main); }
 .category { position: relative; display: flex; min-width: 0; align-items: stretch; justify-content: center; padding: 0 2px; border: 0; background: none; color: var(--muted); font-size: 12px; line-height: 18px; white-space: nowrap; }
-.category-nav[data-type] .category { flex: 1 1 auto; flex-direction: row; align-items: center; gap: var(--vitamin-spacing-2xs);  padding: var(--vitamin-padding-xs) 0; border: 0; background: transparent; font: var(--vitamin-type-cn-auxiliary-medium-medium); letter-spacing: 0; }
-.category svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.category-nav[data-type] .category { min-height: 44px; flex: 1 1 auto; align-items: center; padding: var(--vitamin-padding-xs) 0; border: 0; background: transparent; font: var(--vitamin-type-cn-auxiliary-medium-medium); letter-spacing: 0; }
 .category-nav[data-type] .category[aria-selected="true"] { color: var(--brand); font-weight: 700; }
 .category > span { position: relative; display: flex; align-items: center; }
 .category.is-active, .category[aria-selected="true"] { color: var(--brand); font: var(--vitamin-type-cn-auxiliary-medium-bold); }

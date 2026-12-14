@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>服务详情门店预览回归测试</title>
+<p id="result">运行中…</p>
+<iframe title="服务详情" src="../02-service-detail.html?category=bike&test=checkout-list" style="width: 402px; height: 874px; border: 0"></iframe>
+<script>
+  const result = document.querySelector('#result');
+  const frame = document.querySelector('iframe');
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  frame.addEventListener('load', async () => {
+    const doc = frame.contentDocument;
+    const win = frame.contentWindow;
+    const waitFor = async selector => {
+      for (let i = 0; i < 100; i++) {
+        const element = doc.querySelector(selector);
+        if (element) return element;
+        await new Promise(resolve => setTimeout(resolve, 20));
+      }
+      throw new Error(`未找到 ${selector}`);
+    };
+    try {
+      assert(/^2\.3km｜/.test(doc.querySelector('.applicable-store-copy p').textContent), '距离应位于地址前');
+      const style = win.getComputedStyle(doc.querySelector('.availability-affordance'));
+      assert(style.borderWidth === '0px' && style.color === 'rgb(97, 97, 97)', '可约日期入口应为灰色且无边框');
+      doc.querySelector('[data-open-store-sheet]').click();
+      await waitFor('[data-stp-city]');
+      const previewCards = doc.querySelector('.stp-store-list').innerHTML;
+      assert(doc.querySelectorAll('.stp-store-actions').length === 3 && doc.querySelectorAll('.stp-store-hours').length === 3, '门店列表应显示导航、联系和营业时间');
+      const city = doc.querySelector('[data-stp-city]');
+      city.value = 'hangzhou';
+      city.dispatchEvent(new win.Event('change', {bubbles: true}));
+      doc.querySelector('[data-stp-store="hz-west"]').click();
+      doc.querySelector('[data-stp-confirm]').click();
+      await new Promise(resolve => setTimeout(resolve, 0));
+      assert(doc.querySelector('.applicable-store-copy p').textContent.startsWith('4.2km｜'), '确认门店后应更新地址');
+      doc.querySelector('[data-open-availability]').click();
+      await waitFor('[data-stp-more]');
+      doc.querySelector('[data-stp-more]').click();
+      assert(doc.querySelector('[data-stp-close]') && !doc.querySelector('[data-stp-back]'), '预览门店列表应显示关闭按钮');
+      assert(doc.querySelectorAll('.stp-store-actions').length === 3, '两个预览入口应显示相同的门店操作');
+      doc.querySelector('[data-stp-close]').click();
+      assert(!doc.querySelector('[data-store-time-popup]'), '关闭按钮应关闭弹窗');
+      const checkout = win.StoreTimePicker.open({root: doc.querySelector('.app'), mode: 'checkout', continueLabel: '确认'});
+      (await waitFor('[data-stp-more]')).click();
+      assert(doc.querySelector('[data-stp-back]') && doc.querySelector('.stp-store-actions'), '其他流程应保留返回按钮和门店操作');
+      assert(doc.querySelector('.stp-store-list').innerHTML === previewCards, '服务详情和结算门店列表应一致');
+      doc.querySelector('[data-stp-back]').click();
+      assert(doc.querySelector('[data-stp-more]'), '返回按钮应回到时间选择');
+      doc.dispatchEvent(new win.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+      assert(await checkout === null, '取消预约选择不应确认门店');
+      result.textContent = '通过：门店预览、切换和关闭';
+      result.dataset.status = 'pass';
+    } catch (error) {
+      result.textContent = `失败：${error.message}`;
+      result.dataset.status = 'fail';
+      console.error(error);
+    }
+  });
+</script>
+</html>

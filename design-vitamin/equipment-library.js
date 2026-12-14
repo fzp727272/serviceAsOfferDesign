@@ -7,15 +7,14 @@
     ];
     const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
     const tabs = document.getElementById("equipment-tabs");
+    const tabsControl = document.getElementById("equipment-tabs-control");
     const list = document.getElementById("equipment-list");
     const scrollArea = document.getElementById("scroll-area");
     const live = document.getElementById("live");
     const params = new URLSearchParams(location.search);
-    const selectionMode = params.get("mode") === "select";
     const navigation = document.querySelector("prototype-nav");
-    const availableItems = selectionMode && params.get("equipmentState") === "none" ? [] : equipmentItems;
+    const availableItems = params.get("equipmentState") === "none" ? [] : equipmentItems;
     let selectedId = availableItems.find(item => item.id === params.get("selectedEquipment"))?.id || availableItems[0]?.id;
-    let activeFilter = "all";
     let toastTimer;
 
     function render() {
@@ -24,68 +23,84 @@
         items: availableItems.filter(item => item.category === filter.id)
       }));
       tabs.innerHTML = filters.map(filter => {
-        const count = filter.id === "all" ? availableItems.length : availableItems.filter(item => item.category === filter.id).length;
         const target = filter.id === "all" ? "equipment-list" : `equipment-group-${filter.id}`;
-        return `<button type="button" class="equipment-tab" id="equipment-tab-${filter.id}" role="tab" aria-selected="${activeFilter === filter.id}" aria-controls="${target}" data-equipment-category="${filter.id}">${filter.label} ${count}</button>`;
+        return `<button type="button" id="equipment-tab-${filter.id}" role="tab" aria-controls="${target}" data-equipment-category="${filter.id}">${filter.label}</button>`;
       }).join("");
-      list.innerHTML = !availableItems.length ? '<p class="equipment-selection-empty">还没有关联装备，添加后为你推荐适合的服务</p>' : grouped.map(group => `<section class="equipment-group" id="equipment-group-${group.id}" data-equipment-group="${group.id}" aria-labelledby="equipment-group-title-${group.id}">
+      list.innerHTML = !availableItems.length ? '<div class="equipment-selection-empty"><strong>还没有关联装备</strong><p>添加装备后，可以查看适合的服务与权益</p></div>' : grouped.map(group => `<section class="equipment-group" id="equipment-group-${group.id}" data-equipment-group="${group.id}" aria-labelledby="equipment-group-title-${group.id}">
         <div class="equipment-group-heading"><h2 id="equipment-group-title-${group.id}">${group.label}</h2><span>${group.items.length} 件</span></div>
-        ${group.items.map(item => `<article class="equipment-card${selectionMode ? ' equipment-card-selectable' : ''}">
-          ${selectionMode ? `<label class="equipment-select"><input type="radio" name="selected-equipment" value="${escapeHtml(item.id)}" aria-label="选择${escapeHtml(item.name)}" ${item.id === selectedId ? "checked" : ""}><span class="equipment-select-indicator" aria-hidden="true"></span>` : ''}
+        <div class="equipment-group-items">
+        ${group.items.map(item => `<article class="equipment-card equipment-card-selectable">
+          <label class="equipment-select"><input type="radio" name="selected-equipment" value="${escapeHtml(item.id)}" aria-label="选择${escapeHtml(item.name)}" ${item.id === selectedId ? "checked" : ""}><span class="equipment-select-indicator" aria-hidden="true"></span>
           <div class="equipment-card-main">
             <img src="assets/figma/${item.image}" alt="" width="58" height="58">
-            <div class="equipment-card-copy"><span class="equipment-source ${item.source === "其他品牌" ? "other" : ""}">${item.source}</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.detail)}</p><small>${item.synced ? '<span class="inline-check-icon" role="img" aria-label="已同步"></span> ' : ''}${escapeHtml(item.date)}</small></div>
+            <div class="equipment-card-copy">
+              <h3>${escapeHtml(item.name)}</h3>
+              <p>${escapeHtml(item.detail)} · ${item.synced ? "已同步" : "手动添加"}</p>
+            </div>
           </div>
-          ${selectionMode ? `</label><div class="equipment-rights" data-rights-for="${item.id}"></div>` : `<div class="equipment-status ${item.tone === "brand" ? "" : item.tone}">
-            <div class="equipment-status-copy"><strong>${escapeHtml(item.status)}</strong><small>${escapeHtml(item.note)}</small></div>
-            <button type="button" data-action="equipment-service" data-equipment-index="${equipmentItems.indexOf(item)}" data-title="${escapeHtml(item.action)}">${escapeHtml(item.action)}</button>
-          </div>`}
+          </label>
+          <div class="equipment-rights" id="equipment-rights-${item.id}"></div>
+          <section class="equipment-recommendations" aria-label="${escapeHtml(item.name)}的推荐服务">
+            <div class="equipment-rights-heading">推荐服务</div>
+            <div class="equipment-recommendation-list" id="equipment-recommendations-${item.id}"></div>
+          </section>
         </article>`).join("")}
+        </div>
       </section>`).join("");
-      if (selectionMode) {
-        list.querySelectorAll("[data-rights-for]").forEach(container => {
-          const entries = equipmentBenefits(container.dataset.rightsFor);
-          renderBenefitRows(container, entries);
-          if (!entries.length) container.textContent = "暂无可用权益";
-        });
-      }
-    }
-    if (selectionMode) {
-      navigation.setAttribute("title", "我的装备与权益");
-      document.title = "我的装备与权益 · Vitamin C";
-      document.querySelector(".equipment-summary-title").textContent = "装备与权益";
-      const count = availableItems.reduce((total, item) => total + equipmentBenefits(item.id).length, 0);
-      document.querySelector(".equipment-summary-note").textContent = `${count} 项可用权益 · 选择装备或直接预约`;
-      document.getElementById("equipment-selection-footer").hidden = false;
-      updateSelectionSummary();
-      if (!availableItems.length) {
-        document.querySelector(".equipment-summary-note").textContent = "还没有关联装备";
-        document.querySelector(".equipment-count").innerHTML = "0<small>件</small>";
-        tabs.hidden = true;
-      }
-      list.addEventListener("change", event => {
-        if (event.target.name === "selected-equipment") {
-          selectedId = event.target.value;
-          updateSelectionSummary();
-        }
-      });
-      list.addEventListener("click", event => {
-        const card = event.target.closest(".equipment-card-selectable");
-        if (!card || event.target.closest(".equipment-select, a, button")) return;
-        card.querySelector('input[name="selected-equipment"]').click();
-      });
-      document.getElementById("confirm-equipment").addEventListener("click", () => {
-        if (!selectedId) return;
-        const destination = returnDestination();
-        destination.searchParams.set("selectedEquipment", selectedId);
-        destination.searchParams.delete("equipmentState");
-        location.assign(destination);
+      availableItems.forEach(item => {
+        const entries = equipmentBenefits(item.id);
+        const container = document.getElementById(`equipment-rights-${item.id}`);
+        if (entries.length) {
+          renderBenefitRows(container, entries, { preview: true, includeExpiry: true, showTag: false });
+          const heading = document.createElement("div");
+          heading.className = "equipment-rights-heading";
+          heading.textContent = "装备权益";
+          container.prepend(heading);
+        } else container.hidden = true;
+        renderRecommendedServices(document.getElementById(`equipment-recommendations-${item.id}`), item.category);
       });
     }
+    document.getElementById("equipment-total").textContent = `共 ${availableItems.length} 件装备`;
+    document.getElementById("equipment-selection-footer").hidden = false;
+    updateSelectionSummary();
+    if (!availableItems.length) tabsControl.hidden = true;
+    list.addEventListener("change", event => {
+      if (event.target.name === "selected-equipment") {
+        selectedId = event.target.value;
+        updateSelectionSummary();
+      }
+    });
+    list.addEventListener("click", event => {
+      const card = event.target.closest(".equipment-card-selectable");
+      if (!card || event.target.closest(".equipment-select, vitamin-link, a, button")) return;
+      card.querySelector('input[name="selected-equipment"]').click();
+    });
+    list.addEventListener("click", event => {
+      const button = event.target.closest(".equipment-recommendation-list [data-service]");
+      if (!button) return;
+      const service = serviceCatalog.find(item => item.id === button.dataset.service);
+      if (!service) throw new Error(`未知推荐服务：${button.dataset.service}`);
+      const equipmentId = button.closest(".equipment-card").querySelector('input[name="selected-equipment"]').value;
+      const equipment = availableItems.find(item => item.id === equipmentId);
+      const destination = new URL("02-service-detail.html", location.href);
+      destination.search = new URLSearchParams({
+        entry: "service", category: service.category, name: service.title, group: service.id,
+        description: service.detail, price: Math.min(...service.options.map(option => option.price)),
+        equipment: equipment.name
+      });
+      location.assign(destination);
+    });
+    document.getElementById("confirm-equipment").addEventListener("click", () => {
+      if (!selectedId) return;
+      const destination = returnDestination();
+      destination.searchParams.set("selectedEquipment", selectedId);
+      destination.searchParams.delete("equipmentState");
+      location.assign(destination);
+    });
     function updateSelectionSummary() {
       const selected = availableItems.find(item => item.id === selectedId);
       document.getElementById("selected-equipment-name").textContent = selected ? selected.name : "未选择";
-      document.getElementById("confirm-equipment").disabled = !selected;
+      document.getElementById("confirm-equipment").toggleAttribute("disabled", !selected);
     }
     function returnDestination() {
       const fallback = new URL("01-service-entry.html", location.href);
@@ -100,10 +115,7 @@
     function selectCategory(id) {
       const tab = tabs.querySelector(`#equipment-tab-${id}`);
       if (!tab) throw new Error(`未知装备分类：${id}`);
-      activeFilter = id;
-      tabs.querySelectorAll("[data-equipment-category]").forEach(button => {
-        button.setAttribute("aria-selected", String(button.dataset.equipmentCategory === id));
-      });
+      tabsControl.setAttribute("selected-index", String(filters.findIndex(filter => filter.id === id)));
       const target = id === "all" ? document.getElementById("equipment-list") : document.getElementById(`equipment-group-${id}`);
       const stickyHeight = navigation.offsetHeight + tabs.offsetHeight;
       const top = scrollArea.scrollTop + target.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top - stickyHeight;
@@ -129,20 +141,6 @@
     document.addEventListener("click", event => {
       const action = event.target.closest("[data-action]");
       if (action?.dataset.action === "equipment-add") showToast("添加装备流程尚未连接。");
-      if (action?.dataset.action === "equipment-service") {
-        const item = equipmentItems[Number(action.dataset.equipmentIndex)];
-        if (item.action === "查看设备详情") {
-          location.assign(`equipment-library.html?${new URLSearchParams({ mode: "select", selectedEquipment: item.id })}`);
-          return;
-        }
-        if (item.tone === "positive") {
-          location.assign(benefitBookingUrl("installation", { equipment: item.name, entry: "equipment" }));
-          return;
-        }
-        const next = new URL("02-service-detail.html", location.href);
-        next.search = new URLSearchParams({ category: item.category === "racket" ? "badminton" : item.category === "other" ? "bike" : item.category, equipment: item.name });
-        location.assign(next);
-      }
     });
     navigation.setAttribute("back-label", "返回上一页");
     navigation.setAttribute("back-mode", "history");

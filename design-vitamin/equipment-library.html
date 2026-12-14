@@ -5,18 +5,28 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>我的装备设计稿 · Service as Offer</title>
-  <link rel="stylesheet" href="equipment-library.css?v=20261207-sync-icon">
+  <link rel="stylesheet" href="equipment-library.css?v=equipment-unified">
+  <link rel="stylesheet" href="components/equipment-service-lists.css">
   <link rel="stylesheet" href="components/store-time-picker.css?v=20261109-rule-alignment-popup-motion">
   <link rel="stylesheet" href="journey-panel.css?v=20261109">
   <script src="journey-map.js?v=20261109" defer></script>
   <script src="service-journey.js?v=20261109-journey-map-popup" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
   <link rel="stylesheet" href="vitamin/components/link.css">
+  <link rel="stylesheet" href="vitamin/components/tag.css">
+  <link rel="stylesheet" href="vitamin/components/price.css">
+  <link rel="stylesheet" href="vitamin/components/tabs.css">
+  <script src="vitamin/components/button.js" defer></script>
   <script src="vitamin/components/link.js" defer></script>
+  <script src="vitamin/components/tag.js" defer></script>
+  <script src="vitamin/components/price.js" defer></script>
+  <script src="vitamin/components/tabs.js" defer></script>
   <script src="vitamin/components/nav-bar.js" defer></script>
   <script src="components/prototype-nav.js?v=20261109-shared-nav" defer></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script src="figma-capture-toolbar.js" defer></script>
+  <link rel="stylesheet" href="body-typography.css">
 </head>
 <body>
   <main class="stage">
@@ -25,30 +35,32 @@
         <div class="scroll-area" id="scroll-area">
           <prototype-nav id="back" title="我的装备" back-href="01-service-entry.html" back-label="返回上一页" back-mode="history" sticky></prototype-nav>
           <div class="equipment-summary">
-            <div class="equipment-summary-top">
-              <div><h2 class="equipment-summary-title">我的运动装备</h2><p class="equipment-summary-note"><strong>4</strong> 件迪卡侬设备 · <strong>1</strong> 件其他品牌</p></div>
-              <strong class="equipment-count">5<small>件</small></strong>
+            <div class="equipment-summary-copy">
+              <strong id="equipment-total"></strong>
+              <span>选择装备，查看适用服务与权益</span>
             </div>
-            <div class="equipment-add-row"><span>添加其他品牌或未自动同步的装备</span><button type="button" class="equipment-add-button" data-action="equipment-add">+添加装备</button></div>
+            <vitamin-button variant="text-blue" size="m" label="添加装备" data-action="equipment-add"></vitamin-button>
           </div>
-          <nav class="equipment-tabs" role="tablist" aria-label="装备分类" id="equipment-tabs"></nav>
+          <vitamin-tabs id="equipment-tabs-control" type="underline" position="sticky" scrollable selected-index="0" aria-label="装备分类">
+            <nav class="vitamin-tabs equipment-tabs" id="equipment-tabs"></nav>
+          </vitamin-tabs>
           <section class="equipment-page" aria-label="装备库">
-            <div class="equipment-list" id="equipment-list" role="tabpanel"></div>
+            <div class="equipment-list equipment-service-lists" id="equipment-list" role="tabpanel"></div>
           </section>
         </div>
         <div class="equipment-selection-footer" id="equipment-selection-footer" hidden>
           <div class="equipment-selection-summary" aria-live="polite"><span>已选装备</span><strong id="selected-equipment-name">未选择</strong></div>
-          <button type="button" id="confirm-equipment">确认选择</button>
+          <vitamin-button id="confirm-equipment" variant="primary" size="l" shape="squared" width-fix-mode="widthFix" label="确认选择" disabled></vitamin-button>
         </div>
       </div>
     </div>
     <aside class="design-panel" aria-labelledby="equipment-design-title">
       <p class="design-kicker">SERVICE AS OFFER / PROTOTYPE</p>
       <h1 id="equipment-design-title">我的装备</h1>
-      <p>集中查看账号同步与手动添加的装备，并根据装备类别浏览相关服务提醒。</p>
+      <p>集中查看账号同步与手动添加的装备，并根据装备类别浏览权益和推荐服务。</p>
       <div class="design-facts">
-        <div class="design-fact"><strong>信息层级</strong><span>装备总览 → 品类筛选 → 装备卡片 → 状态提示与服务入口。</span></div>
-        <div class="design-fact"><strong>主要交互</strong><span>品类标签定位装备分组；添加装备和查看服务入口仅展示原型反馈。</span></div>
+        <div class="design-fact"><strong>信息层级</strong><span>装备总数 → 品类定位 → 装备清单；权益与推荐服务沿用首页列表样式。</span></div>
+        <div class="design-fact"><strong>主要交互</strong><span>品类标签定位装备分组；添加装备展示原型反馈，服务与权益入口进入对应原型页面。</span></div>
         <div class="design-fact"><strong>画板规格</strong><span>iPhone 17：402 × 874 CSS px；无手机边框，保留画板阴影。</span></div>
       </div>
       <div class="design-note">装备信息、保养周期、提醒和服务适配均为评审示例，不代表真实数据、权益资格或生产规则。</div>
@@ -58,8 +70,10 @@
   </main>
   <div class="live-region" id="live" aria-live="polite"></div>
   <script src="equipment-data.js?v=20261106-equipment-selection"></script>
+  <script src="service-catalog.js"></script>
+  <script src="components/equipment-recommendations.js"></script>
   <script src="benefit-fixtures.js"></script>
   <script src="benefit-list.js"></script>
-  <script src="equipment-library.js?v=20261207-card-selection"></script>
+  <script src="equipment-library.js?v=equipment-unified"></script>
 </body>
 </html>

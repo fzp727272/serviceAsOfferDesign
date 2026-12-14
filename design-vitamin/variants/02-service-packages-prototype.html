@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>套餐选择 · 设计对照</title>
+<link rel="stylesheet" href="../vitamin/tokens.css">
+<link rel="stylesheet" href="../vitamin/components/radio.css">
+<link rel="stylesheet" href="../vitamin/components/price.css">
+<link rel="stylesheet" href="../vitamin/components/button.css">
+<link rel="stylesheet" href="../vitamin/components/popup.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-medium-regular); }
+  .board { display: flex; flex-direction: column; width: min(100%, 402px); min-height: 100svh; margin: auto; background: var(--vitamin-background-main); }
+  .intro, .selection, .summary, .comparison { padding: var(--vitamin-padding-m); }
+  .intro { background: var(--vitamin-container-brand); color: var(--vitamin-content-on-brand-neutral); }
+  .intro p, .heading, .choices, .summary p, .comparison p { margin: 0; }
+  .kicker { color: var(--vitamin-content-on-brand); font: var(--vitamin-type-cn-body-small-regular); }
+  h1 { margin: var(--vitamin-padding-2xs) 0; font: var(--vitamin-type-cn-title-medium); }
+  h2 { margin: 0; font: var(--vitamin-type-cn-title-small-bold); }
+  .heading { display: flex; align-items: center; justify-content: space-between; gap: var(--vitamin-padding-xs); }
+  .variant-note { margin: 0 0 var(--vitamin-padding-m); color: var(--vitamin-content-quiet); }
+  .choices { display: grid; gap: var(--vitamin-padding-xs); }
+  .choices vitamin-radio { display: flex; min-width: 0; }
+  .choices .vitamin-radio { align-items: flex-start; width: 100%; padding: var(--vitamin-padding-s); background: var(--vitamin-background-main); box-shadow: inset 0 0 0 1px var(--vitamin-border-quiet); cursor: pointer; }
+  .choices .vitamin-radio:has(input:checked) { background: var(--vitamin-container-commercial-neutral-light); box-shadow: inset 0 0 0 1px var(--vitamin-border-brand); }
+  .choices .vitamin-radio > span { flex: 1; min-width: 0; }
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--vitamin-padding-2xs) var(--vitamin-padding-xs); }
+  .plan-name { font: var(--vitamin-type-cn-body-medium-bold); }
+  .plan-price { white-space: nowrap; }
+  .plan-note { grid-column: 1 / -1; color: var(--vitamin-content-quiet); }
+  [data-variant="a"] .choices, [data-variant="c"] .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-variant="a"] .vitamin-radio, [data-variant="c"] .vitamin-radio { flex-direction: column; }
+  [data-variant="a"] .vitamin-radio { padding: var(--vitamin-padding-xs); }
+  [data-variant="a"] .plan { grid-template-columns: minmax(0, 1fr); }
+  [data-variant="c"] .plan { display: block; }
+  [data-variant="c"] .plan-price, [data-variant="c"] .plan-note { display: none; }
+  .summary { margin-top: var(--vitamin-padding-s); background: var(--vitamin-background-alternative); border-left: 2px solid var(--vitamin-border-brand); }
+  .summary-title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--vitamin-padding-xs); margin: var(--vitamin-padding-2xs) 0 var(--vitamin-padding-xs); }
+  .eyebrow { color: var(--vitamin-content-brand); font: var(--vitamin-type-cn-body-small-regular); }
+  .summary-detail { color: var(--vitamin-content-quiet); }
+  .original { display: inline-block; margin-top: var(--vitamin-padding-m); color: var(--vitamin-content-brand); }
+  .variant-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--vitamin-padding-xs); margin-top: auto; padding: var(--vitamin-padding-xs) var(--vitamin-padding-m) max(var(--vitamin-padding-xs), env(safe-area-inset-bottom)); background: var(--vitamin-background-main); border-top: 1px solid var(--vitamin-border-quiet); }
+  .comparison { width: min(100%, 402px); margin: auto; }
+  .comparison :is(dt, dd) { margin: 0; }
+  .comparison dt { display: flex; justify-content: space-between; gap: var(--vitamin-padding-xs); font: var(--vitamin-type-cn-body-medium-bold); }
+  .comparison dd { padding: var(--vitamin-padding-2xs) 0 var(--vitamin-padding-s); color: var(--vitamin-content-quiet); }
+</style>
+<script src="../vitamin/components/radio.js" defer></script>
+<script src="../vitamin/components/price.js" defer></script>
+<script src="../vitamin/components/button.js" defer></script>
+<script src="../vitamin/components/popup.js" defer></script>
+<script src="../service-catalog.js" defer></script>
+</head>
+<body>
+<div class="board">
+  <header class="intro">
+    <p class="kicker">设计对照 · 仅供评审</p>
+    <h1>自行车保养</h1>
+    <p>从日常调节到深度清洁，按骑行需求选择保养方案。</p>
+  </header>
+  <main class="selection" id="selection">
+    <div class="heading">
+      <h2 id="selection-title">选择保养套餐</h2>
+      <vitamin-button id="compare-button" variant="text-blue" size="l" label="对比套餐"></vitamin-button>
+    </div>
+    <p class="variant-note" id="variant-note"></p>
+    <div class="choices" role="radiogroup" aria-labelledby="selection-title"></div>
+    <div class="summary" role="status" aria-atomic="true"></div>
+    <a class="original" href="../02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance">查看原页面</a>
+  </main>
+  <nav class="variant-bar" aria-label="对照方案">
+    <vitamin-button data-variant-key="a" variant="tertiary" size="m" label="A · 横排卡"></vitamin-button>
+    <vitamin-button data-variant-key="b" variant="tertiary" size="m" label="B · 纵向列表"></vitamin-button>
+    <vitamin-button data-variant-key="c" variant="tertiary" size="m" label="C · 选项＋详情"></vitamin-button>
+  </nav>
+</div>
+<vitamin-popup id="comparison" direction="up" position-mode="fixed" title="对比保养套餐" cancel-btn-text="关闭">
+  <dl class="comparison"></dl>
+</vitamin-popup>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const options = serviceCatalog.find(({ id }) => id === 'bike-maintenance').options;
+    const benefits = {
+      basic: '安全检查、基础清洁与调试',
+      full: '增加轮组矫正与轴承养护',
+      deep: '增加整车深度清洁',
+    };
+    const variants = {
+      a: '横向扫读，直接比较三档价格。',
+      b: '逐档看清价格，以及多做哪些项目。',
+      c: '先切换档位，再阅读所选套餐的详细内容。',
+    };
+    const selection = document.querySelector('#selection');
+    const choices = document.querySelector('.choices');
+    const summary = document.querySelector('.summary');
+    const toolbar = [...document.querySelectorAll('[data-variant-key]')];
+    const popup = document.querySelector('#comparison');
+    const compareButton = document.querySelector('#compare-button');
+    const price = (value, blue = false) => `<vitamin-price size="large" fixed="1" color="${blue ? 'primary' : 'default'}" price="${value}"></vitamin-price>`;
+
+    choices.innerHTML = options.map(({ id, title, price: value }, index) => `
+      <vitamin-radio name="maintenance" value="${id}" ${index === 0 ? 'checked' : ''}>
+        <span class="plan"><strong class="plan-name">${title}</strong><span class="plan-price">${price(value)}</span>
+        <span class="plan-note">${benefits[id]}</span></span>
+      </vitamin-radio>`).join('');
+    popup.querySelector('dl').innerHTML = options.map(({ id, title, price: value, detail }) =>
+      `<dt>${title}${price(value)}</dt><dd>${id === 'basic' ? `${benefits[id]}。` : ''}${detail}。</dd>`).join('');
+
+    function showSelected({ id, title, price: value, detail }) {
+      summary.innerHTML = `<p class="eyebrow">当前选择</p><div class="summary-title"><strong>${title}</strong>${price(value, true)}</div>
+        <p class="summary-detail">${id === 'basic' ? `${benefits[id]}。` : ''}${detail}。</p>`;
+    }
+
+    function showVariant() {
+      const url = new URL(location.href);
+      const key = url.searchParams.get('variant');
+      const variant = Object.hasOwn(variants, key) ? key : 'b';
+      selection.dataset.variant = variant;
+      document.querySelector('#variant-note').textContent = variants[variant];
+      toolbar.forEach(control => {
+        const current = control.dataset.variantKey === variant;
+        control.variant = current ? 'primary' : 'tertiary';
+        control.querySelector('button').setAttribute('aria-pressed', String(current));
+      });
+    }
+
+    toolbar.forEach(control => control.addEventListener('click', () => {
+      const url = new URL(location.href);
+      if (url.searchParams.get('variant') !== control.dataset.variantKey) {
+        url.searchParams.set('variant', control.dataset.variantKey);
+        history.pushState(null, '', url);
+        showVariant();
+      }
+    }));
+    addEventListener('popstate', showVariant);
+    choices.addEventListener('vitamin-radio-change', ({ detail }) => {
+      if (detail.checked) showSelected(options.find(({ id }) => id === detail.value));
+    });
+    compareButton.querySelector('button').setAttribute('aria-haspopup', 'dialog');
+    compareButton.addEventListener('click', () => popup.open());
+    showSelected(options[0]);
+    showVariant();
+  });
+</script>
+</body>
+</html>
