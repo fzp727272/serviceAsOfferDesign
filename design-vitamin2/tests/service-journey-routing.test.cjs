@@ -19,7 +19,8 @@ function setup(page, query = '', selection = null, rows = []) {
         attributes: {},
         classList: {add() {}, toggle() {}},
         setAttribute(name, value) { this.attributes[name] = value; }, toggleAttribute() {}, removeAttribute() {},
-        addEventListener() {}, append() {}, prepend() {}, after() {}, before() {}, replaceChildren() {},
+        addEventListener(type, callback) { this.listeners ||= {}; this.listeners[type] = callback; },
+        append() {}, prepend() {}, after() {}, before() {}, replaceChildren() {},
         insertAdjacentElement() {}, closest() { return this; },
         querySelector(selector) { return element(`${key} ${selector}`); },
         querySelectorAll(selector) { return selector === '.page-row, .rows > .row' ? rows : []; },
@@ -60,7 +61,7 @@ function setup(page, query = '', selection = null, rows = []) {
   vm.runInNewContext(priceSource, context);
   vm.runInNewContext(source, context);
   return {
-    opened, navigations, location, element,
+    opened, navigations, location, element, window,
     click(href) {
       const link = {href: new URL(href, location.href).href};
       let prevented = false;
@@ -87,6 +88,22 @@ async function main() {
     const app = setup('10-service-order-detail.html', `?demoState=${state}`);
     assert.equal(app.element('.artboard, .page-artboard, .device, .phone .order-status-symbol vitamin-icon').attributes.name, icon, `${state}: status icon`);
   }
+  const root = '.artboard, .page-artboard, .device, .phone';
+  for (const state of ['booked', 'pending', 'queued', 'booking-unknown']) {
+    const app = setup('10-service-order-detail.html', `?demoState=${state}`);
+    assert.equal(app.element(`${root} #appointment-checkin`).hidden, state !== 'booked', `${state}: check-in visibility`);
+  }
+  const checkin = setup('10-service-order-detail.html', '?demoState=booked');
+  const checkinButton = checkin.element(`${root} #order-checkin-action`);
+  checkinButton.listeners.click();
+  assert.equal(checkin.element('#scan-demo').open, true);
+  checkin.element('#scan-demo-close').listeners.click();
+  assert.equal(checkin.element('#scan-demo').open, false);
+  assert.equal(new URL(checkin.location.href).searchParams.get('demoState'), 'booked');
+  checkinButton.listeners.click();
+  checkin.element('#scan-demo-complete').listeners.click();
+  assert.equal(checkin.element('#scan-demo').open, false);
+  assert.equal(new URL(checkin.location.href).searchParams.get('demoState'), 'queued');
   for (const payment of ['wechat', 'points']) {
     const amount = {id: 'payment-amount', textContent: 'already rendered'};
     const row = {querySelector(selector) { return selector === 'span' ? {textContent: '实付金额'} : amount; }};

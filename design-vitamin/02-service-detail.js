@@ -85,10 +85,14 @@ function render(s){
  const t=s.title?`<h2 class="section-title">${s.title}</h2>`:'';
  if(s.type==='intro') return `<section class="section intro">${s.title?`<h2>${s.title}</h2>`:''}<p class="subtle">${s.text}</p></section>`;
  if(s.type==='hero'){
-  const cover=catalogCategory==="bike"?"assets/figma/service-detail-bike-hero.png":catalogCategory==="ski"?"assets/service-ski.svg":catalogCategory==="badminton"?"assets/service-badminton.svg":null;
   const service=activeService();
-  const title=catalogCategory==="bike"?bikePackageCardCopy[service.id]?.[0]||service.title:catalogGroup?.title||service.title;
-  return `<section class="section hero">${cover?`<div class="service-cover ${catalogCategory==="bike"?'':'is-illustration'}"><img src="${cover}" alt="${escapeHtml(categoryLabel)}服务场景示意"><span>服务场景示意</span></div>`:''}<div class="hero-copy"><h1>${escapeHtml(title)}</h1><div class="service-attributes">
+  const homeImages={inspection:"assets/inspection.webp",basic:"assets/basic.webp",full:"assets/full.webp",deep:"assets/deep.webp","ski-regular":"assets/ski-regular.webp","ski-season":"assets/ski-season.webp","ski-snowboard":"assets/ski-snowboard.webp","ski-skis":"assets/ski-skis.webp"};
+  const homeImage=homeImages[service.id];
+  const cover=homeImage||(catalogCategory==="bike"?"assets/figma/service-detail-bike-hero.png":catalogCategory==="ski"?"assets/service-ski.svg":catalogCategory==="badminton"?"assets/service-badminton.svg":null);
+  const serviceTitle=catalogCategory==="bike"?bikePackageCardCopy[service.id]?.[0]||service.title:catalogGroup?.title||service.title;
+  const hasCategory=catalogCategory==="badminton"?/羽毛球|网球/.test(serviceTitle):serviceTitle.includes(categoryLabel);
+  const title=hasCategory?serviceTitle:`${categoryLabel}${serviceTitle}`;
+  return `<section class="section hero">${cover?`<div class="service-cover ${homeImage||catalogCategory==="bike"?'':'is-illustration'}"><img src="${cover}" alt="${escapeHtml(categoryLabel)}服务场景示意"><span>服务场景示意</span></div>`:''}<div class="hero-copy"><h1>${escapeHtml(title)}</h1><div class="service-attributes">
    <span><img src="assets/figma/maintain-repair.svg" alt="">到店服务</span>
    <span><img src="assets/figma/calendar-check.svg" alt="">可选时段</span>
    <span><img src="assets/figma/insurance.svg" alt="">先行报价</span>
@@ -106,7 +110,7 @@ function render(s){
    const price=`<span class="service-option-price">${priceMarkup(service.price,single?"extralLarge":"large")}</span>`;
    return single?`<div class="service-option"><span class="service-option-copy">${label}${detail}</span>${price}</div>`:`<button type="button" class="service-option" data-service-id="${service.id}" aria-pressed="${service.id===selectedServiceId}">${label}${detail}${price}</button>`;
   }).join('');
-  return `<section class="service-switcher" aria-labelledby="service-switcher-title"><div class="service-switcher-head"><h2 id="service-switcher-title">${title}</h2></div>${single?`<div class="service-options service-options--single">${rows}</div>`:`<div class="service-options service-options--cards" role="group" aria-label="选择${escapeHtml(catalogGroup?.title||categoryLabel)}服务套餐">${rows}</div><p id="service-options-hint" class="service-options-hint" hidden>左右滑动查看更多套餐</p>`}</section>`;
+  return `<section class="service-switcher" aria-labelledby="service-switcher-title"><div class="service-switcher-head"><h2 id="service-switcher-title">${title}</h2></div>${single?`<div class="service-options service-options--single">${rows}</div>`:`<div class="service-options service-options--cards" role="group" aria-label="选择${escapeHtml(catalogGroup?.title||categoryLabel)}服务套餐">${rows}</div>`}</section>`;
  }
  if(s.type==='chips') return `<section class="section">${t}<div class="chip-list">${s.items.map((x,i)=>`<button class="chip ${i===(s.selected??0)?'selected':''}" aria-pressed="${i===(s.selected??0)}">${x}</button>`).join('')}</div></section>`;
  if(s.type==='form') return `<section class="section">${t}${s.fields.map(f=>`<div class="field"><label>${f.label}</label>${f.area?`<textarea placeholder="${f.placeholder}"></textarea>`:`<input placeholder="${f.placeholder}" readonly></div>`}</div>`).join('')}</section>`;
@@ -192,17 +196,7 @@ function storeSummaryMarkup(){
 const purchasePrice=()=>{const price=activeService().price;if(Number.isFinite(price)&&price>0&&price<1e21)return priceMarkup(price,"extralLarge","primary");if(Number.isFinite(catalogPrice)&&catalogPrice>0&&catalogPrice<1e21)return priceMarkup(catalogPrice,"extralLarge","primary");return "价格待确认"};
 const footer=`<footer class="footer${isBenefitContext?' benefit-footer':''}"><div class="purchase-summary" aria-live="polite" aria-atomic="true"><small id="purchase-service">${isBenefitContext?'装备权益':escapeHtml(activeService().title)}</small><strong id="purchase-price">${isBenefitContext?(canBookBenefit?'无需支付':'暂不可用'):purchasePrice()}</strong></div><vitamin-button class="purchase-button" type="button" variant="primary" size="l" shape="squared" width-fix-mode="widthFix" data-purchase ${isBenefitContext&&!canBookBenefit?'disabled':''} label="${isBenefitContext?'去预约':'购买服务'}"></vitamin-button></footer>`;
 app.className='app layout-a';
-app.innerHTML=`<prototype-nav title="${escapeHtml("服务详情")}" back-href="../design-vitamin/01-service-entry.html" back-label="返回服务首页" back-mode="history"></prototype-nav>${main()}${footer}<div class="toast" role="status"></div><div class="modal-backdrop"><div class="modal"><h2>确认取消预约？</h2><p>取消预约后，已选时段将释放。服务单仍保留。</p><div class="modal-actions"><button data-close>暂不取消</button><button class="confirm" data-confirm>确认取消</button></div></div></div>`;
-function updatePackageOverflow(){
- const rail=$('.service-options--cards');
- if(!rail)return;
- const overflow=rail.scrollWidth>rail.clientWidth;
- $('#service-options-hint').hidden=!overflow;
- if(overflow)rail.setAttribute('aria-describedby','service-options-hint');
- else rail.removeAttribute('aria-describedby');
-}
-new ResizeObserver(updatePackageOverflow).observe($('.body-scroll'));
-updatePackageOverflow();
+app.innerHTML=`<prototype-nav title="${escapeHtml("服务详情")}" back-href="01-service-entry.html" back-label="返回服务首页" back-mode="history"></prototype-nav>${main()}${footer}<div class="toast" role="status"></div><div class="modal-backdrop"><div class="modal"><h2>确认取消预约？</h2><p>取消预约后，已选时段将释放。服务单仍保留。</p><div class="modal-actions"><button data-close>暂不取消</button><button class="confirm" data-confirm>确认取消</button></div></div></div>`;
 function continueToOrder(selection){
  if(!isBenefitContext){location.assign(new URL(checkoutUrl(selection),document.baseURI));return}
  if(canBookBenefit){
@@ -231,7 +225,6 @@ document.addEventListener('click',e=>{
   const scrollLeft=serviceChoice.closest('.service-options--cards').scrollLeft;
   selectedServiceId=serviceChoice.dataset.serviceId;
   body.innerHTML=mainContent();
-  updatePackageOverflow();
   $('#purchase-price').innerHTML=purchasePrice();
   $('#purchase-service').textContent=activeService().title;
   $(`[data-service-id="${selectedServiceId}"]`).focus({preventScroll:true});
@@ -251,7 +244,6 @@ document.addEventListener('click',e=>{
    selectedStoreId=selection.storeId;
    const scroll=$('.body-scroll').scrollTop;
    $('.body-scroll').innerHTML=mainContent();
-   updatePackageOverflow();
    $('.body-scroll').scrollTop=scroll;
    $('[data-open-store-sheet]')?.focus({preventScroll:true});
   }).catch(error=>{console.error('预约选择器加载失败',error);const t=$('.toast');t.textContent='门店时间选择暂时无法加载，请稍后重试。';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)});

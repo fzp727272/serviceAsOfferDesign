@@ -1,0 +1,4 @@
+.vitamin-back-to-top { display: grid; width: 48px; height: 48px; box-sizing: border-box; place-items: center; padding: var(--vitamin-padding-s); border: 0; border-radius: var(--vitamin-radius-round); background: var(--vitamin-container-neutral); box-shadow: 0 12px 6px color-mix(in srgb, var(--vitamin-content-neutral) 4%, transparent); cursor: pointer; }
+.vitamin-back-to-top img { display: block; width: 24px; height: 24px; }
+.vitamin-back-to-top[hidden] { display: none; }
+.vitamin-back-to-top:focus-visible { outline: 2px solid var(--vitamin-content-brand); outline-offset: 3px; }

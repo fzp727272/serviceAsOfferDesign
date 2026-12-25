@@ -1,0 +1,44 @@
+body:not([data-banner]) .hero-cut {
+  aspect-ratio: 375 / 365;
+}
+
+body:not([data-banner]) .page-body {
+  margin-top: -36.533333%;
+}
+
+body:not([data-banner]) .trust-strip {
+  background: rgb(255 255 255 / 50%);
+}
+
+.catalog {
+  padding-top: 0;
+}
+
+.offer-group {
+  column-gap: 13px;
+}
+
+.offer-group + .offer-group {
+  margin-top: 28px;
+}
+
+.offer-group h2 {
+  align-items: center;
+  gap: 10px;
+}
+
+.offer-group h2::before {
+  width: 4px;
+  height: 18px;
+  background: var(--vitamin-container-brand);
+  content: "";
+}
+
+.offer-group h2 span {
+  transform: none;
+  background: none;
+}
+
+.offer-group h2 small {
+  display: none;
+}

@@ -1,0 +1,6 @@
+.vitamin-regular-sticker { display: inline-flex; box-sizing: border-box; align-items: center; padding: var(--vitamin-padding-4xs) var(--vitamin-padding-2xs); font: var(--vitamin-type-cn-auxiliary-small); white-space: nowrap; }
+.vitamin-regular-sticker--blue { background: color-mix(in srgb, var(--vitamin-container-brand) 8%, transparent); color: var(--vitamin-content-brand); }
+.vitamin-regular-sticker--gray { background: var(--vitamin-container-quiet); color: var(--vitamin-content-quiet); }
+.vitamin-regular-sticker--gold { background: var(--vitamin-container-commercial-catchy); color: var(--vitamin-content-neutral); }
+.vitamin-regular-sticker--red { background: var(--vitamin-status-negative); color: var(--vitamin-content-inverse); }
+.vitamin-regular-sticker--small { height: 12px; overflow: hidden; padding-right: var(--vitamin-padding-3xs); padding-left: var(--vitamin-padding-3xs); font: var(--vitamin-type-cn-auxiliary-small2); }

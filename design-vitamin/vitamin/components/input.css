@@ -1,0 +1,35 @@
+.vitamin-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--vitamin-padding-s);
+  width: 100%;
+  height: 56px;
+  box-sizing: border-box;
+  padding-block: var(--vitamin-padding-m);
+  align-items: flex-start;
+  border-bottom: 0.5px solid var(--vitamin-border-light);
+  background: var(--vitamin-container-neutral);
+  color: var(--vitamin-content-neutral);
+  font-family: var(--vitamin-font-cn);
+  letter-spacing: var(--vitamin-type-letter-spacing);
+}
+.vitamin-input-demo {max-width: 100%; padding-inline: var(--vitamin-padding-m); box-sizing: border-box; }
+.vitamin-input-row label { display: flex; width: 91px; height: 24px; flex: none; align-items: center; font: var(--vitamin-type-cn-body-small-regular); }
+.vitamin-input-row__required { color: var(--vitamin-status-negative); }
+.vitamin-input-row input { min-width: 0; height: 24px; flex: 1; margin-top: 0; padding: 0; border: 0; outline: 0; background: transparent; color: inherit; font: var(--vitamin-type-cn-body-small-regular); }
+.vitamin-input-row input::placeholder { color: var(--vitamin-content-tertiary); opacity: 1; }
+.vitamin-input-row:focus-within { border-bottom-color: var(--vitamin-border-brand); }
+.vitamin-input-error { margin: 0; color: var(--vitamin-status-negative); font: var(--vitamin-type-cn-body-small-regular); }
+vitamin-input[source-layout] .vitamin-input-demo { position: relative; background: var(--vitamin-container-neutral); }
+vitamin-input[source-layout] .vitamin-input-row { position: relative; gap: var(--vitamin-padding-2xs); letter-spacing: 0; }
+vitamin-input[source-layout] .vitamin-input-row:focus-within { border-bottom-color: var(--vitamin-border-light); }
+vitamin-input[source-layout] .vitamin-input-row input { caret-color: #149b65; }
+vitamin-input[source-layout] .vitamin-input-row:has(> .vitamin-input-error:not([hidden])) { height: 78px; }
+vitamin-input[source-layout] .vitamin-input-error { position: absolute; top: 40px; left: 95px; right: 0; letter-spacing: 0; }
+vitamin-input[source-layout] .vitamin-input-row:has(.vitamin-input-row__suffix, .vitamin-input-clear:not([hidden])) .vitamin-input-error { right: 28px; }
+vitamin-input[source-layout] .vitamin-input-row:has(.vitamin-input-row__suffix):has(.vitamin-input-clear:not([hidden])) .vitamin-input-error { right: 56px; }
+.vitamin-input-row__suffix { display: block; width: 24px; height: 24px; flex: none; }
+.vitamin-input-row__suffix[data-icon="lock"] { opacity: 0.38; }
+vitamin-input[source-layout] .vitamin-input-clear { display: flex; width: 24px; height: 24px; flex: none; padding: 0; border: 0; background: transparent; cursor: pointer; }
+vitamin-input[source-layout] .vitamin-input-clear[hidden] { display: none; }
+vitamin-input[source-layout] .vitamin-input-clear img { display: block; width: 24px; height: 24px; }

@@ -6,20 +6,6 @@ body:not([data-banner]) .hero { background: var(--vitamin-background-main); }
 .hero-nav .vitamin-navbar {
   background: color-mix(in srgb, var(--vitamin-container-neutral) calc(var(--nav-background-opacity, 0) * 100%), transparent);
 }
-.hero-nav .vitamin-navbar__main { padding-left: var(--vitamin-padding-xs); transform: translateY(-4px); }
-.hero-nav .vitamin-navbar__actions {
-  height: 32px;
-  padding: 0 2px;
-  border-radius: var(--vitamin-radius-round);
-  background: rgb(255 255 255 / 60%);
-  color: var(--vitamin-content-neutral);
-}
-.hero-nav .vitamin-navbar__back { background: transparent; }
-.hero-nav .vitamin-navbar__back img { filter: brightness(0); }
-.hero-nav .vitamin-navbar__divider { height: 18px; margin: 0 3px; }
-.hero-nav .vitamin-navbar__title { display: none; }
-.hero-nav.is-opaque .vitamin-navbar__title { display: block; }
-
 body:not([data-banner]) .hero-cut { aspect-ratio: 375 / 468; }
 body:not([data-banner]) .app-scroll { background: var(--vitamin-background-alternative); }
 body:not([data-banner]) .page-body { position: relative; margin-top: -45.6%; background: transparent; }
@@ -44,14 +30,18 @@ body:not([data-banner]) .trust-item + .trust-item::before { height: 20px; }
   background: linear-gradient(var(--vitamin-content-on-brand) 0 0) right 0 bottom 3px / 2em 7px no-repeat;
 }
 .offer-group h2 small { color: var(--vitamin-content-brand); font: var(--vitamin-type-en-auxiliary-medium-bold); font-style: italic; letter-spacing: .08em; }
-.offer-card { display: flex; min-width: 0; flex-direction: column; background: var(--vitamin-container-neutral); text-decoration: none; }
-.offer-card:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: var(--vitamin-padding-2xs); }
+.offer-card { position: relative; display: flex; min-width: 0; background: var(--vitamin-container-neutral); }
+.offer-card-link { display: flex; min-width: 0; flex: 1; flex-direction: column; text-decoration: none; }
+.offer-card-link:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: var(--vitamin-padding-2xs); }
 .art { width: 100%; aspect-ratio: 165 / 118; object-fit: cover; background: var(--vitamin-container-quiet); }
 .copy { display: grid; padding: 6px 10px 0; color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
 .copy strong { color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-medium-medium); }
 .offer-card:active strong { color: var(--vitamin-content-brand); }
-.price { display: flex; min-height: 32px; align-items: center; justify-content: space-between; gap: var(--vitamin-padding-2xs); margin-top: auto; padding: 0 10px var(--vitamin-padding-2xs); }
-.offer-arrow { display: grid; width: 25px; height: 24px; flex: none; place-items: center; background: var(--vitamin-container-commercial-neutral); color: var(--vitamin-content-brand); }
+.price { display: flex; min-height: 32px; align-items: center; gap: var(--vitamin-padding-2xs); margin-top: auto; padding: 0 45px var(--vitamin-padding-2xs) 10px; }
+.offer-arrow { position: absolute; right: 0; bottom: -6px; }
+.offer-arrow .vitamin-button { position: relative; width: 44px; min-width: 44px; height: 44px; padding: 0; }
+.offer-arrow .vitamin-button::before { position: absolute; width: 25px; height: 24px; background: var(--vitamin-container-commercial-neutral); content: ""; }
+.offer-arrow vitamin-icon { z-index: 1; }
 .process, .notice { margin: 0 var(--vitamin-padding-m); padding: var(--vitamin-padding-m) var(--vitamin-padding-s); }
 .notice { padding-inline: 0; background: transparent; }
 .process, .order-section { background: var(--vitamin-container-neutral); }
@@ -81,7 +71,7 @@ body:not([data-banner]) .trust-item + .trust-item::before { height: 20px; }
 .order-meta, .order-title, .order-title .vitamin-link { padding: 0; color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
 .order-meta { display: flex; align-items: center; gap: var(--vitamin-padding-xs); flex-wrap: wrap; }
 .order-status { display: inline-flex; align-items: center; gap: var(--vitamin-padding-2xs); padding: 0; background: transparent; color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-auxiliary-medium-medium); }
-.order-status::before { content: ""; width: 5px; height: 12px; transform: skewX(-14deg); background: var(--vitamin-container-brand); }
+.order-status::before { content: ""; width: 5px; height: 12px; background: var(--vitamin-container-brand); }
 [data-state="pending"] .order-status::before { background: var(--vitamin-status-warning); }
 [data-state="queued"] .order-status::before { background: var(--vitamin-status-positive); }
 .order-detail { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--vitamin-padding-xs); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-auxiliary-medium-medium); font-variant-numeric: tabular-nums; }

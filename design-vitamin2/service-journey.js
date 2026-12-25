@@ -454,7 +454,7 @@
       setText(".page-intro h1", "当前服务单不可取消");
       boundaryMessage.textContent = params.get("paymentState") === "unknown"
         ? "支付结果待确认，暂不能取消服务单。请返回订单查看状态，勿重复支付。"
-        : "此服务单不能在此取消。预约建立后、门店扫码签到前，可在服务单内取消本次预约。";
+        : "此服务单不能在此取消。预约建立后、到店扫码签到前，可在服务单内取消本次预约。";
     }
     rows.forEach(row => {
       const label = row.querySelector("span")?.textContent.trim();
@@ -469,7 +469,7 @@
     const events = {
       "order-created": { title: "服务下单成功", description: "这笔服务订单已创建，您可以在订单中查看下一步。", state: params.get("context") === "benefit" ? "pending" : "unpaid" },
       booked: { title: "预约成功", description: "门店和到店时间已确认，请按时携带装备到店。", state: "booked" },
-      reminder: { title: "即将到预约时间", description: "请核对门店与预约时间，到店后向工作人员出示二维码。", state: "booked" },
+      reminder: { title: "即将到预约时间", description: "请核对门店与预约时间，到店后扫描门店签到二维码。", state: "booked" },
       queued: { title: "签到成功，开始排队", description: "请留意门店叫号，排队编号和预计等待时间如下。", state: "queued" },
       completed: { title: "服务已完成", description: "本次服务已完成，您可以查看服务记录。", state: "completed" },
       cancelled: { title: "服务订单已取消", description: "这笔服务订单已取消。此消息不表示退款或权益即时恢复。", state: "cancelled" },
@@ -484,8 +484,8 @@
         setText("#message-title", "无法识别此通知");
         setText("#message-description", "消息中的事件信息无效，请从我的订单查看当前服务。");
         error.textContent = "消息事件无效，不能据此判断服务订单状态。";
-        link.href = "my-orders.html";
-        link.textContent = "前往我的订单";
+        link.dataset.destination = "my-orders.html";
+        link.setAttribute("label", "前往我的订单");
         return;
       }
       setText("#message-title, .page-service .page-tag", item.title);
@@ -505,8 +505,14 @@
       destination.searchParams.set("booking", ["booked", "queued", "completed"].includes(item.state) ? "created" : "none");
       destination.searchParams.set("paymentState", ["unpaid", "cancelled"].includes(item.state) ? "unpaid" : "paid");
       if (item.state === "queued") destination.searchParams.set("checkin", "done");
-      link.href = destination.href;
-      link.textContent = "查看这笔服务订单";
+      link.dataset.destination = destination.href;
+      link.setAttribute("label", "查看这笔服务订单");
+      if (!link.dataset.boundDestination) {
+        link.dataset.boundDestination = "true";
+        link.addEventListener("click", () => {
+          if (link.dataset.destination) location.href = link.dataset.destination;
+        });
+      }
       const current = new URL(location.href);
       current.searchParams.set("messageEvent", messageEvent);
       history.replaceState(null, "", current);
@@ -569,12 +575,25 @@
         document.querySelector("#booking-result-description").textContent = created
           ? "已确认预约成功，门店和到店时间已更新到这笔服务订单。"
           : failed ? "已确认本次预约未成功，所选时段未能保留。服务订单仍在，您可以重新选择门店和时间。"
-            : "暂时无法查明本次预约是否成功，请勿重复提交。结果确认前不展示到店二维码。";
+            : "暂时无法查明本次预约是否成功，请勿重复提交。结果确认前不能扫码签到。";
         document.querySelector("#booking-result-summary").textContent = `${params.get("name") || "自行车标准保养套餐"} · ${store} · ${appointment}${created ? "" : "（本次提交信息，非成功凭证）"}`;
         if (!resultDialog.open) resultDialog.showModal();
       };
-      document.querySelector("#cancel-appointment-summary").textContent = `${store} · ${appointment}`;
+      const cancelAppointmentSummary = document.querySelector("#cancel-appointment-summary");
+      if (cancelAppointmentSummary) cancelAppointmentSummary.textContent = `${store} · ${appointment}`;
       let copyToastTimer;
+      if (file === "10-service-order-detail.html") {
+        const scanDemo = document.querySelector("#scan-demo");
+        root.querySelector("#order-checkin-action").addEventListener("click", () => {
+          if (!scanDemo.open) scanDemo.showModal();
+        });
+        document.querySelector("#scan-demo-close").addEventListener("click", () => scanDemo.close());
+        document.querySelector("#scan-demo-complete").addEventListener("click", () => {
+          scanDemo.close();
+          state = "queued";
+          renderOrderState();
+        });
+      }
       setText("#order-number", params.get("order") || "SO-2601024");
       setText("#order-created-at", params.get("orderTime") || "2026-10-24 10:30");
       root.querySelector("#order-number-copy").addEventListener("click", async () => {
@@ -617,10 +636,15 @@
         if (state === "booking-unknown") {
           event.preventDefault();
           showBookingResult("unknown");
+          return;
+        }
+        if (primaryAction.dataset.destination) {
+          if (primaryAction.dataset.external === "true") window.open(primaryAction.dataset.destination, "_blank", "noopener,noreferrer");
+          else location.href = primaryAction.dataset.destination;
         }
       });
-      document.querySelector("[data-cancel-order]").addEventListener("click", () => {
-        document.querySelector("#cancel-order-dialog").close();
+      document.querySelector("[data-cancel-order]")?.addEventListener("click", () => {
+        document.querySelector("#cancel-order-dialog")?.close();
         state = "cancelled";
         renderOrderState();
       });
@@ -667,8 +691,8 @@
         if (hasPrimaryAction) {
           const action = isCurrentOrderDetail && state === "completed" ? "查看更多服务" : current.action;
           const href = isCurrentOrderDetail && state === "completed" ? "01-service-entry.html?scenario=all" : current.href;
-          setText("#order-primary-action", action);
-          primaryAction.href = current.outline ? new URL(href, location.href).href : withContext(href).href;
+          primaryAction.setAttribute("label", action);
+          primaryAction.dataset.destination = current.outline ? new URL(href, location.href).href : withContext(href).href;
           primaryAction.classList.toggle("brand-outline", Boolean(current.outline));
           primaryAction.toggleAttribute("data-fresh-start", Boolean(current.outline));
         }
@@ -704,7 +728,8 @@
         } else {
           fulfillment.before(bookingSummary);
         }
-        root.querySelector("#appointment-qr").hidden = state !== "booked";
+        const checkinSection = root.querySelector(isCurrentOrderDetail ? "#appointment-checkin" : "#appointment-qr");
+        checkinSection.hidden = state !== "booked";
         const cancelFeedback = root.querySelector("#cancel-feedback");
         const statusMessage = root.querySelector("#order-status-message");
         const inlinePaymentFeedback = isCurrentOrderDetail && state === "payment-unknown";
@@ -715,7 +740,8 @@
         cancelFeedback.hidden = !hasCancelFeedback;
         cancelFeedback.textContent = hasCancelFeedback ? current.feedback : "";
         root.querySelector("#cancel-appointment-action").hidden = state !== "booked";
-        document.querySelector("#store-contact-name").textContent = store;
+        const storeContactName = document.querySelector("#store-contact-name");
+        if (storeContactName) storeContactName.textContent = store;
         const navigationUrl = new URL("https://apis.map.qq.com/uri/v1/search");
         navigationUrl.searchParams.set("keyword", `${store} ${storeLocation.address}`);
         navigationUrl.searchParams.set("region", cities[city].replace("门店", ""));
@@ -730,12 +756,10 @@
         storeNavigationLink.setAttribute("aria-label", `导航到${store}`);
         if (isCurrentOrderDetail && state === "booked") {
           current.navigationHref = navigationUrl.href;
-          primaryAction.href = current.navigationHref;
-          primaryAction.target = "_blank";
-          primaryAction.rel = "noopener noreferrer";
+          primaryAction.dataset.destination = current.navigationHref;
+          primaryAction.dataset.external = "true";
         } else {
-          primaryAction.removeAttribute("target");
-          primaryAction.removeAttribute("rel");
+          delete primaryAction.dataset.external;
         }
         root.querySelector("#order-timeline").closest(".page-section").hidden = unpaid || current.progress < 0;
         root.querySelectorAll("#order-timeline .page-timeline-item").forEach((item, index) => {
@@ -759,7 +783,7 @@
         history.replaceState(null, "", next);
         if (hasPrimaryAction) {
           const href = isCurrentOrderDetail && state === "completed" ? "01-service-entry.html?scenario=all" : current.href;
-          primaryAction.href = current.navigationHref || (current.outline || href.startsWith("#") ? href : withContext(href).href);
+          primaryAction.dataset.destination = current.navigationHref || (current.outline || href.startsWith("#") ? href : withContext(href).href);
         }
       };
       document.querySelectorAll("[data-order-state]").forEach(button => {

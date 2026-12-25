@@ -1,0 +1,10 @@
+@import url("./regular-sticker.css");
+@import url("./product-sticker.css");
+.vitamin-irregular-sticker { display: inline-flex; flex-direction: column; align-items: center; font-family: var(--vitamin-font-en); }
+.vitamin-irregular-sticker__label { display: flex; min-height: 14px; box-sizing: border-box; align-items: center; justify-content: center; padding: var(--vitamin-padding-4xs) var(--vitamin-padding-3xs); backdrop-filter: blur(8px); background: var(--vitamin-container-commercial-catchy); color: var(--vitamin-content-neutral); font: var(--vitamin-type-en-auxiliary-small-bold); text-align: center; white-space: nowrap; }
+.vitamin-irregular-sticker__tail { display: flex; width: 100%; box-sizing: border-box; flex-direction: column; align-items: flex-end; padding: var(--vitamin-padding-4xs) var(--vitamin-padding-xs); }
+.vitamin-irregular-sticker__tail img { display: block; width: 5px; height: 4px; }
+.vitamin-irregular-sticker--large .vitamin-irregular-sticker__label { min-height: 17px; align-items: flex-start; padding: var(--vitamin-padding-4xs) var(--vitamin-padding-2xs); backdrop-filter: blur(9.614px); font: var(--vitamin-type-en-auxiliary-medium-bold); }
+.vitamin-irregular-sticker--large .vitamin-irregular-sticker__tail { padding-right: var(--vitamin-padding-xs); }
+.vitamin-irregular-sticker--chinese-small .vitamin-irregular-sticker__label { font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-irregular-sticker--chinese-large .vitamin-irregular-sticker__label { align-items: flex-end; font: var(--vitamin-type-cn-auxiliary-medium-medium); }

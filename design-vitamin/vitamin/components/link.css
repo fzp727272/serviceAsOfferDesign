@@ -1,0 +1,18 @@
+.vitamin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vitamin-padding-3xs);
+  color: var(--vitamin-content-brand);
+  font: var(--vitamin-type-cn-link-medium-medium);
+  letter-spacing: var(--vitamin-type-letter-spacing);
+  text-decoration: none;
+}
+.vitamin-link[data-size="large"] { font: var(--vitamin-type-cn-link-large-medium); padding: 6px 8px; }
+.vitamin-link[data-size="medium"] { padding: 4px 6px; }
+.vitamin-link[data-size="small"] { font: var(--vitamin-type-cn-link-small-medium); padding: 3px 4px; }
+.vitamin-link[data-variant="secondary"] { color: var(--vitamin-content-neutral); }
+.vitamin-link[data-variant="tertiary"] { color: var(--vitamin-content-tertiary); }
+.vitamin-link[data-variant="destructive"] { color: var(--vitamin-content-inverse); }
+.vitamin-link[data-underline="true"] .vitamin-link__text { text-decoration: underline; }
+.vitamin-link__icon { display: block; width: 16px; height: 16px; flex: none; }
+.vitamin-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

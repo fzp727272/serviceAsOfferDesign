@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Link</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="link.css">
+  <link rel="stylesheet" href="icon.css">
+  <script src="icon.js" defer></script>
+  <script src="link.js" defer></script>
+  <style>body{margin:var(--vitamin-padding-xl);font:var(--vitamin-type-cn-body-small-regular)}</style>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <div class="vitamin-preview-example"><vitamin-link href="indexes.html" text="城市索引" size="large" prefix-icon="address" suffix-icon="chevron-right"></vitamin-link><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-link
+  href=&quot;indexes.html&quot;
+  text=&quot;城市索引&quot;
+  size=&quot;large&quot;
+  prefix-icon=&quot;address&quot;
+  suffix-icon=&quot;chevron-right&quot;
+&gt;&lt;/vitamin-link&gt;</code></pre></div></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-link href="indexes.html" text="查看城市" label="查看城市索引" variant="secondary" underline custom-class="example-link"></vitamin-link>
+    <vitamin-link href="indexes.html" text="城市列表">
+      <vitamin-icon slot="prefix-icon" name="address" size="size16"></vitamin-icon>
+      <vitamin-icon slot="suffix-icon" name="chevron-right" size="size16"></vitamin-icon>
+    </vitamin-link>
+  </template></div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+/* Vitamin C Filter Chips: 12 source-confirmed Type/Status/Show Arrow variants. */
+button.vitamin-filter-chips { border: 0; background: transparent; cursor: pointer; }
+button.vitamin-filter-chips:disabled { cursor: default; opacity: 0.6; }
+.vitamin-filter-chips {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--vitamin-padding-2xs);
+  min-height: 44px;
+  padding: var(--vitamin-padding-4xs) var(--vitamin-padding-m);
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-body-small-regular);
+  white-space: nowrap;
+}
+
+.vitamin-filter-chips__label {
+  display: block;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vitamin-filter-chips__count {
+  display: none;
+  flex: 0 0 auto;
+  margin-left: calc(-1 * var(--vitamin-padding-3xs));
+  font: var(--vitamin-type-en-body-small-bold);
+}
+
+.vitamin-filter-chips__icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+
+.vitamin-filter-chips[data-type="transparent"][data-show-arrow="true"] {
+  padding: var(--vitamin-padding-2xs) var(--vitamin-padding-s);
+}
+
+.vitamin-filter-chips[data-type="transparent"][data-status="active"],
+.vitamin-filter-chips[data-type="transparent"][data-status="checked"] {
+  color: var(--vitamin-content-brand);
+  font: var(--vitamin-type-cn-body-small-bold);
+}
+
+.vitamin-filter-chips[data-type="transparent"][data-status="checked"][data-show-arrow="false"][data-show-num="true"] .vitamin-filter-chips__count {
+  display: inline;
+}
+
+.vitamin-filter-chips[data-type="on-white-bg"],
+.vitamin-filter-chips[data-type="on-gray-bg"] {
+  min-height: 28px;
+  padding: var(--vitamin-padding-2xs) var(--vitamin-padding-xs) var(--vitamin-padding-2xs) var(--vitamin-padding-s);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
+}
+
+.vitamin-filter-chips[data-type="on-white-bg"][data-status="default"] {
+  background: var(--vitamin-background-alternative);
+}
+
+.vitamin-filter-chips[data-type="on-gray-bg"][data-status="default"],
+.vitamin-filter-chips[data-type="on-gray-bg"][data-status="active"],
+.vitamin-filter-chips[data-type="on-gray-bg"][data-status="checked"] {
+  background: var(--vitamin-container-neutral);
+}
+
+.vitamin-filter-chips[data-type="on-white-bg"][data-status="active"],
+.vitamin-filter-chips[data-type="on-white-bg"][data-status="checked"] {
+  background: color-mix(in srgb, var(--vitamin-container-brand) 8%, transparent);
+}
+
+.vitamin-filter-chips[data-type="on-white-bg"][data-status="active"],
+.vitamin-filter-chips[data-type="on-white-bg"][data-status="checked"],
+.vitamin-filter-chips[data-type="on-gray-bg"][data-status="active"],
+.vitamin-filter-chips[data-type="on-gray-bg"][data-status="checked"] {
+  color: var(--vitamin-content-brand);
+}
+
+.vitamin-filter-chips[data-show-arrow="false"] .vitamin-filter-chips__icon {
+  background-image: url("icons/filter-chips-equalizer-neutral.svg");
+}
+
+.vitamin-filter-chips[data-show-arrow="false"][data-status="active"] .vitamin-filter-chips__icon,
+.vitamin-filter-chips[data-show-arrow="false"][data-status="checked"] .vitamin-filter-chips__icon {
+  background-image: url("icons/filter-chips-equalizer-brand.svg");
+}
+
+.vitamin-filter-chips[data-show-arrow="true"][data-status="default"] .vitamin-filter-chips__icon {
+  background-image: url("icons/filter-chips-chevron-down-neutral.svg");
+}
+
+.vitamin-filter-chips[data-show-arrow="true"][data-status="active"] .vitamin-filter-chips__icon {
+  background-image: url("icons/filter-chips-chevron-up-brand.svg");
+}
+
+.vitamin-filter-chips[data-show-arrow="true"][data-status="checked"] .vitamin-filter-chips__icon {
+  background-image: url("icons/filter-chips-chevron-down-brand.svg");
+}
+
+.vitamin-filter-chips[data-show-arrow][data-status] .vitamin-filter-chips__icon--custom {
+  background-image: none;
+}
+
+.vitamin-filter-chips-demo {
+  margin: var(--vitamin-padding-4xs);
+  padding: var(--vitamin-padding-xl);
+  background: var(--vitamin-background-alternative);
+  color: var(--vitamin-content-neutral);
+  font-family: var(--vitamin-font-cn);
+}
+
+.vitamin-filter-chips-demo__title {
+  margin: var(--vitamin-padding-4xs) var(--vitamin-padding-4xs) var(--vitamin-padding-m);
+  font: var(--vitamin-type-cn-body-medium-bold);
+}
+
+.vitamin-filter-chips-demo__viewport {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.vitamin-filter-chips-demo__grid {
+  display: grid;
+  min-width: 620px;
+  grid-template-columns: 72px repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--vitamin-padding-s) var(--vitamin-padding-xs);
+}
+
+.vitamin-filter-chips-demo__heading,
+.vitamin-filter-chips-demo__status {
+  margin: var(--vitamin-padding-4xs);
+  color: var(--vitamin-content-tertiary);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
+}
+
+.vitamin-filter-chips-demo__sample {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@media (max-width: 420px) {
+  .vitamin-filter-chips-demo {
+    padding: var(--vitamin-padding-m);
+  }
+}

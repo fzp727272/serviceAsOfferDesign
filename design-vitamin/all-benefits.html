@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>我的装备与权益</title>
+  <script>
+    const destination = new URL("equipment-library.html", location.href);
+    destination.search = location.search;
+    destination.searchParams.set("mode", "select");
+    location.replace(destination);
+  </script>
+  <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="body-typography.css">
+  <script src="vitamin/components/button.js" defer></script>
+</head>
+<body>
+  <vitamin-button id="all-benefits-entry" type="button" variant="primary" size="l" shape="squared" label="进入我的装备与权益"></vitamin-button>
+  <script>
+    document.getElementById("all-benefits-entry")?.addEventListener("click", () => {
+      location.href = "equipment-library.html?mode=select";
+    });
+  </script>
+</body>
+</html>

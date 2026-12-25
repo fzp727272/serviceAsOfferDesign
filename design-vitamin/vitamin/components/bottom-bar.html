@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · BottomBar</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="bottom-bar.css">
+  <style>body{margin:var(--vitamin-padding-4xs);padding:var(--vitamin-padding-xl);font:var(--vitamin-type-cn-body-small-regular);background:#f2f2f2}main{display:grid;grid-template-columns:minmax(0,375px);gap:var(--vitamin-padding-l)}section h2{font:var(--vitamin-type-cn-body-small-medium)}.vitamin-bottom-bar-preview{padding:var(--vitamin-padding-xs);background:#ddd}.vitamin-bottom-bar-preview--dark{background:#292929}.vitamin-bottom-bar{margin:auto}</style>
+  <script src="bottom-bar.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main aria-label="BottomBar variants">
+    <section><h2>Prospect=Black · Transparent=off</h2><div class="vitamin-bottom-bar-preview"><div class="vitamin-preview-example"><vitamin-bottom-bar prospect="black"></vitamin-bottom-bar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-bottom-bar prospect=&quot;black&quot;&gt;&lt;/vitamin-bottom-bar&gt;</code></pre></div></div></div></section>
+    <section><h2>Prospect=White · Transparent=on</h2><div class="vitamin-bottom-bar-preview vitamin-bottom-bar-preview--dark"><div class="vitamin-preview-example"><vitamin-bottom-bar prospect="white" transparent></vitamin-bottom-bar><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-bottom-bar prospect=&quot;white&quot; transparent&gt;&lt;/vitamin-bottom-bar&gt;</code></pre></div></div></div></section>
+  </main>
+</body>
+</html>

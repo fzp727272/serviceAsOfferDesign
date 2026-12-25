@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<base href="../design-vitamin2/">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Service as Offer UX Spec 02 · 服务详情原型"><title>02 · 服务详情 · Service as Offer</title>
 <link rel="stylesheet" href="02-service-detail.css?v=20261106-hero-fix">
 <link rel="stylesheet" href="02-service-detail-restored.css?v=20261222-store-logo-border">
@@ -20,8 +19,9 @@
   <style>
     .service-detail .app .body-scroll{gap:var(--vitamin-spacing-xs);background:var(--vitamin-background-alternative)}
     .service-detail .app .hero-copy h1{font:var(--vitamin-type-cn-title-medium)}
-    .service-detail .service-attributes{justify-content:space-between;gap:var(--vitamin-spacing-xs);margin-top:var(--vitamin-spacing-xs)}
+    .service-detail .service-attributes{justify-content:flex-start;gap:var(--vitamin-spacing-xs) 0;margin-top:var(--vitamin-spacing-xs)}
     .service-detail .service-attributes span{gap:var(--vitamin-spacing-2xs)}
+    .service-detail .service-attributes span + span{margin-left:var(--vitamin-spacing-s);padding-left:var(--vitamin-spacing-s);border-left:1px solid var(--vitamin-border-quiet)}
     .service-detail .app .service-switcher-head{margin-bottom:var(--vitamin-spacing-s)}
     .service-detail .app .service-options--cards .service-option{background:var(--vitamin-background-main);border-color:var(--vitamin-border-quiet);text-align:left}
     .service-detail .app .service-option[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--vitamin-border-brand)}
@@ -55,6 +55,6 @@
 <script src="service-catalog.js?v=20261207-package-copy"></script>
 <script src="benefit-fixtures.js"></script>
 <script src="booking-fixtures.js"></script>
-<script src="../design-vitamin/02-service-detail.js"></script>
+<script src="02-service-detail.js"></script>
 </body>
 </html>

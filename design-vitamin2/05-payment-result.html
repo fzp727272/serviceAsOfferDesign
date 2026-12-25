@@ -13,7 +13,11 @@
   <script src="service-journey.js?v=20261109-journey-map-price-popup" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
   <link rel="stylesheet" href="vitamin/components/price.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="vitamin/components/result.css">
   <script src="vitamin/components/price.js"></script>
+  <script src="vitamin/components/button.js" defer></script>
+  <script src="vitamin/components/result.js" defer></script>
   <script src="components/price-display.js"></script>
   <script src="vitamin/components/nav-bar.js" defer></script>
   <script src="components/prototype-nav.js?v=20261109-shared-nav" defer></script>
@@ -27,7 +31,12 @@
       <prototype-nav title="支付结果" back-href="02-service-detail.html" back-label="返回服务详情"></prototype-nav>
       <section class="body">
         <div class="status-card" data-payment-state="paid" role="status" aria-live="polite">
-          <div class="status-head"><span class="check" aria-hidden="true"><img src="assets/figma/selection-check.svg" alt=""></span><div><div class="status-title">支付成功</div><div class="status-sub" id="status-subtitle">支付已完成，现在可以预约服务</div></div></div>
+          <vitamin-result id="payment-success-result" status="success" text="支付成功"></vitamin-result>
+          <div class="payment-other-result" id="payment-other-result" hidden>
+            <span class="check" aria-hidden="true"></span>
+            <div class="status-title"></div>
+          </div>
+          <div class="status-sub" id="status-subtitle">支付已完成，现在可以预约服务</div>
         </div>
         <section class="section">
           <h3 class="section-title">已购服务</h3>
@@ -42,7 +51,7 @@
           </div>
         </section>
       </section>
-      <footer class="foot"><button class="cta" id="primary-action" type="button">立即预约</button><a class="flow-secondary" id="result-order-link" href="10-service-order-detail.html">查看订单详情</a></footer>
+      <footer class="foot"><vitamin-button id="primary-action" type="button" variant="primary" size="s" shape="squared" width-fix-mode="widthFix" label="立即预约"></vitamin-button><vitamin-button id="result-order-link" variant="secondary" size="s" shape="squared" width-fix-mode="widthFix" label="查看订单详情"></vitamin-button></footer>
       <div class="payment-loading-toast" id="payment-loading-toast" role="status" aria-live="polite" hidden><span class="loading-indicator" aria-hidden="true"></span><span>正在确认支付结果，请勿重复支付</span></div>
     </article>
     <aside class="annotation">

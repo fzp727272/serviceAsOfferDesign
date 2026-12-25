@@ -23,6 +23,10 @@
   const guide = document.createElement("vitamin-link");
   guide.setAttribute("href", "#process-heading");
   guide.setAttribute("text", "服务流程 ↓");
+  guide.addEventListener("click", event => {
+    event.preventDefault();
+    location.hash = "process-heading";
+  });
   hero.append(subtitle, guide);
   const bar = document.createElement("div");
   bar.className = "banner-switcher";

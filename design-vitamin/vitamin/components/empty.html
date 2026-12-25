@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C Empty · General</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="empty.css">
+  <script src="empty.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-empty-preview-page">
+  <main class="vitamin-empty-preview">
+    <div class="vitamin-preview-example"><vitamin-empty text="空状态文案" button-label="按钮文字" top="0" side="0" aria-label="空状态"></vitamin-empty><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-empty
+  text=&quot;空状态文案&quot;
+  button-label=&quot;按钮文字&quot;
+  top=&quot;0&quot;
+  side=&quot;0&quot;
+  aria-label=&quot;空状态&quot;
+&gt;&lt;/vitamin-empty&gt;</code></pre></div></div>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-empty icon="cart" text="购物车为空" button-text="去逛逛" show-button top="0" side="0"></vitamin-empty>
+      <vitamin-empty icon="cart" show-button top="0" side="0">
+        <span slot="text">暂无商品</span>
+        <span slot="action">继续购物</span>
+      </vitamin-empty>
+    </template></div>
+  </main>
+</body>
+</html>

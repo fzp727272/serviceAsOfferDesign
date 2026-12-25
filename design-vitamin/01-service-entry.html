@@ -4,48 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#3643ba">
-  <title>官方服务 · 迪卡侬</title>
-  <link rel="stylesheet" href="../design-vitamin2/vitamin/tokens.css">
-  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/nav-bar.css">
-  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/price.css">
-  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/logo.css">
-  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/link.css">
-  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/icon.css">
-  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/button.css">
-  <link rel="stylesheet" href="../design-vitamin2/01-service-entry.css">
-  <link rel="stylesheet" href="../design-vitamin2/journey-panel.css">
+  <title>官方服务 · 紧凑版 · 迪卡侬</title>
+  <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/nav-bar.css">
+  <link rel="stylesheet" href="vitamin/components/price.css">
+  <link rel="stylesheet" href="vitamin/components/logo.css">
+  <link rel="stylesheet" href="vitamin/components/link.css">
+  <link rel="stylesheet" href="vitamin/components/icon.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="01-service-entry-base.css">
+  <link rel="stylesheet" href="journey-panel.css">
   <link rel="stylesheet" href="01-service-entry.css?v=gallery">
-  <script src="../design-vitamin2/vitamin/components/nav-bar.js" defer></script>
-  <script src="../design-vitamin2/vitamin/components/price.js" defer></script>
-  <script src="../design-vitamin2/vitamin/components/logo.js" defer></script>
-  <script src="../design-vitamin2/vitamin/components/icon.js" defer></script>
-  <script src="../design-vitamin2/vitamin/components/link.js" defer></script>
-  <script src="../design-vitamin2/vitamin/components/button.js" defer></script>
-  <script src="../design-vitamin2/booking-fixtures.js" defer></script>
+  <link rel="stylesheet" href="01-service-entry-compact.css">
+  <script src="vitamin/components/nav-bar.js" defer></script>
+  <script src="vitamin/components/price.js" defer></script>
+  <script src="vitamin/components/logo.js" defer></script>
+  <script src="vitamin/components/icon.js" defer></script>
+  <script src="vitamin/components/link.js" defer></script>
+  <script src="vitamin/components/button.js" defer></script>
+  <script src="booking-fixtures.js" defer></script>
   <script src="01-service-entry.js?v=order-flow" defer></script>
-  <script src="banner-prototype.js" defer></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
-  <script src="../design-vitamin2/figma-capture-toolbar.js" defer></script>
+  <script src="figma-capture-toolbar.js" defer></script>
 </head>
 <body>
   <main class="figma-preview">
     <section class="device" aria-label="服务首页手机画板">
       <div class="device-screen" data-figma-artboard>
       <div class="app-scroll">
-        <vitamin-nav-bar class="hero-nav" variant="title" theme="dark" title="官方服务" home-href="01-service-entry.html"></vitamin-nav-bar>
+        <vitamin-nav-bar class="hero-nav" variant="title" theme="dark" title=""></vitamin-nav-bar>
         <header class="hero">
-          <h1><img class="hero-cut" src="assets/banner.png" alt="装备养护，装备随行更自由"></h1>
+          <h1><img class="hero-cut" src="assets/service-home-banner-1265-4002@3x.png" alt="装备养护，装备随行更自由"></h1>
         </header>
         <div class="page-body">
           <div class="trust-strip" role="group" aria-label="服务保障">
-            <div class="trust-item"><span class="trust-icon"><img src="../design-vitamin2/assets/figma/trust-official.svg" alt="" width="22" height="22"></span>官方服务</div>
-            <div class="trust-item"><span class="trust-icon"><img src="../design-vitamin2/assets/figma/trust-technician.svg" alt="" width="21" height="21"></span>专业技师</div>
-            <div class="trust-item"><span class="trust-icon"><img src="../design-vitamin2/assets/figma/trust-pricing.svg" alt="" width="22" height="22"></span>透明收费</div>
+            <div class="trust-item"><span class="trust-icon"><img src="assets/figma/trust-official.svg" alt="" width="22" height="22"></span>官方服务</div>
+            <div class="trust-item"><span class="trust-icon"><img src="assets/figma/trust-technician.svg" alt="" width="21" height="21"></span>专业技师</div>
+            <div class="trust-item"><span class="trust-icon"><img src="assets/figma/trust-pricing.svg" alt="" width="22" height="22"></span>透明收费</div>
           </div>
           <section class="order-section" id="current-order" aria-labelledby="order-heading" hidden>
             <div class="order-summary">
               <h2 id="order-heading">当前订单</h2>
-              <vitamin-link text="全部订单" href="../design-vitamin2/my-orders.html" suffix-icon="chevron-right"></vitamin-link>
+              <vitamin-link text="全部订单" href="my-orders.html" suffix-icon="chevron-right"></vitamin-link>
             </div>
             <ul id="order-list" aria-live="polite"></ul>
             <template id="order-template">
@@ -63,49 +63,73 @@
             <div id="service-groups">
               <section class="offer-group" aria-labelledby="bike-heading">
                 <h2 id="bike-heading"><span>自行车养护</span><small aria-hidden="true">BIKE CARE</small></h2>
-                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-inspection&amp;option=inspection&amp;name=安全检查">
+                  <div class="offer-card">
+                    <a class="offer-card-link" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-inspection&amp;option=inspection&amp;name=安全检查">
                     <img class="art" src="assets/inspection.webp" alt="">
                     <span class="copy"><strong>安全检查</strong>检查紧固件，润滑链条</span>
-                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="69.9">¥69.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
-                  </a>
-                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=basic&amp;name=自行车保养">
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="69.9">¥69.9</vitamin-price></span>
+                    </a>
+                    <vitamin-button class="offer-arrow" variant="text-blue" size="xxs" aria-label="查看安全检查详情"><vitamin-icon slot="start-icon" name="arrow-right" size="size16" origin-size="16"></vitamin-icon></vitamin-button>
+                  </div>
+                  <div class="offer-card">
+                    <a class="offer-card-link" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=basic&amp;name=自行车保养">
                     <img class="art" src="assets/basic.webp" alt="">
                     <span class="copy"><strong>标准保养</strong>安全检查、清洁与调试</span>
-                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="199.9">¥199.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
-                  </a>
-                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=full&amp;name=自行车保养">
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="199.9">¥199.9</vitamin-price></span>
+                    </a>
+                    <vitamin-button class="offer-arrow" variant="text-blue" size="xxs" aria-label="查看标准保养详情"><vitamin-icon slot="start-icon" name="arrow-right" size="size16" origin-size="16"></vitamin-icon></vitamin-button>
+                  </div>
+                  <div class="offer-card">
+                    <a class="offer-card-link" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=full&amp;name=自行车保养">
                     <img class="art" src="assets/full.webp" alt="">
                     <span class="copy"><strong>全面保养</strong>加做轮组校正与轴承养护</span>
-                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="299.9">¥299.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
-                  </a>
-                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=deep&amp;name=自行车保养">
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="299.9">¥299.9</vitamin-price></span>
+                    </a>
+                    <vitamin-button class="offer-arrow" variant="text-blue" size="xxs" aria-label="查看全面保养详情"><vitamin-icon slot="start-icon" name="arrow-right" size="size16" origin-size="16"></vitamin-icon></vitamin-button>
+                  </div>
+                  <div class="offer-card">
+                    <a class="offer-card-link" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=deep&amp;name=自行车保养">
                     <img class="art" src="assets/deep.webp" alt="">
                     <span class="copy"><strong>深度保养</strong>加做整车深度清洁</span>
-                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="499.9">¥499.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
-                  </a>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="499.9">¥499.9</vitamin-price></span>
+                    </a>
+                    <vitamin-button class="offer-arrow" variant="text-blue" size="xxs" aria-label="查看深度保养详情"><vitamin-icon slot="start-icon" name="arrow-right" size="size16" origin-size="16"></vitamin-icon></vitamin-button>
+                  </div>
               </section>
               <section class="offer-group" aria-labelledby="ski-heading">
                 <h2 id="ski-heading"><span>雪板养护</span><small aria-hidden="true">SNOW CARE</small></h2>
-                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-waxing&amp;option=ski-regular&amp;name=滑雪打蜡">
+                  <div class="offer-card">
+                    <a class="offer-card-link" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-waxing&amp;option=ski-regular&amp;name=滑雪打蜡">
                     <img class="art" src="assets/ski-regular.webp" alt="">
                     <span class="copy"><strong>手工打蜡（单层）</strong>上雪前打蜡、抛光</span>
-                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="149.9">¥149.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
-                  </a>
-                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-waxing&amp;option=ski-season&amp;name=滑雪打蜡">
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="149.9">¥149.9</vitamin-price></span>
+                    </a>
+                    <vitamin-button class="offer-arrow" variant="text-blue" size="xxs" aria-label="查看手工打蜡（单层）详情"><vitamin-icon slot="start-icon" name="arrow-right" size="size16" origin-size="16"></vitamin-icon></vitamin-button>
+                  </div>
+                  <div class="offer-card">
+                    <a class="offer-card-link" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-waxing&amp;option=ski-season&amp;name=滑雪打蜡">
                     <img class="art" src="assets/ski-season.webp" alt="">
                     <span class="copy"><strong>手工季末打蜡</strong>季末封蜡存放，不刮蜡</span>
-                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="149.9">¥149.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
-                  </a>
-                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-maintenance&amp;option=ski-snowboard&amp;name=滑雪保养">
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="149.9">¥149.9</vitamin-price></span>
+                    </a>
+                    <vitamin-button class="offer-arrow" variant="text-blue" size="xxs" aria-label="查看手工季末打蜡详情"><vitamin-icon slot="start-icon" name="arrow-right" size="size16" origin-size="16"></vitamin-icon></vitamin-button>
+                  </div>
+                  <div class="offer-card">
+                    <a class="offer-card-link" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-maintenance&amp;option=ski-snowboard&amp;name=滑雪保养">
                     <img class="art" src="assets/ski-snowboard.webp" alt="">
                     <span class="copy"><strong>单板手工保养</strong>单板手工磨刃、打蜡</span>
-                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="199.9">¥199.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
-                  </a>
-                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-maintenance&amp;option=ski-skis&amp;name=滑雪保养">
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="199.9">¥199.9</vitamin-price></span>
+                    </a>
+                    <vitamin-button class="offer-arrow" variant="text-blue" size="xxs" aria-label="查看单板手工保养详情"><vitamin-icon slot="start-icon" name="arrow-right" size="size16" origin-size="16"></vitamin-icon></vitamin-button>
+                  </div>
+                  <div class="offer-card">
+                    <a class="offer-card-link" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-maintenance&amp;option=ski-skis&amp;name=滑雪保养">
                     <img class="art" src="assets/ski-skis.webp" alt="">
                     <span class="copy"><strong>双板手工保养</strong>双板手工磨刃、打蜡</span>
-                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="249.9">¥249.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
-                  </a>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="249.9">¥249.9</vitamin-price></span>
+                    </a>
+                    <vitamin-button class="offer-arrow" variant="text-blue" size="xxs" aria-label="查看双板手工保养详情"><vitamin-icon slot="start-icon" name="arrow-right" size="size16" origin-size="16"></vitamin-icon></vitamin-button>
+                  </div>
               </section>
             </div>
           </section>
@@ -140,13 +164,13 @@
       </div>
       <nav class="bottom-nav" aria-label="主导航">
         <a href="01-service-entry.html" aria-current="page"><vitamin-logo type="symbol-brand" width="24px" alt=""></vitamin-logo>官方服务</a>
-        <a href="../design-vitamin2/my-orders.html"><vitamin-icon name="list-check"></vitamin-icon>我的订单</a>
+        <a href="my-orders.html"><vitamin-icon name="list-check"></vitamin-icon>我的订单</a>
       </nav>
       </div>
     </section>
     <aside class="journey-panel" aria-labelledby="journey-title">
-      <vitamin-link custom-class="journey-home" href="../design-vitamin2/index.html" text="完整流程"></vitamin-link>
-      <h1 id="journey-title">服务首页 · 场景预览</h1>
+      <vitamin-link custom-class="journey-home" href="index.html" text="完整流程"></vitamin-link>
+      <h1 id="journey-title">服务首页 · 紧凑版场景预览</h1>
       <p class="panel-intro">切换示例场景，查看当前订单和服务目录的展示方式。</p>
       <vitamin-link custom-class="panel-link" href="#home-design-notes" id="home-design-notes-link" text="查看首页设计说明"></vitamin-link>
       <h2 class="panel-subheading" id="presence-heading">订单状态</h2>
@@ -165,7 +189,7 @@
         <summary>首页设计说明与来源</summary>
         <div class="design-note-content">
           <h2>首页定位与信息层级</h2>
-          <p>顶部展示养护主题与三项服务保障，导航栏和状态栏固定在顶部，背景随滚动逐渐变白，完全变白后显示「官方服务」标题。有订单时优先显示当前进度和下一步操作；没有订单时直接展示全部服务。</p>
+          <p>顶部保留返回按钮和微信小程序胶囊，移除搜索框与首页按钮，并使用 Figma 紧凑版的 3x 养护主题 Banner 与三项服务保障。有订单时优先显示当前进度和下一步操作；没有订单时直接展示全部服务。</p>
           <h3>服务选择与跳转</h3>
           <ul>
             <li>八项服务按自行车、雪板分组，以双列卡片展示。图片按设计比例裁切，下方展示名称、说明和价格。</li>
@@ -175,7 +199,7 @@
           <h3>订单状态切换</h3>
           <p>单笔订单可切换状态，多笔订单同时展示三种状态。待预约直接去预约；待到店点击服务名查看预约，点击「导航门店」在腾讯地图中搜索门店；排队中可查看订单。订单操作使用 Vitamin Link 的按钮式页面样式。</p>
           <h3>Vitamin C 组件映射</h3>
-          <p>导航、价格、品牌标识、图标、订单和部分预览链接使用 Vitamin C 参考组件，方案切换箭头使用 Button。导航首页入口是 HTML 工程扩展，指向当前服务首页；微信胶囊仅作展示。双列服务卡片、流程和两项底部导航为业务布局。</p>
+          <p>导航、价格、品牌标识、图标、订单和部分预览链接使用 Vitamin C 参考组件，服务卡片箭头使用 Button。导航仅保留返回按钮和微信小程序胶囊。双列服务卡片、流程和两项底部导航为业务布局。</p>
         </div>
       </details>
       <nav class="flow-nav" aria-label="服务流程导航">
@@ -184,8 +208,8 @@
           <ol class="flow-steps">
             <li><a href="01-service-entry.html" aria-current="page">服务首页</a><p class="journey-step-description">比较自行车和雪板养护服务。</p></li>
             <li><a href="02-service-detail.html?category=bike&amp;group=bike-maintenance&amp;option=basic&amp;name=自行车保养">服务详情</a><p class="journey-step-description">查看套餐内容、价格和适用门店。</p></li>
-            <li><a href="../design-vitamin2/05-order-checkout.html">确认订单</a></li>
-            <li><a href="../design-vitamin2/my-orders.html">我的订单</a></li>
+            <li><a href="05-order-checkout.html">确认订单</a></li>
+            <li><a href="my-orders.html">我的订单</a></li>
           </ol>
         </section>
       </nav>

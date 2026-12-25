@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Dialog</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="button.css">
+  <link rel="stylesheet" href="input.css">
+  <link rel="stylesheet" href="dialog.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <style>
+    body { background: var(--vitamin-background-main); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-small-regular); }
+    .dialog-preview__actions { display: grid; gap: var(--vitamin-padding-s); justify-items: start; }
+  </style>
+  <script src="button.js" defer></script>
+  <script src="input.js" defer></script>
+  <script src="dialog.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Dialog 对话框</h1>
+    <p>调用参数沿用 wx.showModal。确认和取消都返回结果；按 Esc 取消，点击背景不关闭。</p>
+    <div class="dialog-preview__actions">
+      <vitamin-button variant="primary" size="m" label="有标题" data-example="title"></vitamin-button>
+      <vitamin-button variant="secondary" size="m" label="无标题" data-example="noTitle"></vitamin-button>
+      <vitamin-button variant="secondary" size="m" label="仅确认按钮" data-example="single"></vitamin-button>
+      <vitamin-button variant="secondary" size="m" label="可输入" data-example="editable"></vitamin-button>
+      <vitamin-button variant="secondary" size="m" label="回调与颜色" id="callback-example"></vitamin-button>
+    </div>
+    <p role="status" id="result"></p>
+    <div class="vitamin-preview-example">
+      <vitamin-dialog id="dialog"></vitamin-dialog>
+      <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML / JS</span><pre><code>&lt;vitamin-dialog id="dialog"&gt;&lt;/vitamin-dialog&gt;
+
+&lt;script&gt;
+  const dialog = document.querySelector('#dialog');
+  // 在触发按钮的点击处理函数中调用：
+  const openDialog = () =&gt; dialog.showModal({
+    title: '取消预约',
+    content: '确定要取消本次预约吗？',
+    confirmText: '确认取消',
+    cancelText: '保留预约'
+  });
+&lt;/script&gt;</code></pre></div>
+    </div>
+    <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>const dialog = document.querySelector('#dialog');
+const output = document.querySelector('#result');
+dialog.showModal({
+  title: '补充说明', content: '请输入内容', showCancel: true,
+  cancelText: '取消', cancelColor: '#000000',
+  confirmText: '确定', confirmColor: '#576B95',
+  editable: true, placeholderText: '请输入说明',
+  success: result => { output.textContent = result.confirm ? result.content : '已取消'; },
+  fail: error => { output.textContent = error.errMsg; },
+  complete: () => { output.dataset.complete = 'true'; }
+});</code></pre></div>
+  </main>
+  <script>
+    const examples = {
+      title: { title: '取消预约', content: '确定要取消本次预约吗？', confirmText: '确认取消', cancelText: '保留预约' },
+      noTitle: { content: '确定要放弃本次修改吗？' },
+      single: { title: '预约已取消', content: '你可以重新选择服务时间。', showCancel: false },
+      editable: { title: '补充说明', content: '请输入需要补充的信息。', editable: true, placeholderText: '请输入说明' }
+    };
+    const dialog = document.querySelector('#dialog');
+    const result = document.querySelector('#result');
+    document.querySelector('#callback-example').addEventListener('click', () => {
+      result.dataset.complete = 'false';
+      dialog.showModal({
+        title: '补充说明', content: '请输入内容', showCancel: true,
+        cancelText: '取消', cancelColor: '#000000',
+        confirmText: '确定', confirmColor: '#576B95',
+        editable: true, placeholderText: '请输入说明',
+        success: response => { result.textContent = response.confirm ? response.content : '已取消'; },
+        fail: error => { result.textContent = error.errMsg; },
+        complete: () => { result.dataset.complete = 'true'; }
+      });
+    });
+    document.querySelectorAll('[data-example]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          const response = await dialog.showModal(examples[button.dataset.example]);
+          result.textContent = response.confirm
+            ? ('content' in response ? `已确认，输入：${response.content}` : '已确认')
+            : '已取消';
+        } catch (error) {
+          result.textContent = error.errMsg;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

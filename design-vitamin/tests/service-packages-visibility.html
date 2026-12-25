@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>套餐横滑回归测试</title>
+<pre id="result">运行中</pre>
+<iframe id="page" title="服务详情测试" style="width:375px;height:812px;border:0"></iframe>
+<script>
+const frame = document.querySelector("#page");
+const result = document.querySelector("#result");
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+async function load(query, width = 375) {
+  frame.style.width = `${width}px`;
+  frame.src = `../02-service-detail.html${query}${query ? "&" : "?"}test=${Date.now()}`;
+  await new Promise(resolve => frame.addEventListener("load", resolve, {once:true}));
+  await paint();
+  return frame.contentDocument;
+}
+async function run() {
+  for (const width of [320, 360, 375, 390]) {
+    const doc = await load("", width);
+    let rail = doc.querySelector(".service-options--cards");
+    const cards = [...rail.querySelectorAll(".service-option")];
+    const rect = rail.getBoundingClientRect();
+    const partial = cards.some(card => {
+      const bounds = card.getBoundingClientRect();
+      return bounds.left < rect.right && bounds.right > rect.right;
+    });
+    assert(cards.length === 4 && partial, `${width}px: 应露出下一张套餐卡`);
+    assert(!doc.querySelector(".service-options-hint"), `${width}px: 不应显示横滑提示`);
+    assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, `${width}px: 页面不应横向溢出`);
+    cards[0].click();
+    rail = doc.querySelector(".service-options--cards");
+    rail.scrollLeft = rail.scrollWidth;
+    await paint();
+    const left = rail.scrollLeft;
+    rail.querySelectorAll(".service-option")[3].click();
+    await paint();
+    assert(doc.querySelectorAll(".service-option")[3].getAttribute("aria-pressed") === "true", `${width}px: 第四项应被选中`);
+    assert(doc.querySelector("#purchase-service").textContent.includes("标准保养"), `${width}px: 购买摘要应更新`);
+    assert(doc.querySelector("#purchase-price vitamin-price").getAttribute("price") === "199.9", `${width}px: 购买价格应更新`);
+    assert(doc.querySelector(".offer-facts").textContent.includes("花鼓"), `${width}px: 套餐内容应更新`);
+    assert(doc.querySelector(".service-cover img").getAttribute("src") === "assets/basic.webp", `${width}px: 套餐图片应同步更新`);
+    assert(doc.querySelector(".service-options--cards").scrollLeft === left, `${width}px: 选择后应保留横向位置`);
+    assert(!doc.querySelector(".service-options-hint"), `${width}px: 重绘后不应显示横滑提示`);
+  }
+  for (const query of ["?category=bike&group=bike-inspection", "?category=ski&group=ski-waxing", "?category=bike&group=bike-maintenance"]) {
+    const doc = await load(query);
+    const rail = doc.querySelector(".service-options--cards");
+    assert(!rail || rail.scrollWidth <= rail.clientWidth, `${query}: 不应溢出`);
+    assert(!doc.querySelector(".service-options-hint"), `${query}: 不应显示横滑提示`);
+  }
+  const doc = await load("?category=bike&group=bike-maintenance", 280);
+  assert(!doc.querySelector(".service-options-hint"), "窄屏时不应显示提示");
+  frame.style.width = "375px";
+  await paint();
+  assert(!doc.querySelector(".service-options-hint"), "调整宽度后不应显示提示");
+  result.textContent = "PASS";
+}
+run().catch(error => { result.textContent = `FAIL: ${error.message}`; console.error(error); });
+</script>
+</html>

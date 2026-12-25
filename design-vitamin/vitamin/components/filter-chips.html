@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Filter Chips</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="filter-chips.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="filter-chips.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>类型、状态、箭头与数量</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-filter-chips data-type="transparent" data-status="checked" data-show-arrow="false" data-show-num="true" count="3" text="筛选" aria-label="筛选，3 项已选择"></vitamin-filter-chips></p>
+      <p><vitamin-filter-chips data-type="on-white-bg" data-status="active" data-show-arrow="true" text="价格"></vitamin-filter-chips></p>
+      <p><vitamin-filter-chips data-type="on-gray-bg" data-status="default" data-show-arrow="true" data-show-num="false" text="分类"></vitamin-filter-chips></p>
+    </template></div>
+    <h2>可交互扩展</h2>
+    <p>仅切换选中状态，不执行筛选。</p>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <p><vitamin-filter-chips interactive text="仅看新品"></vitamin-filter-chips></p>
+      <p><vitamin-filter-chips interactive disabled text="已停用"></vitamin-filter-chips></p>
+      <p><vitamin-filter-chips interactive><span slot="label">自定义标签</span></vitamin-filter-chips></p>
+    </template></div>
+    <h2>自定义插槽</h2>
+    <div class="vitamin-preview-example"><template data-preview-usage>
+      <vitamin-filter-chips class="custom-icon" data-type="transparent" data-status="checked" data-show-arrow="false" data-show-num="true">
+        <span slot="label">运动</span>
+        <span slot="count">(2)</span>
+        <img slot="icon" src="icons/filter-chips-equalizer-brand.svg" width="16" height="16" alt="">
+      </vitamin-filter-chips>
+    </template></div>
+  </main>
+</body>
+</html>

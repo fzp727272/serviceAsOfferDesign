@@ -1,0 +1,5 @@
+.vitamin-tab-bar { display: flex; width: 100%; min-height: 58px; box-sizing: border-box; align-items: flex-start; border-top: 0.5px solid var(--vitamin-border-light); background: var(--vitamin-container-neutral); font-family: var(--vitamin-font-cn); }
+.vitamin-tab-bar__item { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: center; gap: var(--vitamin-padding-2xs); padding: var(--vitamin-padding-xs) var(--vitamin-padding-3xs); color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-small); text-decoration: none; }
+.vitamin-tab-bar__item[aria-current="page"] { color: var(--vitamin-content-neutral); }
+.vitamin-tab-bar__icon { display: block; width: 24px; height: 24px; object-fit: contain; }
+.vitamin-tab-bar__item:focus-visible { outline: 2px solid var(--vitamin-content-brand); outline-offset: -2px; }

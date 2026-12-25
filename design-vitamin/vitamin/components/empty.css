@@ -1,0 +1,51 @@
+:where(body.vitamin-empty-preview-page *, .vitamin-empty, .vitamin-empty *) { box-sizing: border-box; }
+body.vitamin-empty-preview-page { margin: var(--vitamin-padding-4xs); min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); font-synthesis: none; }
+.vitamin-empty-preview { min-height: 100vh; display: grid; place-items: center; padding: var(--vitamin-padding-2xl); }
+
+.vitamin-empty { display: flex; flex-direction: column; align-items: center; gap: var(--vitamin-padding-m); }
+.vitamin-empty__content { display: flex; flex-direction: column; align-items: center; }
+.vitamin-empty__illustration { position: relative; flex: none; width: 140px; height: 140px; overflow: hidden; }
+.vitamin-empty__image { display: block; width: 100%; height: auto; }
+.vitamin-empty__character { position: absolute; width: 102px; height: 108px; top: 50%; left: 50%; transform: translate(-50%, -50%); overflow: hidden; }
+.vitamin-empty__character .vitamin-empty__layer { position: absolute; display: block; max-width: none; width: auto; height: auto; }
+.vitamin-empty__layer--01 { inset: 45.4% 42.6% 37.69% 41.82%; }
+.vitamin-empty__layer--02 { inset: 35.26% 31.27% 46.83% 38.48%; }
+.vitamin-empty__layer--03 { inset: 16.21% 34.27% 68.13% 33.46%; }
+.vitamin-empty__layer--04 { inset: 24.9% 50.82% 62.24% 36.02%; }
+.vitamin-empty__layer--05 { inset: 24.65% 35.09% 62.32% 50.67%; }
+.vitamin-empty__layer--06 { inset: 25.44% 36.31% 62.89% 51.54%; }
+.vitamin-empty__layer--07 { inset: 25.69% 51.96% 62.75% 36.79%; }
+.vitamin-empty__layer--08 { inset: 28.72% 48.67% 67.71% 48.19%; }
+.vitamin-empty__layer--09 { inset: 31.75% 46.18% 63.92% 49.68%; }
+.vitamin-empty__layer--10 { inset: 40.07% 46.75% 58.64% 51.86%; }
+.vitamin-empty__layer--11 { inset: 43.05% 32.59% 53.8% 66.22%; }
+.vitamin-empty__layer--12 { inset: 17.5% 35.67% 81.85% 61.04%; }
+.vitamin-empty__layer--13 { inset: 0.18% 42.07% 81.94% 42.15%; }
+.vitamin-empty__layer--14 { inset: 17.82% 51.79% 80.12% 44.51%; }
+.vitamin-empty__layer--15 { inset: 17.2% 44.12% 81.39% 52.59%; }
+.vitamin-empty__layer--16 { inset: 7.61% 48.54% 89.75% 48.22%; }
+.vitamin-empty__layer--17 { inset: 6.26% 54.35% 93.12% 45.01%; }
+.vitamin-empty__layer--18 { inset: 5.78% 46.14% 93.57% 53.13%; }
+.vitamin-empty__layer--19 { inset: 7.44% 55.48% 81.84% 41.42%; }
+.vitamin-empty__layer--20 { inset: 6.79% 41.69% 83.35% 56.72%; }
+.vitamin-empty__layer--21 { inset: 22.24% 51.4% 60.71% 18.47%; }
+.vitamin-empty__layer--22 { inset: 29.64% 63.65% 67.2% 30.86%; }
+.vitamin-empty__layer--23 { inset: 21.9% 22.2% 60.96% 50.58%; }
+.vitamin-empty__layer--24 { inset: 28.07% 0.02% 0.04% 0; }
+.vitamin-empty__layer--25 { inset: 68.05% 40.26% 30.4% 40.82%; }
+.vitamin-empty__layer--26 { inset: 75.06% 37.44% 23.61% 44.42%; }
+.vitamin-empty__layer--27 { inset: 53.62% 62.05% 8.82% 24.44%; }
+.vitamin-empty__layer--28 { inset: 53.64% 19.89% 10.3% 60.37%; }
+.vitamin-empty__layer--29 { inset: 13.43% 13.48% 81.6% 82.4%; }
+.vitamin-empty__layer--30 { inset: 20.1% 18.04% 79.48% 81.69%; }
+.vitamin-empty__character .vitamin-empty__layer--30 { width: 0.27%; height: 0.42%; right: auto; bottom: auto; }
+.vitamin-empty__layer--31 { inset: 15.53% 10.42% 78.72% 84.56%; }
+.vitamin-empty__layer--32 { inset: 22.77% 16.24% 76.81% 83.49%; }
+.vitamin-empty__character .vitamin-empty__layer--32 { width: 0.27%; height: 0.42%; right: auto; bottom: auto; }
+.vitamin-empty__layer--33 { inset: 26.87% 52.96% 66.08% 40.29%; }
+.vitamin-empty__layer--34 { inset: 26.95% 38.08% 66.45% 55.61%; }
+.vitamin-empty__layer--35 { inset: 3.77% 41.54% 88.85% 41.67%; }
+
+.vitamin-empty__text { max-width: 255px; margin: var(--vitamin-padding-4xs); color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-body-small-regular); text-align: center; }
+.vitamin-empty__button { display: inline-flex; min-width: 48px; height: 40px; align-items: center; justify-content: center; padding: var(--vitamin-padding-xs) var(--vitamin-padding-l); border: 0; border-radius: var(--vitamin-radius-regular); background: var(--vitamin-container-brand); color: var(--vitamin-content-inverse); font: var(--vitamin-type-cn-body-small-medium); cursor: pointer; }
+.vitamin-empty__button:focus-visible { outline: 2px solid var(--vitamin-content-brand); outline-offset: 3px; }

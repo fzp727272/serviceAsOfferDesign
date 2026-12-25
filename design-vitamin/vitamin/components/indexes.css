@@ -1,0 +1,12 @@
+.vitamin-indexes { position: relative; max-width: 100%; height: 720px; overflow: hidden; background: var(--vitamin-container-neutral); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); }
+.vitamin-indexes__content { height: 100%; overflow: auto; scrollbar-width: none; }
+.vitamin-indexes__content::-webkit-scrollbar { display: none; }
+.vitamin-indexes__group-title { box-sizing: border-box; height: 30px; padding: var(--vitamin-padding-2xs) var(--vitamin-padding-m); background: var(--vitamin-background-alternative); color: color-mix(in srgb, var(--vitamin-content-neutral) 90%, transparent); font: var(--vitamin-type-cn-body-small-regular); scroll-margin-top: var(--vitamin-padding-4xs); }
+.vitamin-indexes__list { margin: var(--vitamin-padding-4xs); padding: var(--vitamin-padding-4xs) var(--vitamin-padding-m); list-style: none; }
+.vitamin-indexes__item { display: flex; height: 50px; box-sizing: border-box; align-items: center; border-bottom: .5px solid var(--vitamin-border-light); font: var(--vitamin-type-cn-body-medium-regular); }
+.vitamin-indexes__letters { position: absolute; z-index: 1; top: calc(50% - 81px); right: var(--vitamin-padding-4xs); display: flex; width: 36px; transform: translateY(-50%); flex-direction: column; align-items: center; gap: var(--vitamin-padding-3xs); padding: var(--vitamin-padding-2xs) var(--vitamin-padding-4xs); border-radius: 0; background: color-mix(in srgb, var(--vitamin-container-neutral) 78%, transparent); font: var(--vitamin-type-en-auxiliary-medium-regular); }
+.vitamin-indexes__letters a { display: block; min-width: 28px; min-height: 18px; color: inherit; text-align: center; text-decoration: none; }
+.vitamin-indexes__letters a:focus-visible { border-radius: 0; outline: 2px solid currentColor; }
+.vitamin-indexes__letters { touch-action: none; }
+.vitamin-indexes__letters [aria-current="location"] { color: var(--vitamin-content-brand); font-weight: bold; }
+.vitamin-indexes__notice { padding: var(--vitamin-padding-s) var(--vitamin-padding-m); color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }

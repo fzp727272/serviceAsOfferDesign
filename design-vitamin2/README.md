@@ -4,6 +4,8 @@
 
 当前业务页面的默认正文使用 12px / 18px；与正文配对的内容标题使用 14px / 20px，价格、主要操作和输入控件保留各自的字号。使用已有 Vitamin 字号或文字样式变量，不自创 Token。该业务规则不改变 Vitamin 组件和 Token 快照；历史页面、方案对照、组件预览和测试页面不在本次调整范围内。详见[设计规则](../design/design-guide/rule.md)。
 
+订单详情的到店签到入口使用 Vitamin Button，打开模拟微信扫码界面；模拟扫码仅切换本地演示状态，不调用摄像头或门店签到系统。扫码界面采用原生模态容器，以支持自定义全屏内容；Vitamin Dialog 不提供此类内容插槽。
+
 ## 底部导航图标提案
 
 在[服务首页](./01-service-entry.html?scenario=all&preview=reference&variant=a)加上 `variant=a`（盾牌 / 订单板）、`b`（养护工具 / 凭单）或 `c`（门店 / 清单）预览。使用底部箭头循环切换；从底部导航进入订单页可以看同一套图标的另一种选中状态。`variant=original` 可在预览中对比原版；移除 `variant` 后，页面保持原样。
@@ -24,6 +26,7 @@
 - 我的订单使用 Vitamin Tabs 筛选、Button 操作及 Empty 空状态；筛选内容及订单路由仍由页面管理。Tabs 的 48px 高度、12px 文案及下划线宽度是保留原页面布局的工程覆盖；订单空状态使用小程序资源的离线副本，不宣称是已核实的 Figma 订单变体。
 - 服务详情、权益详情、AI 维修咨询、确认订单、支付结果、服务单详情和我的订单的人民币金额使用 Vitamin Price；燃值、免费权益、价格待确认等非金额状态保留文本。动态金额通过 `components/price-display.js` 或页面逻辑更新，并保留各处原有的小数精度。
 - 其余业务页面内容、表单、操作及弹层仍主要是原型副本，尚未逐项完成 Vitamin 组件和语义 Token 的映射，不能视为完整改造。
+ - 本轮补充接入 Vitamin Result、Button、Radio、Input、Textarea、Upload 和 Dialog 到预约结果、结算、维修需求、取消评审、订单详情及消息落地等主要操作；服务导航、套餐选择、门店列表和时段选择仍保留业务专用控件。Dialog、Upload 与表单组件仍按 HTML 工程参考使用，未宣称生产验收。
 - `legacy/` 保留原历史入口；`variants/01-service-entry-figma-1126-16388.html` 在源原型中即缺少对应 CSS 和 JavaScript，暂不可用。
 
 ## 组件来源

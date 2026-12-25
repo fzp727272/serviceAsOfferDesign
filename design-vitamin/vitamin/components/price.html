@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin Price</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="price.css">
+  <script src="price.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <div class="vitamin-preview-example"><vitamin-price price="299.9" fixed="2"></vitamin-price><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-price price=&quot;299.9&quot; fixed=&quot;2&quot;&gt;&lt;/vitamin-price&gt;</code></pre></div></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-price price="49.5" fixed="1" size="large" level="secondary" color="primary" unit="¥"></vitamin-price>
+  </template></div>
+  <div class="vitamin-preview-example"><vitamin-price-group direction="vertical" discounted-price="599.9" original-price="799" discount="7.4"></vitamin-price-group><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-price-group
+  direction=&quot;vertical&quot;
+  discounted-price=&quot;599.9&quot;
+  original-price=&quot;799&quot;
+  discount=&quot;7.4&quot;
+&gt;&lt;/vitamin-price-group&gt;</code></pre></div></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-price-group direction="horizontal" size="m" theme="dark" unit="¥" discounted-price="49.5" original-price="69" discount="7.2" discount-unit="折" fixed="1">
+      <span slot="suffix">起</span>
+    </vitamin-price-group>
+  </template></div>
+</body>
+</html>

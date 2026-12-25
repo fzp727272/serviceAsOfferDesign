@@ -3,19 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Service as Offer：统一订单详情，展示预约时间、门店与到店二维码">
+  <meta name="description" content="Service as Offer：统一订单详情，展示预约时间、门店与到店签到入口">
   <title>订单详情 · Service as Offer</title>
-  <link rel="stylesheet" href="10-service-order-detail.css?v=20261222-title-size">
+  <link rel="stylesheet" href="10-service-order-detail.css?v=20261225-checkin">
   <link rel="stylesheet" href="components/store-time-picker.css?v=20261109-rule-alignment-popup-motion">
   <link rel="stylesheet" href="journey-panel.css?v=20261109">
   <script src="booking-fixtures.js?v=20261103-picker" defer></script>
   <script src="journey-map.js?v=20261109" defer></script>
-  <script src="service-journey.js?v=20261222-location-icon" defer></script>
+  <script src="service-journey.js?v=20261225-checkin" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
   <link rel="stylesheet" href="vitamin/components/icon.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
   <link rel="stylesheet" href="vitamin/components/price.css">
+  <link rel="stylesheet" href="vitamin/components/input.css">
+  <link rel="stylesheet" href="vitamin/components/dialog.css">
   <script src="vitamin/components/icon.js" defer></script>
+  <script src="vitamin/components/button.js" defer></script>
   <script src="vitamin/components/price.js"></script>
+  <script src="vitamin/components/input.js" defer></script>
+  <script src="vitamin/components/dialog.js" defer></script>
   <script src="components/price-display.js"></script>
   <script src="vitamin/components/nav-bar.js" defer></script>
   <script src="components/prototype-nav.js?v=20261109-shared-nav" defer></script>
@@ -38,22 +44,11 @@
           </span>
           <p class="page-lede" id="booking-cancelled-note" hidden></p>
         </header>
-        <section class="ticket-code" id="appointment-qr" aria-label="到店预约码" hidden>
-          <div class="ticket-qr" role="img" aria-label="到店二维码示意，不可扫码核销">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-width="6">
-                <path d="M9 9h30v30H9zM81 9h30v30H81zM9 81h30v30H9z"/>
-                <path d="M51 9v18h12V9M51 39h18v18H51v18H9V51h18v12M81 51h30v18H93v18h18v24H81V93H63v18H51V87h18V69"/>
-              </g>
-              <path fill="currentColor" d="M18 18h12v12H18zM90 18h12v12H90zM18 90h12v12H18zM33 51h6v6h-6zM57 57h6v6h-6zM75 63h6v12h-6zM99 93h6v12h-6z"/>
-            </svg>
-            <span>示意码</span>
-          </div>
+        <section class="ticket-code" id="appointment-checkin" aria-label="到店签到" hidden>
           <div class="ticket-copy">
-            <!-- <strong></strong> -->
-            <p>到店请让门店工作人员扫码签到</p>
-            <!-- <small>原型示意，不可用于实际签到或核销</small> -->
+            <p>到店后请扫描门店签到二维码</p>
           </div>
+          <vitamin-button id="order-checkin-action" type="button" variant="primary" size="m" shape="squared" label="扫码签到"></vitamin-button>
         </section>
         <section class="store-queue-result" id="store-queue-result" aria-labelledby="store-queue-title" aria-live="polite" hidden>
           <h2 id="store-queue-title">门店排队号</h2>
@@ -85,7 +80,7 @@
               </div>
               <div class="store-icon-actions" role="group" aria-label="门店操作">
                 <a class="store-icon-button is-navigation" id="order-store-navigation-link" href="https://map.qq.com/" target="_blank" rel="noopener noreferrer" aria-label="导航到门店" title="导航到门店"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 3-7 18-3-8-8-3L21 3Z"/></svg></a>
-                <button class="order-store-contact store-icon-button is-message" type="button" data-open-dialog="store-contact-dialog" aria-label="联系门店" title="联系门店" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 3v-11a9 9 0 0 1 18 0Z"/><path d="M7 10h8M7 14h5"/></svg></button>
+                <vitamin-button id="order-store-contact" class="order-store-contact store-icon-button is-message" type="button" variant="text-black" size="xxs" shape="squared" aria-label="联系门店" title="联系门店"><svg slot="start-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 3v-11a9 9 0 0 1 18 0Z"/><path d="M7 10h8M7 14h5"/></svg></vitamin-button>
               </div>
             </div>
             </div>
@@ -125,7 +120,7 @@
           <div class="page-timeline" id="order-timeline" aria-label="服务阶段">
             <div class="page-timeline-item current"><strong>待预约</strong><p>选择服务门店和时间。</p></div>
             <div class="page-timeline-item"><strong>已预约，待到店</strong><p>按预约时间前往服务门店。</p></div>
-            <div class="page-timeline-item"><strong>扫码成功，排队中</strong><p>门店扫码签到后查看排队号和预计等待时间。</p></div>
+            <div class="page-timeline-item"><strong>签到成功，排队中</strong><p>到店扫码签到后查看排队号和预计等待时间。</p></div>
             <div class="page-timeline-item"><strong>服务中</strong><p>门店正在处理服务项目。</p></div>
             <div class="page-timeline-item"><strong>已完成</strong><p>查看本次服务记录。</p></div>
           </div>
@@ -156,9 +151,9 @@
       </div>
       <div class="page-foot">
         <div class="page-foot-actions single-action" id="order-foot-actions">
-          <button class="page-button secondary" id="order-cancel-action" type="button" data-open-dialog="cancel-order-dialog" hidden>取消服务单</button>
-          <button class="page-button secondary" id="cancel-appointment-action" type="button" data-open-dialog="cancel-dialog" hidden>取消本次预约</button>
-          <a class="page-button" id="order-primary-action" href="10-service-order-detail.html?selectBooking=1">选择门店与时段</a>
+          <vitamin-button id="order-cancel-action" type="button" variant="tertiary" size="m" shape="squared" label="取消服务单" hidden></vitamin-button>
+          <vitamin-button id="cancel-appointment-action" type="button" variant="tertiary" size="m" shape="squared" label="取消本次预约" hidden></vitamin-button>
+          <vitamin-button id="order-primary-action" type="button" variant="primary" size="m" shape="squared" label="选择门店与时段"></vitamin-button>
         </div>
       </div>
     </article>
@@ -167,13 +162,13 @@
       <h1>订单详情</h1>
       <p>以门店服务凭证为视觉主线：顶部浅品牌色将当前状态、排队号与等待时间连成一个重点区域。白色内容区之间以浅灰分区，不增加卡片描边；金额使用深色强调，避免与当前进度争夺注意。排队中不显示底部操作按钮，其他状态按流程展示下一步操作。</p>
       <p>顶部状态图标随订单状态切换，使用 Vitamin Icon 的付款、等待、时钟、进度和确认等通用图标，不使用特定装备元素，适用于不同服务品类。</p>
-      <p>预约成功直接进入此订单。门店与时间统一归入预约信息：待到店、排队中置于服务项目上方，已完成置于服务项目下方，已取消置于服务履约下方。预约时间优先以单行展示，窄屏可换行，门店信息随后；导航与消息图标并排放置在营业时间右侧，分别打开地图与联系门店弹窗。待到店时居中展示放大的预约码，签到提示置于二维码下方；内容区统一收紧标题间距与字段行高，保留操作入口的点击区域。到店后由工作人员扫码签到，再显示排队号与预计等待时间。二维码与排队数据均为原型示例。</p>
+      <p>预约成功直接进入此订单。门店与时间统一归入预约信息：待到店、排队中置于服务项目上方，已完成置于服务项目下方，已取消置于服务履约下方。扫码页面及签到结果仅为演示，不调用摄像头或门店系统。</p>
       <section class="arrival-flow" aria-labelledby="arrival-flow-title">
         <h2 id="arrival-flow-title">预约到店流程</h2>
         <ol>
           <li><strong>完成预约</strong><span>订单显示门店与到店时间</span></li>
-          <li><strong>到店出示二维码</strong><span>由门店工作人员扫码签到</span></li>
-          <li><strong>扫码成功，进入排队</strong><span>查看排队号与预计等待时间</span></li>
+          <li><strong>到店扫码签到</strong><span>使用微信扫描门店签到二维码</span></li>
+          <li><strong>签到成功，进入排队</strong><span>查看排队号与预计等待时间</span></li>
         </ol>
       </section>
       <section class="prototype-controls" aria-labelledby="order-state-heading">
@@ -221,15 +216,19 @@
       </nav>
     </aside>
   </main>
-  <dialog class="page-modal" id="cancel-dialog" aria-labelledby="cancel-dialog-title">
-    <h2 id="cancel-dialog-title">取消本次预约？</h2>
-    <p>仅取消本次门店和时段安排，保留服务订单。此操作不申请退款。</p>
-    <p id="cancel-appointment-summary"></p>
-    <div class="page-modal-actions">
-      <button class="page-button danger" type="button" data-cancel-appointment>确认取消预约</button>
-      <button class="page-button secondary" type="button" data-close-dialog autofocus>保留预约</button>
+  <dialog class="scan-demo" id="scan-demo" aria-labelledby="scan-demo-title">
+    <header class="scan-demo-header">
+      <vitamin-button id="scan-demo-close" type="button" variant="text-white" size="s" label="返回"></vitamin-button>
+      <h2 id="scan-demo-title">扫一扫</h2>
+    </header>
+    <div class="scan-demo-content">
+      <div class="scan-demo-frame" aria-hidden="true"><span></span></div>
+      <p>将门店签到二维码放入框内</p>
+      <p class="scan-demo-note">演示页面，不会调用摄像头或实际签到</p>
+      <vitamin-button id="scan-demo-complete" type="button" variant="primary" size="s" label="模拟扫码签到"></vitamin-button>
     </div>
   </dialog>
+  <vitamin-dialog id="cancel-dialog"></vitamin-dialog>
   <dialog class="page-modal" id="booking-result-dialog" aria-labelledby="booking-result-title">
     <h2 id="booking-result-title">预约结果待确认</h2>
     <p id="booking-result-description"></p>
@@ -243,14 +242,7 @@
     <p>预约时间属于这笔服务订单。当前不提供直接更换预约；请在订单内查看已有预约安排。</p>
     <div class="page-modal-actions"><button class="page-button" type="button" data-close-dialog autofocus>返回订单</button></div>
   </dialog>
-  <dialog class="page-modal" id="cancel-order-dialog" aria-labelledby="cancel-order-dialog-title">
-    <h2 id="cancel-order-dialog-title">取消这笔服务单？</h2>
-    <p>仅待支付的服务单可在此取消。支付成功后，预约建立且到店扫码前可取消本次预约；扫码签到后不再提供取消预约入口。</p>
-    <div class="page-modal-actions">
-      <button class="page-button danger" type="button" data-cancel-order>确认取消服务单</button>
-      <button class="page-button secondary" type="button" data-close-dialog autofocus>暂不取消</button>
-    </div>
-  </dialog>
+  <vitamin-dialog id="cancel-order-dialog"></vitamin-dialog>
   <dialog class="page-modal" id="store-navigation-dialog" aria-labelledby="store-navigation-dialog-title">
     <h2 id="store-navigation-dialog-title">前往服务门店</h2>
     <p id="store-navigation-address">请确认门店信息后打开地图导航。</p>
@@ -259,15 +251,49 @@
       <button class="page-button secondary" type="button" data-close-dialog>暂不前往</button>
     </div>
   </dialog>
-  <dialog class="page-modal wechat-dialog" id="store-contact-dialog" aria-labelledby="store-contact-dialog-title">
-    <h2 id="store-contact-dialog-title">联系服务门店</h2>
-    <p class="wechat-dialog-store"><strong id="store-contact-name"></strong></p>
-    <p class="wechat-phone-unavailable">门店电话暂未接入，当前无法拨打。</p>
-    <div class="wechat-qr-placeholder" role="img" aria-label="企业微信二维码待门店提供">企业微信二维码<br>待门店提供</div>
-    <p class="wechat-dialog-note">点击长按添加门店服务人员微信</p>
-    <button class="wechat-dialog-close" type="button" data-close-dialog autofocus>关闭</button>
-  </dialog>
+  <vitamin-dialog id="store-contact-dialog"></vitamin-dialog>
   <script src="components/dialog.js"></script>
+  <script>
+    document.getElementById("cancel-appointment-action")?.addEventListener("click", async () => {
+      const result = await document.getElementById("cancel-dialog").showModal({
+        title: "取消本次预约？",
+        content: "仅取消本次门店和时段安排，保留服务订单。此操作不申请退款。",
+        cancelText: "保留",
+        confirmText: "确认",
+        confirmColor: "#C91C1C"
+      });
+      if (result.confirm) {
+        const url = new URL(location.href);
+        url.searchParams.set("booking", "cancelled");
+        url.searchParams.delete("demoState");
+        location.replace(url);
+      }
+    });
+    document.getElementById("order-cancel-action")?.addEventListener("click", async () => {
+      const result = await document.getElementById("cancel-order-dialog").showModal({
+        title: "取消这笔服务单？",
+        content: "仅待支付的服务单可在此取消。支付成功后，预约建立且到店扫码前可取消本次预约。",
+        cancelText: "保留",
+        confirmText: "确认",
+        confirmColor: "#C91C1C"
+      });
+      if (result.confirm) {
+        const url = new URL(location.href);
+        url.searchParams.set("demoState", "cancelled");
+        url.searchParams.set("paymentState", "unpaid");
+        url.searchParams.set("booking", "none");
+        location.replace(url);
+      }
+    });
+    document.getElementById("order-store-contact")?.addEventListener("click", async () => {
+      await document.getElementById("store-contact-dialog").showModal({
+        title: "联系服务门店",
+        content: "门店电话暂未接入，当前无法拨打。企业微信二维码待门店提供。",
+        showCancel: false,
+        confirmText: "关闭"
+      });
+    });
+  </script>
   <script src="remaining-pages.js"></script>
 </body>
 </html>

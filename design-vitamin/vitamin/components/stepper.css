@@ -1,0 +1,30 @@
+:where(body.vitamin-stepper-preview-page *, .vitamin-stepper, .vitamin-stepper *) { box-sizing: border-box; }
+body.vitamin-stepper-preview-page { margin: var(--vitamin-padding-4xs); min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-en); font-synthesis: none; }
+.vitamin-stepper-preview { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-2xl); }
+
+.vitamin-stepper { display: flex; width: 107px; height: 32px; align-items: center; overflow: hidden; box-shadow: inset 0 0 0 1px var(--vitamin-border-light); border-radius: var(--vitamin-radius-round); background: transparent; }
+.vitamin-stepper__decrease,
+.vitamin-stepper__increase { display: flex; flex: 0 0 32px; width: 32px; height: 32px; align-items: center; justify-content: center; padding: var(--vitamin-padding-4xs); border: 0; background: transparent; }
+.vitamin-stepper__decrease { justify-content: flex-start; padding-left: var(--vitamin-padding-s); cursor: pointer; }
+.vitamin-stepper__decrease img,
+.vitamin-stepper__increase img { display: block; width: 16px; height: 16px; }
+.vitamin-stepper__increase vitamin-icon { display: block; width: 16px; height: 16px; }
+.vitamin-stepper__value { display: flex; width: 43px; height: 100%; flex: 0 0 43px; align-items: center; justify-content: center; padding: var(--vitamin-padding-4xs) var(--vitamin-padding-2xs); color: var(--vitamin-content-neutral); font: var(--vitamin-type-en-body-small-medium); text-align: center; white-space: nowrap; }
+.vitamin-stepper__increase { justify-content: flex-end; padding-right: var(--vitamin-padding-s); cursor: pointer; }
+.vitamin-stepper button[aria-disabled="true"] { opacity: 0.38; }
+.vitamin-stepper button:disabled { cursor: not-allowed; }
+vitamin-stepper[disabled] .vitamin-stepper__value { opacity: 0.38; -webkit-text-fill-color: var(--vitamin-content-neutral); }
+.vitamin-stepper__value { border: 0; background: transparent; appearance: textfield; }
+.vitamin-stepper__value::-webkit-inner-spin-button,
+.vitamin-stepper__value::-webkit-outer-spin-button { appearance: none; margin: 0; }
+:is(vitamin-stepper[size="small"], vitamin-stepper[size="medium"], vitamin-stepper[size="middle"]) .vitamin-stepper { width: 80px; height: 24px; border-radius: var(--vitamin-radius-regular); }
+:is(vitamin-stepper[size="small"], vitamin-stepper[size="medium"], vitamin-stepper[size="middle"]) .vitamin-stepper button { width: 22px; height: 22px; flex-basis: 22px; justify-content: center; padding: 0; }
+:is(vitamin-stepper[size="small"], vitamin-stepper[size="medium"], vitamin-stepper[size="middle"]) .vitamin-stepper__value { min-width: 0; flex: 1; font: var(--vitamin-type-en-auxiliary-medium-medium); }
+vitamin-stepper[size="small"] .vitamin-stepper { border-radius: var(--vitamin-radius-round); }
+vitamin-stepper[size="small"] .vitamin-stepper button { width: 24px; height: 24px; flex-basis: 24px; }
+vitamin-stepper[size="small"] .vitamin-stepper button.vitamin-stepper__decrease { justify-content: flex-start; padding-left: 8px; }
+vitamin-stepper[size="small"] .vitamin-stepper button.vitamin-stepper__increase { justify-content: flex-end; padding-right: 8px; }
+vitamin-stepper[size="small"] .vitamin-stepper button img { width: 12px; height: 12px; }
+.vitamin-stepper button:focus-visible,
+.vitamin-stepper__value:focus-visible { outline: 2px solid var(--vitamin-content-brand); outline-offset: -2px; }
+.vitamin-stepper-preview__caption { margin: var(--vitamin-padding-4xs); color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); }

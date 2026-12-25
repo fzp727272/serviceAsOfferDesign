@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vitamin C 组件预览总览">
+  <title>Vitamin C · 组件预览总览</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: var(--vitamin-padding-4xs); color: var(--vitamin-content-neutral); background: var(--vitamin-background-alternative); font: var(--vitamin-type-cn-body-small-regular); }
+    .page { width: min(1440px, 100%); margin: var(--vitamin-padding-4xs) auto; padding: var(--vitamin-padding-2xl) var(--vitamin-padding-l) var(--vitamin-padding-5xl); }
+    .hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--vitamin-padding-l); margin-bottom: var(--vitamin-padding-2xl); }
+    h1 { margin: var(--vitamin-padding-4xs); font: var(--vitamin-type-cn-title-large); }
+    .intro { margin: var(--vitamin-padding-xs) var(--vitamin-padding-4xs) var(--vitamin-padding-4xs); color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-body-small-regular); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vitamin-padding-s); }
+    .toolbar label { display: block; }
+    .search { width: min(320px, 70vw); min-height: 44px; padding: var(--vitamin-padding-xs) var(--vitamin-padding-m); border: 1px solid var(--vitamin-border-neutral); border-radius: var(--vitamin-radius-regular); background: var(--vitamin-background-main); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-medium-regular); }
+    .count { color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-body-small-regular); white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--vitamin-padding-l); align-items: start; }
+    .card { min-width: 0; overflow: hidden; border: 1px solid var(--vitamin-border-quiet); background: var(--vitamin-container-neutral); }
+    .preview-stage { overflow-x: auto; padding: var(--vitamin-padding-m); background: var(--vitamin-background-alternative); }
+    .preview { display: block; width: 100%; min-width: 375px; height: 360px; border: 0; background: var(--vitamin-background-main); }
+    .card-body { display: flex; align-items: center; justify-content: space-between; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-m) var(--vitamin-padding-l); }
+    .card-title { min-width: 0; margin: var(--vitamin-padding-4xs); font: var(--vitamin-type-cn-body-medium-medium); }
+    .card-title small { display: block; margin-top: var(--vitamin-padding-3xs); color: var(--vitamin-content-quiet); font: var(--vitamin-type-cn-auxiliary-medium-regular); }
+    .open-link { flex: 0 0 auto; padding: var(--vitamin-padding-xs) var(--vitamin-padding-s); color: var(--vitamin-content-brand); border: 1px solid var(--vitamin-border-brand); text-decoration: none; font: var(--vitamin-type-cn-link-large-medium); }
+    .open-link:hover, .open-link:focus-visible { color: var(--vitamin-content-inverse); background: var(--vitamin-container-brand); outline-offset: 2px; }
+    .empty { display: none; padding: var(--vitamin-padding-2xl); color: var(--vitamin-content-quiet); text-align: center; }
+    @media (max-width: 600px) {
+      .page { padding: var(--vitamin-padding-l) var(--vitamin-padding-s) var(--vitamin-padding-3xl); }
+      .hero { align-items: stretch; }
+      .toolbar, .search { width: 100%; }
+      .preview-stage { padding: var(--vitamin-padding-m); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <h1>Vitamin C 组件预览</h1>
+        <p class="intro">集中浏览组件示例；可在预览中直接查看，也可打开单个页面。</p>
+      </div>
+      <div class="toolbar">
+        <label>
+          <span hidden>搜索组件</span>
+          <input class="search" id="search" type="search" placeholder="搜索组件名称…" autocomplete="off">
+        </label>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </header>
+    <section class="grid" id="components" aria-label="组件预览列表"></section>
+    <p class="empty" id="empty">没有匹配的组件。</p>
+  </main>
+  <script>
+    const components = [
+      ['back-to-top', '返回顶部', '导航'],
+      ['badge', '徽标', '基础'],
+      ['button', '基础按钮', '基础'],
+      ['bottom-bar', '底部栏', '导航'],
+      ['list', 'List', '导航'],
+      ['checkbox', '复选框', '表单'],
+      ['collapse', '折叠面板', '交互'],
+      ['coupon', '优惠券', '商品'],
+      ['divider', '分割线', '基础'],
+      ['dropdown-menu', '下拉菜单', '交互'],
+      ['empty', '空状态', '反馈'],
+      ['filter-chips', '筛选标签', '交互'],
+      ['footer', '页脚', '导航'],
+      ['grid', '栅格布局', '基础'],
+      ['icon', '小程序字体图标', '基础'],
+      ['illustration', '插画', '媒体'],
+      ['indexes', '索引列表', '导航'],
+      ['input', '输入框', '表单'],
+      ['letter-selector', '字母选择器', '导航'],
+      ['link', '链接', '基础'],
+      ['loading', '加载状态', '反馈'],
+      ['logo', 'Logo', '媒体'],
+      ['nav-bar', '导航栏', '导航'],
+      ['notice-bar', '通知栏', '反馈'],
+      ['overlay', '遮罩层', '交互'],
+      ['popup', '通用弹层', '反馈'],
+      ['dialog', '模态对话框', '反馈'],
+      ['price', '价格', '商品'],
+      ['product-card-sample', '商品卡片示例', '商品'],
+      ['radio', '单选框', '表单'],
+      ['rating', '评分', '商品'],
+      ['result', '结果页', '反馈'],
+      ['search-input', '搜索输入框', '表单'],
+      ['searchbar', '搜索栏', '表单'],
+      ['status-bar', '状态栏', '导航'],
+      ['stepper', '步进器', '表单'],
+      ['sticker', '贴纸', '商品'],
+      ['swiper-indicator', '轮播指示器', '媒体'],
+      ['switch', '开关', '表单'],
+      ['tab-bar', '标签栏', '导航'],
+      ['tabs', '标签页', '导航'],
+      ['tag', '标签', '基础'],
+      ['textarea', '多行输入框', '表单'],
+      ['time-range-picker', '日期范围选择', '表单'],
+      ['tips', '提示', '反馈'],
+      ['toast', '轻提示', '反馈'],
+      ['typography-link', '文字链接', '基础'],
+      ['upload', '上传', '表单'],
+      ['wechat-mini-program', '微信小程序', '导航']
+    ];
+
+    const grid = document.querySelector('#components');
+    const count = document.querySelector('#count');
+    const empty = document.querySelector('#empty');
+    const search = document.querySelector('#search');
+
+    function render(filter = '') {
+      const query = filter.trim().toLocaleLowerCase();
+      const visible = components.filter(([slug, name, category]) => `${slug} ${name} ${category}`.toLocaleLowerCase().includes(query));
+      grid.innerHTML = visible.map(([slug, name, category]) => `
+        <article class="card">
+          <div class="card-body">
+            <h2 class="card-title">${name}<small>${category} · ${slug}</small></h2>
+            <a class="open-link" href="./${slug}.html" target="_blank" rel="noopener">打开</a>
+          </div>
+          <div class="preview-stage" role="region" aria-label="${name}组件预览，可横向滚动" tabindex="0">
+            <iframe class="preview" src="./${slug}.html?preview=overview" title="${name}组件预览" loading="lazy"></iframe>
+          </div>
+        </article>`).join('');
+      count.textContent = `显示 ${visible.length} / ${components.length} 个组件`;
+      empty.style.display = visible.length ? 'none' : 'block';
+    }
+
+    search.addEventListener('input', () => render(search.value));
+    render();
+  </script>
+</body>
+</html>

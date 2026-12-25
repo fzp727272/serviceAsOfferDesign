@@ -1785,6 +1785,28 @@ body.service-detail .app :is(.chip.selected, .slot.selected, .date.selected) {
   font-weight: 500;
   isolation: isolate;
 }
+.booking-mode .vitamin-radio {
+  width: 100%;
+  height: 48px;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+}
+.booking-mode .vitamin-radio input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.booking-mode .vitamin-radio > span {
+  font-size: 14px;
+  line-height: 20px;
+}
 .booking-mode .booking-mode-copy strong {
   line-height: 24px;
 }
@@ -1955,6 +1977,40 @@ body.service-detail .app :is(.chip.selected, .slot.selected, .date.selected) {
   border: 0;
   gap: 8px;
 }
+.payment-option .vitamin-radio {
+  width: 100%;
+  min-height: 52px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  color: #101010;
+  font: inherit;
+}
+.payment-option .vitamin-radio > span {
+  flex: 1;
+  min-width: 0;
+}
+.payment-option .vitamin-radio strong {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.payment-option .vitamin-radio small {
+  display: block;
+  margin-top: 2px;
+  color: #616161;
+  font-size: 12px;
+  line-height: 18px;
+}
+.payment-option .vitamin-radio input {
+  order: 2;
+  width: 20px;
+  height: 20px;
+  margin: 0 0 0 auto;
+  flex: none;
+}
 .payment-option+.payment-option {
   border-top: 1px solid #ededed;
 }
@@ -2091,4 +2147,20 @@ body[data-page="checkout"] .service-section .related-products { margin-top: 12px
 }
 body[data-page="checkout"] .nav .more>* {
   visibility: hidden;
+}
+body[data-page="checkout"] prototype-nav {
+  --prototype-nav-background: var(--background-alternative);
+}
+.payment-option .payment-amount {
+  order: 1;
+  color: var(--vitamin-content-quiet);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
+  text-align: right;
+}
+.payment-option .payment-amount strong {
+  color: var(--vitamin-content-brand);
+  font: var(--vitamin-type-en-num-large);
+}
+.payment-option input {
+  margin-left: 0;
 }

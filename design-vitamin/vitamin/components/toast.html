@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C · Toast</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="icon.css">
+  <link rel="stylesheet" href="button.css">
+  <link rel="stylesheet" href="toast.css">
+  <link rel="stylesheet" href="preview-usage.css">
+  <style>
+    body { background: var(--vitamin-background-main); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-small-regular); }
+    .toast-preview__actions { display: grid; gap: var(--vitamin-padding-s); justify-items: start; }
+    .toast-preview__hint { color: var(--vitamin-content-quiet); }
+  </style>
+  <script src="icon.js" defer></script>
+  <script src="button.js" defer></script>
+  <script src="toast.js" defer></script>
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Toast 轻提示</h1>
+    <p class="toast-preview__hint">显示 1.5 秒后自动消失；点击提示本身不会关闭。</p>
+    <div class="toast-preview__actions">
+      <vitamin-button type="button" variant="primary" size="m" label="显示成功提示" id="success"></vitamin-button>
+      <vitamin-button type="button" variant="secondary" size="m" label="显示失败提示" id="error"></vitamin-button>
+      <vitamin-button type="button" variant="secondary" size="m" label="显示纯文字提示" id="text"></vitamin-button>
+    </div>
+    <div class="vitamin-preview-example">
+      <vitamin-toast id="toast" z-index="1000"></vitamin-toast>
+      <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-toast id="toast" z-index="1000"&gt;&lt;/vitamin-toast&gt;
+
+&lt;script&gt;
+  const toast = document.querySelector('#toast');
+  // 根据实际操作选择一种提示
+  const showSuccess = () =&gt; toast.show({ title: '操作成功', icon: 'success' });
+  const showError = () =&gt; toast.show({ title: '操作失败', icon: 'error-warning' });
+  const showText = () =&gt; toast.show({ title: '已复制到剪贴板' });
+&lt;/script&gt;</code></pre></div>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toast = document.querySelector('#toast');
+      document.querySelector('#success').addEventListener('click', () => toast.show({ title: '操作成功', icon: 'success' }));
+      document.querySelector('#error').addEventListener('click', () => toast.show({ title: '操作失败', icon: 'error-warning' }));
+      document.querySelector('#text').addEventListener('click', () => toast.show({ title: '已复制到剪贴板' }));
+    });
+  </script>
+</body>
+</html>

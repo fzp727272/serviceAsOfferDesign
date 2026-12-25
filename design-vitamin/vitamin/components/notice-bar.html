@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin C NoticeBar</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="notice-bar.css">
+  <script src="notice-bar.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body class="vitamin-notice-preview-page">
+  <main class="vitamin-notice-preview"><div class="vitamin-preview-example"><template data-preview-usage>
+    <vitamin-notice-bar text="一条新消息通知" label="页面通知"></vitamin-notice-bar>
+    <vitamin-notice-bar id="brand-notice" color="brand" text="品牌通知" no-show-close></vitamin-notice-bar>
+    <vitamin-notice-bar color="gray" icon="" no-show-close><span slot="main">普通通知</span></vitamin-notice-bar>
+    <vitamin-notice-bar color="warn" max-line="2"><span slot="main">请留意有效期</span><span slot="suffix">详情</span></vitamin-notice-bar>
+  </template></div>
+    <div class="vitamin-preview-code"><span class="vitamin-preview-code__label">JavaScript</span><pre><code>document.querySelector('#brand-notice').showClose = false;</code></pre></div>
+  </main>
+  <script>
+    addEventListener('DOMContentLoaded', () => { document.querySelector('#brand-notice').showClose = false; });
+    // The caller, not the close event itself, dismisses a notice.
+    document.querySelector('main').addEventListener('close', event => {
+      if (event.target.matches('vitamin-notice-bar')) event.target.remove();
+    });
+  </script>
+</body>
+</html>

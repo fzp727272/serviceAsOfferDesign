@@ -1,0 +1,21 @@
+.vitamin-popup-mask { inset: 0; overflow: hidden; background: var(--vitamin-container-overlay); }
+.vitamin-popup-mask[hidden] { display: none; }
+.vitamin-popup { position: absolute; box-sizing: border-box; max-width: 100%; max-height: 100%; margin: 0; padding: var(--vitamin-padding-m); border: 0; background: var(--vitamin-container-neutral); color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-body-small-regular); }
+.vitamin-popup[data-direction="left"] { inset: 0 0 0 auto; width: min(88%, 480px); height: 100%; }
+.vitamin-popup[data-direction="up"] { inset: auto 0 0; width: 100%; }
+.vitamin-popup[data-direction="down"] { inset: 0 0 auto; width: 100%; }
+.vitamin-popup[open][data-direction="left"] { display: flex; flex-direction: column; animation: vitamin-popup-from-right .2s ease-in; }
+.vitamin-popup[open][data-direction="up"] { animation: vitamin-popup-from-bottom .2s ease-in; }
+.vitamin-popup[open][data-direction="down"] { animation: vitamin-popup-from-top .2s ease-in; }
+@keyframes vitamin-popup-from-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes vitamin-popup-from-bottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes vitamin-popup-from-top { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .vitamin-popup[open][data-direction] { animation: none; } }
+.vitamin-popup__header { display: flex; align-items: center; justify-content: space-between; gap: var(--vitamin-padding-m); }
+.vitamin-popup__title { flex: 1; margin: 0; font: var(--vitamin-type-cn-title-small-medium); text-align: center; }
+.vitamin-popup__close { margin-left: auto; border: 0; background: transparent; color: inherit; font-size: 24px; cursor: pointer; }
+.vitamin-popup__body { max-height: 70dvh; overflow-y: auto; overscroll-behavior: contain; padding-block: var(--vitamin-padding-m); }
+.vitamin-popup[data-direction="left"] .vitamin-popup__body { min-height: 0; max-height: none; flex: 1; }
+.vitamin-popup__actions { display: flex; gap: var(--vitamin-padding-s); }
+.vitamin-popup__actions button { flex: 1; padding: var(--vitamin-padding-s); border: 1px solid var(--vitamin-border-brand); background: var(--vitamin-container-neutral); color: var(--vitamin-content-brand); cursor: pointer; }
+.vitamin-popup__actions .vitamin-popup__confirm { background: var(--vitamin-container-brand); color: var(--vitamin-content-inverse); }

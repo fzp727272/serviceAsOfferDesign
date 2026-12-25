@@ -1,0 +1,35 @@
+.vitamin-tabs {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vitamin-padding-xl);
+  padding: var(--vitamin-padding-s) var(--vitamin-padding-m) var(--vitamin-padding-4xs);
+  font-family: var(--vitamin-font-cn);
+}
+.vitamin-tabs__item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--vitamin-padding-4xs) var(--vitamin-padding-4xs) var(--vitamin-padding-xs);
+  border: 0;
+  background: transparent;
+  color: var(--vitamin-content-neutral);
+  font-family: inherit;
+  font: var(--vitamin-type-cn-body-small-regular);
+  letter-spacing: var(--vitamin-type-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vitamin-tabs__item[aria-selected="true"] { color: var(--vitamin-content-brand); font: var(--vitamin-type-cn-body-small-bold); letter-spacing: var(--vitamin-type-letter-spacing); }
+.vitamin-tabs__item[aria-selected="true"]::after { position: absolute; right: var(--vitamin-padding-4xs); bottom: var(--vitamin-padding-4xs); left: var(--vitamin-padding-4xs); height: 3px; background: currentColor; content: ""; }
+.vitamin-tabs--scrollable { overflow-x: auto; }
+.vitamin-tabs--scrollable .vitamin-tabs__item { flex: 0 0 auto; }
+.vitamin-tabs[data-type="button-brand"], .vitamin-tabs[data-type="button-white"] { gap: var(--vitamin-padding-s); }
+.vitamin-tabs[data-type="button-brand"] .vitamin-tabs__item, .vitamin-tabs[data-type="button-white"] .vitamin-tabs__item { align-items: center; padding: var(--vitamin-padding-xs) var(--vitamin-padding-s); background: var(--vitamin-container-quiet); color: var(--vitamin-content-quiet); }
+.vitamin-tabs[data-type="button-brand"] .vitamin-tabs__item[aria-selected="true"] { background: var(--vitamin-container-commercial-neutral); color: var(--vitamin-content-brand); }
+.vitamin-tabs[data-type="button-white"] .vitamin-tabs__item[aria-selected="true"] { background: var(--vitamin-container-neutral); color: var(--vitamin-content-neutral); outline: 1px solid var(--vitamin-border-light); }
+.vitamin-tabs[data-type^="button-"] .vitamin-tabs__item[aria-selected="true"]::after { content: none; }
+.vitamin-tabs__badge { margin-left: var(--vitamin-padding-2xs); padding: 0 var(--vitamin-padding-2xs); background: var(--vitamin-status-negative); color: var(--vitamin-content-inverse); font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-tabs__badge[data-color="primary"] { background: var(--vitamin-container-brand); }
+.vitamin-tabs__item[aria-disabled="true"], .vitamin-tabs__item:disabled { color: var(--vitamin-content-tertiary); cursor: not-allowed; }

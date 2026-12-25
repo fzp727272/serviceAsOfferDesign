@@ -13,17 +13,27 @@
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script src="figma-capture-toolbar.js" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="vitamin/components/result.css">
   <link rel="stylesheet" href="body-typography.css">
+  <script src="vitamin/components/button.js" defer></script>
+  <script src="vitamin/components/result.js" defer></script>
 </head>
 <body>
   <main class="page-presentation">
     <article class="page-artboard">
       <div class="page-body">
+        <vitamin-result status="success" text="预约信息归属已确认"></vitamin-result>
         <h1 class="page-heading">正在返回服务订单</h1>
         <p>门店和预约时间均在这笔订单中查看。取消预约前需二次确认，服务订单仍然保留。</p>
-        <a class="page-button" href="10-service-order-detail.html?booking=created">查看订单预约信息</a>
+        <vitamin-button id="appointment-detail-order" type="button" variant="primary" size="l" shape="squared" label="查看订单预约信息"></vitamin-button>
       </div>
     </article>
   </main>
+  <script>
+    document.getElementById("appointment-detail-order")?.addEventListener("click", () => {
+      location.href = "10-service-order-detail.html?booking=created";
+    });
+  </script>
 </body>
 </html>

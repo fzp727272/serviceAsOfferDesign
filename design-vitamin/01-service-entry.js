@@ -8,16 +8,23 @@
     const fadeDistance = Math.max(1, (hero.offsetHeight - heroNav.offsetHeight) / 2);
     const opacity = Math.min(1, Math.max(0, appScroll.scrollTop / fadeDistance));
     heroNav.style.setProperty("--nav-background-opacity", opacity);
-    heroNav.classList.toggle("is-opaque", opacity === 1);
     const theme = opacity >= 0.5 ? "light" : "dark";
     if (heroNav.getAttribute("theme") !== theme) heroNav.setAttribute("theme", theme);
   }
   appScroll.addEventListener("scroll", syncHeroNav, { passive: true });
+  heroNav.addEventListener("navbar-back", () => history.back());
   window.addEventListener("resize", syncHeroNav);
   syncHeroNav();
 
-  document.querySelector("#home-design-notes-link").addEventListener("click", () => {
+  document.querySelector("#service-groups").addEventListener("click", event => {
+    const action = event.target.closest("vitamin-button.offer-arrow");
+    if (action) location.assign(action.closest(".offer-card").querySelector(".offer-card-link").href);
+  });
+
+  document.querySelector("#home-design-notes-link").addEventListener("click", event => {
+    event.preventDefault();
     document.querySelector("#home-design-notes").open = true;
+    location.hash = "home-design-notes";
   });
   const legacyScenario = params.get("scenario");
   let presence = params.get("orderPresence") ?? (["all", "orders"].includes(legacyScenario) ? "has" : "none");
@@ -31,7 +38,7 @@
   };
   function orderRow(key) {
     const state = states[key];
-    const url = new URL(`../design-vitamin2/${state.path}`, location.href);
+    const url = new URL(state.path, document.baseURI);
     url.search = new URLSearchParams({ name: state.name, equipment: "Rockrider ST 530", order: state.order, category: "bike", ...state.params });
     const row = document.querySelector("#order-template").content.firstElementChild.cloneNode(true);
     row.dataset.state = key;

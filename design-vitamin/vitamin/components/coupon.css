@@ -1,0 +1,142 @@
+vitamin-coupon { display: block; min-width: 0; }
+.vitamin-coupon {
+  position: relative;
+  isolation: isolate;
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
+}
+.vitamin-coupon::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--vitamin-container-commercial-neutral-light);
+  content: "";
+  mask-image: radial-gradient(circle 7px at 94px 0, transparent 98%, black 100%),
+    radial-gradient(circle 7px at 94px 100%, transparent 98%, black 100%);
+  mask-composite: intersect;
+}
+.vitamin-coupon__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 96px;
+  padding: var(--vitamin-padding-s) var(--vitamin-padding-s) var(--vitamin-padding-s) 0;
+  overflow: hidden;
+}
+.vitamin-coupon__main::before {
+  position: absolute;
+  top: 12px;
+  left: 94px;
+  height: 72px;
+  border-left: 1px dashed color-mix(in srgb, var(--vitamin-border-brand) 40%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.vitamin-coupon__content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.vitamin-coupon__header {
+  display: flex;
+  width: 94px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vitamin-padding-2xs);
+  padding-bottom: var(--vitamin-padding-3xs);
+  color: var(--vitamin-content-brand);
+}
+.vitamin-coupon__price { display: flex; align-items: baseline; }
+.vitamin-coupon__unit { margin-right: 1px; font: var(--vitamin-type-en-num-large); }
+.vitamin-coupon__unit:empty { margin-right: 0; }
+.vitamin-coupon__value { font: var(--vitamin-type-en-num-extral-large); }
+.vitamin-coupon__usage { font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-coupon__info { display: grid; flex: 1; min-width: 0; gap: var(--vitamin-padding-2xs); padding: 0 0 var(--vitamin-padding-2xs) var(--vitamin-padding-xs); }
+.vitamin-coupon__info > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vitamin-coupon__title { font: var(--vitamin-type-cn-body-medium-medium); }
+.vitamin-coupon__subtitle { font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-coupon__subtitle vitamin-icon { margin-right: var(--vitamin-padding-2xs); }
+.vitamin-coupon__description { font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-coupon__action { display: grid; flex: none; justify-items: end; gap: var(--vitamin-padding-2xs); margin-left: var(--vitamin-padding-s); transform: translateY(-2px); }
+.vitamin-coupon__action button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 48px;
+  min-height: 28px;
+  padding: 0 var(--vitamin-padding-2xs);
+  border: 1px solid var(--vitamin-border-brand);
+  background: var(--vitamin-container-brand);
+  color: var(--vitamin-content-inverse);
+  font: var(--vitamin-type-cn-auxiliary-medium-medium);
+  cursor: pointer;
+}
+.vitamin-coupon__action button vitamin-icon { margin-right: var(--vitamin-padding-3xs); }
+.vitamin-coupon__action--with-price button { min-height: 24px; padding-inline: 6px; }
+.vitamin-coupon__action button[data-type="secondary"], .vitamin-coupon__action button[data-type="secondery"] { background: transparent; color: var(--vitamin-content-brand); }
+.vitamin-coupon__action button:disabled { opacity: .38; cursor: not-allowed; }
+.vitamin-coupon__action small { color: var(--vitamin-content-brand); font: var(--vitamin-type-cn-auxiliary-small); }
+.vitamin-coupon__tag {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 38px;
+  height: 19px;
+  padding: 0 var(--vitamin-padding-2xs);
+  background: var(--vitamin-container-brand);
+  color: var(--vitamin-content-inverse);
+  font: var(--vitamin-type-cn-auxiliary-small);
+  opacity: .4;
+}
+.vitamin-coupon__corner { position: absolute; right: -9px; bottom: -9px; width: 56px; pointer-events: none; }
+.vitamin-coupon__corner-text {
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: color-mix(in srgb, var(--vitamin-content-brand) 40%, transparent);
+  font: var(--vitamin-type-cn-auxiliary-small);
+  transform: rotate(-35deg);
+  pointer-events: none;
+}
+.vitamin-coupon__corner-text::after { position: absolute; inset: 3px; border: 1px solid currentColor; border-radius: 50%; content: ""; }
+.vitamin-coupon__corner-text--figma {
+  border: 0;
+  background: url("./icons/coupon-seal-inner.svg") center / 38.8887px 38.8887px no-repeat,
+    url("./icons/coupon-seal-outer.svg") center / 56px 56px no-repeat;
+  color: var(--vitamin-content-brand);
+  font: var(--vitamin-type-cn-auxiliary-medium-bold);
+  opacity: .2;
+  transform: none;
+}
+.vitamin-coupon__corner-text--figma::after { content: none; }
+.vitamin-coupon__corner-text--figma > span { transform: rotate(-30deg); white-space: nowrap; }
+.vitamin-coupon__detail { position: relative; padding: 0 var(--vitamin-padding-2xs) var(--vitamin-padding-s); font: var(--vitamin-type-cn-auxiliary-small); white-space: pre-line; }
+.vitamin-coupon [hidden] { display: none; }
+.vitamin-coupon--disabled::before,
+.vitamin-coupon--disabled .vitamin-coupon__main::before,
+.vitamin-coupon--disabled .vitamin-coupon__content,
+.vitamin-coupon--disabled .vitamin-coupon__action { opacity: .38; }

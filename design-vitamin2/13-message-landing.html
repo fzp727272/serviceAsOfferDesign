@@ -11,7 +11,11 @@
   <script src="journey-map.js?v=20261109" defer></script>
   <script src="service-journey.js?v=20261109-journey-map-popup" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="vitamin/components/result.css">
   <script src="vitamin/components/nav-bar.js" defer></script>
+  <script src="vitamin/components/button.js" defer></script>
+  <script src="vitamin/components/result.js" defer></script>
   <script src="components/prototype-nav.js?v=20261109-shared-nav" defer></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script src="figma-capture-toolbar.js" defer></script>
@@ -23,6 +27,7 @@
       <prototype-nav title="服务消息" back-href="01-service-entry.html" back-label="返回服务首页"></prototype-nav>
       <div class="page-body">
         <header class="page-intro">
+          <vitamin-result status="success" text="服务消息已生成"></vitamin-result>
           <h1 class="page-heading" id="message-title" style="margin-top:10px">您的服务有新进展</h1>
           <p class="page-lede" id="message-description"></p>
         </header>
@@ -46,7 +51,7 @@
         </section>
       </div>
       <div class="page-foot">
-        <a class="page-button" id="message-order-link" data-fresh-start href="10-service-order-detail.html" style="display:block;text-decoration:none">查看这笔服务订单</a>
+        <vitamin-button id="message-order-link" type="button" data-fresh-start variant="primary" size="l" shape="squared" width-fix-mode="widthFix" label="查看这笔服务订单"></vitamin-button>
       </div>
     </article>
     <aside class="page-annotation">
@@ -56,12 +61,12 @@
       <section class="prototype-controls">
         <h2>六类通知事件</h2>
         <div class="state-options" role="group" aria-label="微信通知事件">
-          <button class="state-option" type="button" data-message-event="order-created">服务下单成功</button>
-          <button class="state-option" type="button" data-message-event="booked">预约成功</button>
-          <button class="state-option" type="button" data-message-event="reminder">临近预约时间</button>
-          <button class="state-option" type="button" data-message-event="queued">扫码成功开始排队</button>
-          <button class="state-option" type="button" data-message-event="completed">服务完成</button>
-          <button class="state-option" type="button" data-message-event="cancelled">订单取消</button>
+          <vitamin-button class="state-option" data-message-event="order-created" variant="tertiary" size="s" shape="squared" label="服务下单成功"></vitamin-button>
+          <vitamin-button class="state-option" data-message-event="booked" variant="tertiary" size="s" shape="squared" label="预约成功"></vitamin-button>
+          <vitamin-button class="state-option" data-message-event="reminder" variant="tertiary" size="s" shape="squared" label="临近预约时间"></vitamin-button>
+          <vitamin-button class="state-option" data-message-event="queued" variant="tertiary" size="s" shape="squared" label="扫码成功开始排队"></vitamin-button>
+          <vitamin-button class="state-option" data-message-event="completed" variant="tertiary" size="s" shape="squared" label="服务完成"></vitamin-button>
+          <vitamin-button class="state-option" data-message-event="cancelled" variant="tertiary" size="s" shape="squared" label="订单取消"></vitamin-button>
         </div>
       </section>
       <h2>落地边界</h2>

@@ -1,0 +1,6 @@
+.vitamin-bottom-bar { position: relative; max-width: 100%; height: 34px; overflow: hidden; }
+.vitamin-bottom-bar--opaque-light { background: var(--vitamin-container-neutral); }
+.vitamin-bottom-bar--opaque-dark { background: var(--vitamin-container-catchy); }
+.vitamin-bottom-bar__indicator { position: absolute; bottom: var(--vitamin-padding-xs); left: calc(50% + .5px); width: 134px; height: 5px; transform: translateX(-50%); border-radius: var(--vitamin-radius-regular) }
+.vitamin-bottom-bar--prospect-black .vitamin-bottom-bar__indicator { background: var(--vitamin-container-catchy); }
+.vitamin-bottom-bar--prospect-white .vitamin-bottom-bar__indicator { background: var(--vitamin-content-inverse); }

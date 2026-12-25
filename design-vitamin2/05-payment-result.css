@@ -139,11 +139,12 @@ body.vitamin-app[data-page="order"] .presentation .artboard .body .row .price {
 body.vitamin-app[data-page="order"] .presentation .artboard .body .row .price.is-error {
   color: #d70321;
 }
-body.vitamin-app[data-page="order"] .presentation .artboard .foot .cta {
-  margin: 0 auto;
-  font-size: 15px;
-  line-height: 22px;
-  font-weight: 650;
+body[data-page="order"] .artboard .foot {
+  display: grid;
+  gap: var(--vitamin-padding-xs);
+}
+body[data-page="order"] .foot :is(#primary-action, #result-order-link) .vitamin-button {
+  height: 56px;
 }
 body.vitamin-app[data-page="order"] .presentation .artboard .foot .flow-secondary {
   font-size: 12px;
@@ -1632,6 +1633,35 @@ body.service-detail .app .nav-more {
   font-size: 0 !important;
 }
 body.service-detail .app .nav-more > * { visibility: hidden; }
+
+body[data-page="order"] .presentation .artboard .body .status-card {
+  gap: var(--vitamin-padding-xs);
+  padding: var(--vitamin-padding-2xl) var(--vitamin-padding-m);
+}
+.status-card vitamin-result[hidden],
+.status-card .payment-other-result[hidden] {
+  display: none;
+}
+.status-card .vitamin-result,
+.payment-other-result {
+  display: grid;
+  justify-items: center;
+  gap: var(--vitamin-padding-s);
+}
+.status-card .vitamin-result__text,
+body.vitamin-app[data-page="order"] .presentation .artboard .status-title {
+  max-width: none;
+  font: var(--vitamin-type-cn-title-small-bold);
+}
+body.vitamin-app[data-page="order"] .presentation .artboard .check {
+  width: 50px;
+  height: 50px;
+  font: var(--vitamin-type-cn-title-medium);
+}
+body.vitamin-app[data-page="order"] .presentation .artboard .status-sub {
+  max-width: 290px;
+  color: var(--vitamin-content-quiet);
+}
 .vitamin-app.purchase-flow :is(.statusbar, .page-statusbar) {
   height: 44px;
   padding: 0 16px;

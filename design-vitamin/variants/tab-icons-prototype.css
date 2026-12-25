@@ -1,0 +1,70 @@
+.tabbar[data-icon-preview] .tab > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tabbar[data-icon-preview] .tab[aria-current="page"] .tab-icon-mass {
+  fill: currentColor;
+}
+
+.tabbar[data-icon-preview] .tab[aria-current="page"] .tab-icon-cut {
+  stroke: var(--vitamin-content-on-brand-neutral);
+}
+
+.tabbar[data-icon-preview] .tab[aria-current="page"] .tab-icon-wash {
+  fill: var(--vitamin-content-on-brand-quiet);
+}
+
+.tab-icon-switcher {
+  position: fixed;
+  z-index: 5;
+  inset: auto var(--vitamin-padding-l) var(--vitamin-padding-l) auto;
+  display: grid;
+  grid-template-columns: 44px minmax(136px, auto) 44px;
+  align-items: center;
+  padding: var(--vitamin-padding-2xs);
+  border: 1px solid var(--vitamin-border-quiet);
+  border-radius: 100px;
+  background: var(--vitamin-background-main);
+  color: var(--vitamin-content-neutral);
+  box-shadow: var(--vitamin-shadow);
+  text-align: center;
+  font: var(--vitamin-type-cn-auxiliary-medium-medium);
+}
+
+.tab-icon-switcher button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--vitamin-background-alternative);
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.tab-icon-switcher button:focus-visible {
+  outline: 2px solid var(--vitamin-border-brand);
+  outline-offset: 1px;
+}
+
+.tab-icon-switcher small {
+  display: block;
+  color: var(--vitamin-content-quiet);
+  font: var(--vitamin-type-cn-auxiliary-small);
+}
+
+@media (max-width: 900px) {
+  .tab-icon-switcher {
+    position: static;
+    flex: none;
+    align-self: center;
+    margin: var(--vitamin-padding-2xs) 0 max(var(--vitamin-padding-xs), env(safe-area-inset-bottom));
+  }
+
+  .tabbar:has(+ .tab-icon-switcher) {
+    padding-bottom: var(--vitamin-padding-2xs);
+  }
+}

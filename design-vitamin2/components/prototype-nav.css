@@ -9,3 +9,7 @@
   position: sticky;
   top: 0;
 }
+
+:host .vitamin-navbar {
+  background: var(--prototype-nav-background, var(--vitamin-container-neutral));
+}

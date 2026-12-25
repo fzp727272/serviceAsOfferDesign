@@ -1,0 +1,17 @@
+:where(body.vitamin-notice-preview-page *, .vitamin-notice, .vitamin-notice *) { box-sizing: border-box; }
+body.vitamin-notice-preview-page { margin: 0; min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); font-synthesis: none; }
+.vitamin-notice-preview { min-height: 100vh; display: grid; place-items: center; padding: var(--vitamin-padding-xl); }
+.vitamin-notice { display: flex; width: 150px; height: 32px; align-items: flex-start; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-xs) var(--vitamin-padding-s); background: var(--vitamin-container-neutral); }
+.vitamin-notice__content { display: flex; flex: 1 1 0; min-width: 1px; align-items: flex-start; gap: var(--vitamin-padding-3xs); padding: var(--vitamin-padding-3xs) 0; }
+.vitamin-notice__bell { display: block; flex: 0 0 14px; width: 14px; height: 14px; }
+.vitamin-notice__text { display: -webkit-box; -webkit-box-orient: vertical; flex: 1 1 0; min-width: 1px; margin: 0; overflow: hidden; color: var(--vitamin-content-neutral); font: var(--vitamin-type-cn-auxiliary-small); letter-spacing: var(--vitamin-type-letter-spacing); text-overflow: ellipsis; }
+.vitamin-notice__close { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; padding: var(--vitamin-padding-3xs); border: 0; background: transparent; cursor: pointer; }
+.vitamin-notice__close[hidden] { display: none; }
+.vitamin-notice__close:focus-visible { outline: 2px solid var(--vitamin-content-brand); }
+.vitamin-notice__close img { display: block; width: 12px; height: 12px; }
+.vitamin-notice[data-color="brand"] { background: var(--vitamin-container-commercial-neutral-light); color: var(--vitamin-content-brand); }
+/* mini container-alternative / status-negative-quiet have no HTML container token */
+.vitamin-notice[data-color="gray"] { background: #f8f8f8; color: var(--vitamin-content-neutral); }
+.vitamin-notice[data-color="warn"] { background: #fddfe0; color: var(--vitamin-status-negative); }
+.vitamin-notice span.vitamin-notice__bell { background: currentColor; mask: url(icons/notice-bar-bell.svg) center / contain no-repeat; }
+.vitamin-notice__suffix:empty { display: none; }

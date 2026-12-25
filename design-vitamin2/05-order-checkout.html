@@ -13,7 +13,11 @@
   <script src="service-journey.js?v=20261109-journey-map-popup" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
   <link rel="stylesheet" href="vitamin/components/price.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="vitamin/components/radio.css">
   <script src="vitamin/components/price.js"></script>
+  <script src="vitamin/components/button.js" defer></script>
+  <script src="vitamin/components/radio.js" defer></script>
   <script src="components/price-display.js"></script>
   <script src="vitamin/components/nav-bar.js" defer></script>
   <script src="components/prototype-nav.js?v=20261109-shared-nav" defer></script>
@@ -42,13 +46,13 @@
      </section>
      <section class="section fee-section" aria-label="费用明细"><div class="fee-row"><span>服务费</span><strong id="service-fee"><vitamin-price price="199.90" size="large" fixed="2"></vitamin-price></strong></div><div class="fee-row"><span>折扣优惠</span><span class="fee-discount">暂无</span></div><div class="fee-row fee-total"><span>合计：</span><strong id="fee-total"><vitamin-price price="199.90" size="large" fixed="2"></vitamin-price></strong></div></section>
     <section class="section payment-section"><fieldset class="payment-options"><legend class="sr-only">支付方式</legend>
-      <label class="payment-option"><span class="payment-icon"><img src="assets/figma/checkout-wechat.svg" alt=""></span><span class="payment-copy"><strong>微信支付</strong><small class="sr-only" id="wechat-amount">支付 ¥199.90</small></span><input type="radio" name="payment" value="wechat" checked></label>
-      <label class="payment-option"><span class="payment-icon flame"><img src="assets/figma/checkout-flame.svg" alt=""></span><span class="payment-copy"><strong>燃值抵扣</strong><small class="sr-only" id="points-amount">需扣除 19,990 燃值</small></span><input type="radio" name="payment" value="points"></label>
+      <label class="payment-option"><span class="payment-icon"><img src="assets/figma/checkout-wechat.svg" alt=""></span><span class="payment-copy"><strong>微信支付</strong></span><small class="payment-amount">支付 <strong id="wechat-amount">¥199.90</strong></small><input type="radio" name="payment" value="wechat" checked></label>
+      <label class="payment-option"><span class="payment-icon flame"><img src="assets/figma/checkout-flame.svg" alt=""></span><span class="payment-copy"><strong>燃值抵扣</strong></span><small class="payment-amount">需扣除 <strong id="points-amount">19,990</strong> 燃值</small><input type="radio" name="payment" value="points"></label>
      </fieldset></section>
 
     </section>
     <p class="checkout-toast" id="checkout-toast" role="alert" aria-live="assertive" aria-atomic="true" hidden>请选择完整的门店、日期与可约时段。</p>
-    <footer class="foot"><div class="foot-total" aria-live="polite"><span id="footer-label">应付金额</span><strong id="footer-total"><vitamin-price price="199.90" size="extralLarge" color="primary" fixed="2"></vitamin-price></strong></div><a class="cta" id="payment-action" href="05-payment-result.html">模拟微信支付</a></footer>
+    <footer class="foot"><div class="foot-total" aria-live="polite"><span id="footer-label">应付金额</span><strong id="footer-total"><vitamin-price price="199.90" size="extralLarge" color="primary" fixed="2"></vitamin-price></strong></div><vitamin-button id="payment-action" class="cta" type="button" variant="primary" size="s" shape="squared" label="确认支付"></vitamin-button></footer>
    </article>
   <aside class="annotation"><h1>结算</h1><p class="ann-desc">下单前核对服务、装备与费用；现在预约复用通用门店时间弹框，暂不预约则支付后继续安排。</p><a class="design-link" href="05-payment-result.html">查看支付结果</a></aside>
   </main>

@@ -1,0 +1,6 @@
+.vitamin-badge { display: inline-flex; min-width: 16px; height: 16px; box-sizing: border-box; align-items: center; justify-content: center; padding: var(--vitamin-padding-4xs) var(--vitamin-padding-2xs); border-radius: var(--vitamin-radius-round); background: var(--vitamin-container-brand); color: var(--vitamin-content-inverse); font: var(--vitamin-type-en-auxiliary-small-regular); letter-spacing: 0; white-space: nowrap; }
+.vitamin-badge--count-1-9 { width: 16px; }
+.vitamin-badge--count-10-99 { width: 21px; }
+.vitamin-badge--count-over-99 { width: 27px; }
+.vitamin-badge--dot { width: 8px; min-width: 8px; height: 8px; padding: var(--vitamin-padding-4xs); }
+.vitamin-badge--dot-red { background: var(--vitamin-status-negative); }

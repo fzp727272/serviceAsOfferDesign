@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iCare 预约排号 · 门店用户旅程</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #242424; background: #f5f5f3; line-height: 1.65; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #242424; outline-offset: 4px; }
+    main { max-width: 72rem; margin: auto; padding: 2rem; overflow-wrap: anywhere; }
+    header { max-width: 50rem; }
+    .skip { position: absolute; top: -8rem; left: 1rem; padding: .5rem; background: white; }
+    .skip:focus { top: 1rem; }
+    .notice { padding: .8rem 1rem; border-left: 3px solid #555; background: #eaeae7; }
+    .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+    .card { height: 100%; padding: 1.25rem; border: 1px solid #999; border-radius: .4rem; background: white; }
+    .branch { border-style: dashed; }
+    .meta { font-size: .9rem; color: #555; }
+    h3, dl { margin: 0; }
+    dt { font-weight: 650; }
+    dd { margin: 0 0 .65rem; }
+    summary { cursor: pointer; }
+    @media (max-width: 640px) {
+      main { padding: 1rem; }
+      .frames { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media print {
+      :root { background: white; color: black; font-size: 10pt; }
+      main { max-width: none; padding: 0; }
+      .skip { display: none; }
+      .frames { display: block; }
+      .card { height: auto; margin-bottom: 1rem; break-inside: avoid; }
+      details::details-content { display: block; content-visibility: visible; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#journey">跳到旅程正文</a>
+  <main id="journey" tabindex="-1">
+    <header>
+      <p class="meta">2026-12-25 · draft.1 · To-be</p>
+      <h1>iCare 预约排号：门店如何查预约并接待</h1>
+      <p class="notice">旅程范围已确认（JYD-DEC-006），未决规则保持未决。以本次需求和既有 C 端交接证据为依据，不代表 iCare 现状、页面规格或生产验证。</p>
+      <p>门店工作人员在 iCare 已选中一家门店。营业前或接待时，他们从「预约排号」查看预约；顾客签到取得排号后，工作人员在当日队列接手。签到、取号及打开 iCare 单据后的履约不在本轮设计内。<a href="#evidence">依据</a></p>
+    </header>
+    <nav aria-label="旅程阶段">
+      <h2>旅程总览</h2>
+      <ol>
+        <li><a href="#booking">查阅预约</a></li>
+        <li><a href="#queue">接手当日排号</a></li>
+      </ol>
+    </nav>
+    <section id="booking" aria-labelledby="booking-heading">
+      <h2 id="booking-heading">JYD-J-001 · 查阅预约</h2>
+      <ol class="frames" role="list">
+        <li><article class="card" id="jyd-f-001" aria-labelledby="frame-one">
+          <p class="meta">JYD-F-001 · 进入列表</p><h3 id="frame-one">查看未来预约</h3>
+          <dl><dt>情境</dt><dd>我想了解当前门店从今天开始的预约安排。</dd>
+            <dt>行动与反馈</dt><dd>我打开「查看预约单」，未设日期时，看到从今日起按正序分页的预约列表。</dd>
+            <dt>结果</dt><dd>我从列表了解安排，不在这里修改单据；有指定日期时进入下一幕。</dd></dl>
+          <details><summary>依据与去向</summary><p>JYD-EV-001、JYD-DEC-001–002。<a href="#jyd-f-002">按指定日期查看</a>。</p></details>
+        </article></li>
+        <li><article class="card" id="jyd-f-002" aria-labelledby="frame-two">
+          <p class="meta">JYD-F-002 · 指定日期</p><h3 id="frame-two">查一段日期的预约</h3>
+          <dl><dt>情境</dt><dd>我需要查看某段日期内有多少安排、分别在什么时候。</dd>
+            <dt>行动与反馈</dt><dd>我选择开始和结束日期，查看当前门店在所选范围内按正序平铺的预约记录。</dd>
+            <dt>结果</dt><dd>有记录时我能逐条查看；没有记录与查询失败的具体反馈和恢复尚未定义。</dd></dl>
+          <details><summary>依据与待定项</summary><p>JYD-EV-001、JYD-DEC-001–002。日期端点、筛选后分页与错误反馈待规范。</p></details>
+        </article></li>
+      </ol>
+    </section>
+    <section id="queue" aria-labelledby="queue-heading">
+      <h2 id="queue-heading">JYD-J-002 · 接手当日排号</h2>
+      <ol class="frames" role="list">
+        <li><article class="card" id="jyd-f-003" aria-labelledby="frame-three">
+          <p class="meta">JYD-F-003 · 查看签到结果</p><h3 id="frame-three">辨认当日排队记录</h3>
+          <dl><dt>情境</dt><dd>顾客预约到店后签到，或直接到店取号；我准备接待。</dd>
+            <dt>行动与反馈</dt><dd>我打开「当日排号」，查看当前门店今日已取得排号的记录，按号码正序浏览。</dd>
+            <dt>结果</dt><dd>待服务的记录可开始服务或取消排队，其他状态仅查看。</dd></dl>
+          <details><summary>依据与去向</summary><p>JYD-EV-001、003、004，JYD-DEC-002。<a href="#jyd-f-004">开始服务</a>或<a href="#jyd-f-006">取消排队</a>。直接到店不补建预约。</p></details>
+        </article></li>
+        <li><article class="card" id="jyd-f-004" aria-labelledby="frame-four">
+          <p class="meta">JYD-F-004 · 开始服务</p><h3 id="frame-four">为选中的顾客开始服务</h3>
+          <dl><dt>情境</dt><dd>我已找到要接待的待服务记录。</dd>
+            <dt>行动与反馈</dt><dd>我选择「开始服务」，发起 iCare 建单。</dd>
+            <dt>结果</dt><dd>确认建成后，我自动进入对应的 iCare 单据。单据内履约不在本次范围。</dd></dl>
+          <details><summary>依据与去向</summary><p>JYD-EV-001。<a href="#jyd-f-005">建单结果未知</a>进入核实；明确失败与打开单据失败的恢复待规范。</p></details>
+        </article></li>
+        <li><article class="card branch" id="jyd-f-005" aria-labelledby="frame-five">
+          <p class="meta">JYD-F-005 · 异常分支</p><h3 id="frame-five">核实建单结果</h3>
+          <dl><dt>情境</dt><dd>我已发起建单，还不知道单据是否建成。</dd>
+            <dt>行动与反馈</dt><dd>我留在当日排号核实，不重复发起建单。</dd>
+            <dt>结果</dt><dd>确认成功后才跳转；核实渠道与明确失败后的操作未定义。</dd></dl>
+          <details><summary>依据</summary><p>JYD-DEC-004。未知不等于成功或失败。</p></details>
+        </article></li>
+        <li><article class="card" id="jyd-f-006" aria-labelledby="frame-six">
+          <p class="meta">JYD-F-006 · 取消排队</p><h3 id="frame-six">取消所选排号</h3>
+          <dl><dt>情境</dt><dd>我需要取消一条仍处于待服务的排号记录。</dd>
+            <dt>行动与反馈</dt><dd>我从该记录发起「取消排队」。</dd>
+            <dt>结果</dt><dd>成功只取消所选排号，有关联预约则保留，服务订单和支付状态也不变。</dd></dl>
+          <details><summary>依据与去向</summary><p>JYD-EV-001、JYD-DEC-003。<a href="#jyd-f-007">取消结果未知</a>进入核实；成功后的行呈现、明确失败的恢复待规范。</p></details>
+        </article></li>
+        <li><article class="card branch" id="jyd-f-007" aria-labelledby="frame-seven">
+          <p class="meta">JYD-F-007 · 异常分支</p><h3 id="frame-seven">核实取消结果</h3>
+          <dl><dt>情境</dt><dd>我已经发起取消，但尚未得到明确结果。</dd>
+            <dt>行动与反馈</dt><dd>我留在当日排号核实；未知期间不重复操作。</dd>
+            <dt>结果</dt><dd>收到成功确认之前，不视为取消成功；核实机制及失败后的操作未定义。</dd></dl>
+          <details><summary>依据</summary><p>JYD-DEC-005。仅针对本次排号取消，不代替顾客取消预约。</p></details>
+        </article></li>
+      </ol>
+    </section>
+    <footer id="evidence">
+      <h2>证据与边界</h2>
+      <p><a href="icare-booking-queue-journey-notes.md">旅程证据与决策</a>记录 JYD-EV-001–004、JYD-DEC-001–006 及分镜映射。门店想解决的问题是基于任务的描述，不是访谈原话；未采集情绪或做现状验证。</p>
+    </footer>
+  </main>
+</body>
+</html>

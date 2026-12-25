@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitamin Time Range Picker</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="time-range-picker.css">
+  <script src="popup.js" defer></script>
+  <script src="time-range-picker.js" defer></script>
+  <link rel="stylesheet" href="preview-usage.css">
+  <script src="preview-usage.js" defer></script>
+</head>
+<body>
+  <button id="open" type="button">选择日期</button>
+  <p>最多选择 30 天（含起止日）。清空后可确认空范围，取消则放弃本次选择。</p>
+  <output id="result"></output>
+  <div class="vitamin-preview-example"><vitamin-time-range-picker id="picker" max-range-days="30"></vitamin-time-range-picker><div class="vitamin-preview-code"><span class="vitamin-preview-code__label">HTML</span><pre><code>&lt;vitamin-time-range-picker id=&quot;picker&quot; max-range-days=&quot;30&quot;&gt;&lt;/vitamin-time-range-picker&gt;</code></pre></div></div>
+  <div class="vitamin-preview-example"><template data-preview-usage>
+    <button id="open-example" type="button">查看预设日期示例</button>
+    <vitamin-time-range-picker id="preset-picker" title="选择时间范围" start-date="2026-01-01" end-date="2026-01-02" limit-mode="none" allow-start-end-same-day max-range-days="30"></vitamin-time-range-picker>
+  </template></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const picker = document.querySelector('#picker');
+      document.querySelector('#open').addEventListener('click', () => picker.open());
+      document.querySelector('#open-example').addEventListener('click', () => document.querySelector('#preset-picker').open());
+      picker.addEventListener('confirm', (event) => {
+        const { startDate, endDate } = event.detail;
+        picker.setAttribute('start-date', startDate);
+        picker.setAttribute('end-date', endDate);
+        document.querySelector('#result').textContent = startDate ? `${startDate} 至 ${endDate}` : '未选择';
+      });
+    });
+  </script>
+</body>
+</html>

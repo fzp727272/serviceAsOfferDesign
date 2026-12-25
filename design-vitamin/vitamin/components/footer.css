@@ -1,0 +1,7 @@
+:where(body.vitamin-footer-preview-page *, .vitamin-footer, .vitamin-footer *) { box-sizing: border-box; }
+body.vitamin-footer-preview-page { margin: var(--vitamin-padding-4xs); min-width: 320px; background: var(--vitamin-background-alternative); color: var(--vitamin-content-neutral); font-family: var(--vitamin-font-cn); font-synthesis: none; }
+.vitamin-footer-preview { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: var(--vitamin-padding-s); padding: var(--vitamin-padding-2xl); }
+.vitamin-footer { display: flex; height: 64px; align-items: center; justify-content: center; gap: var(--vitamin-padding-s); background: transparent; }
+.vitamin-footer__divider { display: block; width: 20px; height: 0; flex: 0 0 20px; }
+.vitamin-footer__logo { display: block; width: 100px; height: 15px; flex: 0 0 100px; }
+.vitamin-footer-preview__caption { margin: var(--vitamin-padding-4xs); color: var(--vitamin-content-tertiary); font: var(--vitamin-type-cn-auxiliary-medium-regular); }

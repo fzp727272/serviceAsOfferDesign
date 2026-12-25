@@ -1,0 +1,56 @@
+/* Button: Figma 6130:14157, snapshot 2026-11-10; legal combinations in references/button.md. */
+.vitamin-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vitamin-padding-2xs);
+  min-width: 48px;
+  padding: var(--vitamin-padding-4xs) var(--button-padding-x);
+  border: 0;
+  border-radius: var(--vitamin-radius-main);
+  background: transparent;
+  color: var(--vitamin-content-neutral);
+  font: var(--button-type, var(--vitamin-type-cn-body-small-medium));
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vitamin-button__label { display: block; }
+.vitamin-button__start-icon, .vitamin-button__end-icon {
+  display: block;
+  flex: none;
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+}
+
+.vitamin-button--size-l { height: 48px; --button-padding-x: var(--vitamin-padding-xl); --button-type: var(--vitamin-type-cn-body-small-medium); --button-icon-size: 20px; }
+.vitamin-button--size-m { height: 40px; --button-padding-x: var(--vitamin-padding-l); --button-type: var(--vitamin-type-cn-body-small-medium); --button-icon-size: 20px; }
+.vitamin-button--size-s { height: 32px; --button-padding-x: var(--vitamin-padding-m); --button-type: var(--vitamin-type-cn-auxiliary-medium-medium); --button-icon-size: 16px; }
+.vitamin-button--size-xs { height: 28px; --button-padding-x: var(--vitamin-padding-s); --button-type: var(--vitamin-type-cn-auxiliary-medium-medium); --button-icon-size: 16px; }
+.vitamin-button--size-xxs { height: 24px; --button-padding-x: var(--vitamin-padding-xs); --button-type: var(--vitamin-type-cn-auxiliary-medium-medium); --button-icon-size: 16px; }
+.vitamin-button--shape-squared { border-radius: var(--vitamin-radius-main); }
+.vitamin-button--shape-rounded { border-radius: var(--vitamin-radius-round); }
+
+.vitamin-button--variant-primary { background: var(--vitamin-content-brand); color: var(--vitamin-content-on-brand-neutral); }
+.vitamin-button--variant-secondary { color: var(--vitamin-content-brand); box-shadow: inset 0 0 0 1px var(--vitamin-border-neutral); }
+.vitamin-button--variant-tertiary { color: var(--vitamin-content-neutral); box-shadow: inset 0 0 0 1px var(--vitamin-border-neutral); }
+.vitamin-button--variant-fourth { background: var(--vitamin-content-on-brand-neutral); color: var(--vitamin-content-neutral); }
+.vitamin-button--variant-warn { background: var(--vitamin-status-negative); color: var(--vitamin-container-neutral); }
+.vitamin-button--variant-warn.vitamin-button--size-xs, .vitamin-button--variant-warn.vitamin-button--size-xxs { color: var(--vitamin-content-on-brand-neutral); }
+.vitamin-button--variant-fifth { background: var(--vitamin-content-on-brand-neutral); color: var(--vitamin-content-brand); }
+.vitamin-button--variant-sixth { color: var(--vitamin-content-on-brand-neutral); box-shadow: inset 0 0 0 1px var(--vitamin-content-on-brand-neutral); }
+.vitamin-button--variant-sixth.vitamin-button--size-m:disabled { box-shadow: inset 0 0 0 0.8px var(--vitamin-content-on-brand-neutral); }
+.vitamin-button--variant-sixth.vitamin-button--size-s:disabled { box-shadow: inset 0 0 0 0.6px var(--vitamin-content-on-brand-neutral); }
+.vitamin-button--variant-sixth:not(:disabled):is(.vitamin-button--size-l, .vitamin-button--size-m, .vitamin-button--size-s) { justify-content: flex-start; }
+
+.vitamin-button--variant-text-blue, .vitamin-button--variant-text-black, .vitamin-button--variant-text-white, .vitamin-button--variant-text-gray { padding-inline: var(--vitamin-padding-4xs); gap: var(--vitamin-padding-4xs); }
+.vitamin-button--variant-text-blue { color: var(--vitamin-content-brand); }
+.vitamin-button--variant-text-black { color: var(--vitamin-content-neutral); }
+.vitamin-button--variant-text-white { color: var(--vitamin-content-inverse); }
+.vitamin-button--variant-text-gray { color: var(--vitamin-content-tertiary); }
+
+.vitamin-button:disabled { opacity: 0.38; cursor: not-allowed; }
+.vitamin-button--size-xs:disabled, .vitamin-button--size-xxs:disabled { opacity: 0.4; }
+/* Accessibility addition, not a confirmed Figma state. */
+.vitamin-button:focus-visible { outline: 2px solid var(--vitamin-content-brand); outline-offset: 3px; }
