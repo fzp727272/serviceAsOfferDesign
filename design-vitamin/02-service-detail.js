@@ -1,29 +1,41 @@
-const D={"file": "02-service-detail.html", "num": "02", "title": "服务详情", "mode": "了解服务", "sub": "先确认适用范围、包含内容和服务方式，再决定是否购买。", "cta": "购买", "next": "05-order-checkout.html", "sections": [{"type": "hero", "image": "服务主图", "ratio": "4/3", "title": "自行车标准保养套餐", "facts": [["适用装备", "自行车"], ["服务方式", "到店服务"], ["包含内容", "见下方服务清单"], ["额外项目", "先确认方案与费用，再处理"]]}, {"type": "steps", "title": "服务流程说明", "items": [{"image": "服务步骤", "title": "基础清洁", "detail": "按确认的范围清洁装备"}, {"image": "服务步骤", "title": "安全检查", "detail": "检查主要部件与安全状态"}, {"image": "服务步骤", "title": "基础调试", "detail": "按检查结果进行基础调试"}]}, {"type": "rows", "title": "到店与时间说明", "items": [["服务时长", "以服务项目与门店安排为准"], ["到店准备", "请携带需要服务的装备"]]}]};
-const stepDescriptions=["按确认的范围清洁装备。","检查主要部件与安全状态。","按检查结果进行基础调试。"];
-const serviceOptions=[
- {id:"inspection",title:"安全检查",legacyTitles:["安全检查","自行车安全检查"],price:69.9,blurb:"日常安全状态检查",summary:"适用于自行车日常状态检查。",comparison:"主要部件、安全紧固件与刹车状态检查",steps:[{title:"主要部件检查",detail:"示例检查项；具体检查范围以正式 Offer 和门店确认为准。"},{title:"紧固件检查",detail:"检查项仅为示意，实际执行内容以门店确认为准。"},{title:"链条润滑",detail:"示例保养项；具体材料与作业范围以门店确认为准。"}]},
- {id:"basic",title:"标准保养套餐",legacyTitles:["基础保养","标准保养套餐"],price:199.9,blurb:"检查、清洁与基础调试",summary:"检查、清洁与基础调试，具体范围以门店确认为准。",comparison:"含安全检查、基础清洁、传动润滑与必要调试",steps:[{title:"基础清洁",detail:"示例清洁环节；实际清洁部位与方式以门店确认为准。"},{title:"安全检查",detail:"示例检查环节；具体检查项目以门店确认为准。"},{title:"基础调试",detail:"示例调试环节；实际调整项目与范围以门店确认为准。"}]},
- {id:"full",title:"全面保养套餐",legacyTitles:["全面保养","全面保养套餐"],price:299.9,blurb:"标准保养并增加轮组养护",summary:"在标准保养基础上增加轮组检查和部件调节，具体范围以正式服务清单为准。",comparison:"含标准保养，并增加轮组检查、校正与更多部件调节",steps:[{title:"整车检查",detail:"示例检查环节；具体部件与检查项目以门店确认为准。"},{title:"部件调节",detail:"示例调节环节；实际调整范围以正式 Offer 和门店确认为准。"},{title:"轮组与轴承养护",detail:"示例保养环节；是否包含相关作业以正式 Offer 为准。"}]},
- {id:"deep",title:"深度保养套餐",legacyTitles:["深度保养","深度保养套餐"],price:499.9,blurb:"全面保养并增加深度清洁",summary:"在全面保养基础上增加整车清洁与关键部位深度养护，具体范围以正式服务清单为准。",comparison:"含全面保养，并增加整车清洁和关键部位深度养护",steps:[{title:"整车深度清洁",detail:"示意深度清洁环节；清洁范围及耗材以门店确认为准。"},{title:"核心部件养护",detail:"示意养护环节；实际拆装与维护范围以正式 Offer 为准。"},{title:"全面检查与调试",detail:"示意检查调试环节；最终项目以服务清单和门店确认为准。"}]}
+// 2025 维修目录第 4 页：高阶套餐包含前一档的作业项目。
+const inspectionItems=[
+ ["紧固","把横、把立、座管、坐垫、脚踏、曲柄、轮组、刹把、指拨和刹车块或来令片；全避震车型另核对各转点螺丝扭力。"],
+ ["调整","碗组、刹把、指拨、刹车块或来令片及前后变速器。"],
+ ["润滑","链条。"],
+ ["检查","轮胎气压及折叠结构。"]
 ];
-const comparisonGroups=[
- {title:"服务内容",items:[
-  ["适合场景",["日常安全状态确认","常规周期保养","想做更全面检查与调试","长时间未保养，想做深度养护"]],
-  ["检查范围",["主要部件、紧固件与刹车","含安全检查及基础保养项目","含标准保养并增加轮组检查","含全面保养与关键部位检查"]],
-  ["清洁服务",["—","基础清洁","基础清洁","整车深度清洁（示例）"]],
-  ["调试服务",["—","基础调试","增加部件调节","全面检查与调试"]],
-  ["轮组养护",["—","—","轮组检查与校正","关键部位养护（示例）"]]
- ]},
- {title:"参考信息",items:[
-  ["服务时长（示例）",["约 20 分钟","约 60 分钟","约 90 分钟","约 120 分钟"]],
-  ["价格",serviceOptions.map(service=>`¥${formatServicePrice(service.price)}`)]
+const standardItems=[
+ inspectionItems[0],
+ ["调整","碗组、刹把、指拨、花鼓、刹车块或来令片及前后变速器。"],
+ ["润滑","链条、变速系统、刹车系统和座管。"],
+ inspectionItems[3]
+];
+const fullItems=[
+ ["轴承养护","清洁、润滑并调节碗组、花鼓和中轴。"],
+ ["轮圈矫正","矫正轮组轮圈，不含更换辐条。"],
+ ...standardItems
+];
+const exclusions="不含避震器保养、油压刹车重新注油、中轴紧固或更换。";
+const serviceOptions=[
+ {id:"inspection",title:"安全检查",legacyTitles:["安全检查","自行车安全检查"],price:69.9,summary:"检查主要部件、紧固件并润滑链条",items:inspectionItems,exclusions},
+ {id:"basic",title:"标准保养套餐",legacyTitles:["基础保养","标准保养套餐"],price:199.9,summary:"在安全检查基础上，增加花鼓调节和多部位润滑",items:standardItems,exclusions},
+ {id:"full",title:"全面保养套餐",legacyTitles:["全面保养","全面保养套餐"],price:299.9,summary:"包含标准保养，增加轮圈矫正和轴承养护",items:fullItems},
+ {id:"deep",title:"深度保养套餐",legacyTitles:["深度保养","深度保养套餐"],price:499.9,summary:"包含全面保养，增加整车清洗和全避震车型转点养护",items:[
+  ["深度清洁","清洗整车。全避震自行车另含转点清洁、润滑和调节。"],
+  ...fullItems
  ]}
 ];
+const bikePackageCardCopy={
+ inspection:["安全检查","检查＋链条润滑"],
+ basic:["标准保养","紧固·调试·润滑"],
+ full:["全面保养","加轮组养护"],
+ deep:["深度保养","加整车深度清洁"]
+};
 const query=new URLSearchParams(location.search);
 const isBenefitContext=query.get("context")==="benefit";
-const benefitReturnParams=new URLSearchParams({benefit:query.get("benefit")||"inspection",variant:query.get("variant")||"A",state:query.get("state")||"available"});
-["equipment","order"].forEach(key=>{if(query.has(key))benefitReturnParams.set(key,query.get(key))});
-const benefitReturnUrl=`03-benefit-detail.html?${benefitReturnParams.toString()}`;
+const benefitId=query.get("benefit")||"inspection";
+const canBookBenefit=isBenefitContext&&Object.hasOwn(serviceBenefits,benefitId)&&(query.get("state")||"available")==="available";
 const categoryLabels={bike:"自行车",badminton:"羽毛球/网球",ski:"滑雪"};
 const catalogCategory=query.get("category")||"bike";
 const catalogName=query.get("name");
@@ -34,22 +46,17 @@ const categoryLabel=Object.hasOwn(categoryLabels,catalogCategory)?categoryLabels
 const catalogGroup=serviceCatalog.find(group=>group.category===catalogCategory&&(group.id===query.get("group")||group.title===catalogName));
 const selectableServices=catalogGroup?catalogGroup.options.map(option=>{
  const bikeService=catalogCategory==="bike"?serviceOptions.find(service=>service.id===option.id):null;
- return {
-  ...bikeService, ...option, blurb:option.detail, summary:option.detail,
-  steps:bikeService?.steps||[
-   {title:"服务前确认",detail:"确认装备状态、服务范围与门店承接情况。"},
-   {title:"专业服务",detail:option.detail},
-   {title:"完成验收",detail:"服务完成后与门店确认结果及后续建议。"}
-  ]
- };
+ return {...bikeService,...option,blurb:option.blurb||option.detail,summary:bikeService?.summary||option.detail};
 }):serviceOptions;
-// Match the four-option Figma layout without changing the catalog or comparison order.
 const displayServices=catalogCategory==="bike"&&selectableServices.length===4
  ? ["inspection","full","deep","basic"].map(id=>selectableServices.find(service=>service.id===id)).filter(Boolean)
  : selectableServices;
+const showPackagePicker=(catalogCategory==="bike"||Boolean(catalogGroup))&&!isBenefitContext&&selectableServices.length>0;
 const matchedService=serviceOptions.find(service=>service.legacyTitles.includes(catalogName)||service.id==="basic"&&catalogName==="标准保养");
-let selectedServiceId=catalogGroup?selectableServices.reduce((lowest,service)=>service.price<lowest.price?service:lowest).id:matchedService?.id||(isCatalogService?"":"basic");
+const requestedOption=selectableServices.find(service=>service.id===query.get("option"));
+let selectedServiceId=catalogGroup?(requestedOption||selectableServices.reduce((lowest,service)=>service.price<lowest.price?service:lowest)).id:matchedService?.id||(isCatalogService?"":"basic");
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const priceMarkup=(price,size="large",color="default")=>`<vitamin-price price="${price}" size="${size}" color="${color}" fixed="0"></vitamin-price>`;
 const activeService=()=>{
  if(catalogGroup)return selectableServices.find(service=>service.id===selectedServiceId);
  const selected=serviceOptions.find(service=>service.id===selectedServiceId);
@@ -58,14 +65,9 @@ const activeService=()=>{
  return {
   title:catalogName,
   summary:catalogDescription||"服务范围、适用条件与门店承接情况以正式服务说明为准。",
-  steps:[
-   {title:"服务前确认",detail:"确认装备状态、服务范围与门店承接情况。"},
-   {title:"专业服务",detail:"具体项目与操作方式以正式服务说明和门店确认为准。"},
-   {title:"完成验收",detail:"服务完成后与门店确认结果及后续建议。"}
-  ]
  };
 };
-const checkoutUrl=()=>{const offer=activeService();const checkoutParams=new URLSearchParams({category:catalogCategory,name:offer.title,description:offer.summary});["equipment","order"].forEach(key=>{if(query.has(key))checkoutParams.set(key,query.get(key))});const checkoutPrice=offer.price??catalogPrice;if(Number.isFinite(checkoutPrice)&&checkoutPrice>0)checkoutParams.set("price",checkoutPrice.toFixed(2));const cityKey=selectedCityKey();checkoutParams.set("city",cityKey);checkoutParams.set("store",selectedStore().name);checkoutParams.set("storeId",selectedStoreId);if(selectedPreviewDate&&selectedPreviewTime){const match=selectedPreviewDate.match(/(\d{1,2})月(\d{1,2})日/);checkoutParams.set("bookingMode","now");if(match)checkoutParams.set("date",`2026-${String(Number(match[1])).padStart(2,"0")}-${String(Number(match[2])).padStart(2,"0")}`);checkoutParams.set("time",selectedPreviewTime);}else checkoutParams.set("bookingMode","later");return `05-order-checkout.html?${checkoutParams.toString()}`};
+const checkoutUrl=(selection)=>{const offer=activeService();const checkoutParams=new URLSearchParams({category:catalogCategory,name:offer.title,description:offer.summary,city:selection?.city??selectedCity.key,store:selection?.store??selectedStore().name,storeId:selection?.storeId??selectedStoreId,bookingMode:selection?"now":"later"});if(selection?.time){checkoutParams.set("date",selection.date);checkoutParams.set("time",selection.time)}["equipment","order"].forEach(key=>{if(query.has(key))checkoutParams.set(key,query.get(key))});const checkoutPrice=offer.price??catalogPrice;if(Number.isFinite(checkoutPrice)&&checkoutPrice>0)checkoutParams.set("price",checkoutPrice.toFixed(2));return `05-order-checkout.html?${checkoutParams.toString()}`};
 const $=s=>document.querySelector(s);
 const itemImage=(label,small=true,ratio='')=>`<div class="placeholder ${small?'small':''} ${ratio==='4/3'?'r43':''}" aria-label="${label}">${label}</div>`;
 function maintenanceGuideMarkup(){
@@ -74,16 +76,8 @@ function maintenanceGuideMarkup(){
   ["attention.svg","骑行状态开始变差","变速不够顺畅、刹车手感下降，或开始出现轻微异响。"],
   ["maintain-repair.svg","长时间没有保养","长期使用或存放后，建议重新检查车辆整体状态。"]
  ];
- const systems=[
-  ["service-system.svg","刹车系统",["检查刹车整体安全与刹车片磨损情况","调整线管行程与刹车把手舒适手感","排除卡滞，保障关键安全指标"]],
-  ["service-system.svg","变速系统",["检查前后变速定位拨动与张力弹簧","精细调整微调螺丝，确保变速精准顺畅","清理并检查链条、飞轮与牙盘状态"]],
-  ["maintain-repair.svg","轮组与轮胎",["检查外胎开裂、老化、胎面杂物磨损","补充胎压至合理区间，检查轮毂松动","确认快拆及桶轴紧固锁定无异常"]],
-  ["insurance.svg","整车常规安全",["检查把立、坐管、脚踏等部件扭矩紧固","传动部件基础加注高品质润滑油","全车松动检查与关键结构安全确证"]]
- ];
- const outcomes=["刹车和变速精准完成检查与必要精细调整","关键安全紧固部件完成标准扭矩工具检查","链条、传动等日常核心部件完成基础润滑保养","专业技师反馈深入评估与后期维护建议报告"];
  return `<section class="maintenance-guide" aria-label="自行车保养服务说明">
   <details class="service-disclosure"><summary>什么时候适合做保养？</summary><div class="maintenance-reasons">${reasons.map(([icon,title,text])=>`<article class="maintenance-reason"><span class="maintenance-icon"><img src="assets/figma/${icon}" alt=""></span><div class="maintenance-reason-copy"><strong>${title}</strong><p>${text}</p></div></article>`).join('')}</div></details>
-  ${selectedServiceId==="basic"?`<details class="service-disclosure"><summary>标准保养项目参考</summary><div class="maintenance-card"><p class="subtle">以下为示例项目，具体范围以正式服务清单和门店确认为准。</p>${systems.map(([icon,title,items],index)=>`${index?'<div class="maintenance-divider"></div>':''}<section class="maintenance-system"><div class="maintenance-system-head"><img src="assets/figma/${icon}" alt=""><strong>${title}</strong></div><ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul></section>`).join('')}</div></details><details class="service-disclosure"><summary>保养完成后可确认什么？</summary><div class="maintenance-outcome-list">${outcomes.map(item=>`<div class="maintenance-outcome"><img src="assets/figma/success.svg" alt=""><span>${item}</span></div>`).join('')}</div></details>`:''}
   <aside class="maintenance-notice"><div class="maintenance-notice-title"><img src="assets/figma/info.svg" alt=""><span>额外项目，先确认再处理</span></div><p>如需更换配件、故障维修或超出套餐范围的保养，技师会先与你确认方案和费用。</p></aside>
  </section>`;
 }
@@ -92,13 +86,28 @@ function render(s){
  if(s.type==='intro') return `<section class="section intro">${s.title?`<h2>${s.title}</h2>`:''}<p class="subtle">${s.text}</p></section>`;
  if(s.type==='hero'){
   const cover=catalogCategory==="bike"?"assets/figma/service-detail-bike-hero.png":catalogCategory==="ski"?"assets/service-ski.svg":catalogCategory==="badminton"?"assets/service-badminton.svg":null;
-  const title=catalogGroup?.title||activeService().title;
-  return `<section class="section hero">${cover?`<div class="service-cover ${catalogCategory==="bike"?'':'is-illustration'}"><img src="${cover}" alt="${escapeHtml(categoryLabel)}服务场景示意"><span>服务场景示意</span></div>`:''}<div class="hero-copy"><h1>${catalogGroup||title.startsWith(categoryLabel)?'':escapeHtml(categoryLabel)}${escapeHtml(title)}</h1><p class="service-summary">${escapeHtml(activeService().summary)}</p><div class="service-attributes"><span><img src="assets/figma/maintain-repair.svg" alt="">到店服务</span><span><img src="assets/figma/insurance.svg" alt="">额外费用先确认</span></div></div></section>`;
+  const service=activeService();
+  const title=catalogCategory==="bike"?bikePackageCardCopy[service.id]?.[0]||service.title:catalogGroup?.title||service.title;
+  return `<section class="section hero">${cover?`<div class="service-cover ${catalogCategory==="bike"?'':'is-illustration'}"><img src="${cover}" alt="${escapeHtml(categoryLabel)}服务场景示意"><span>服务场景示意</span></div>`:''}<div class="hero-copy"><h1>${escapeHtml(title)}</h1><div class="service-attributes">
+   <span><img src="assets/figma/maintain-repair.svg" alt="">到店服务</span>
+   <span><img src="assets/figma/calendar-check.svg" alt="">可选时段</span>
+   <span><img src="assets/figma/insurance.svg" alt="">先行报价</span>
+  </div></div></section>`;
  }
  if(s.type==='items') return `<section class="section">${t}${s.items.map(x=>`<div class="item">${itemImage(x.image,true)}<div class="item-copy"><strong>${x.title}</strong><p>${x.detail||''}</p>${x.meta?`<p>${x.meta}</p>`:''}</div>${x.price?`<span class="item-price">${x.price}</span>`:''}<span class="chev">›</span></div>`).join('')}</section>`;
- if(s.type==='rows') return `<section class="section arrival-notes">${t}${s.items.map(x=>`<div class="row"><span>${x[0]}</span><span>${x[0]==='到店准备'&&isCatalogService?`请携带需服务的${escapeHtml(categoryLabel)}装备（示例）`:x[1]}</span></div>`).join('')}</section>`;
- if(s.type==='steps') return `<section class="section process-section" data-process-section><div class="section-heading"><h2 class="section-title">服务内容与流程</h2><p>${escapeHtml(activeService().title)} · 以下为示例，实际范围以门店确认为准。</p></div>${activeService().comparison?`<p class="service-content-summary">${escapeHtml(activeService().comparison)}</p>`:''}<ol class="service-step-list">${activeService().steps.map(step=>`<li><strong>${escapeHtml(step.title)}</strong><p>${escapeHtml(step.detail)}</p></li>`).join('')}</ol></section>${catalogCategory==="bike"?maintenanceGuideMarkup():''}`;
- if(s.type==='serviceSwitcher') return `<section class="service-switcher" aria-labelledby="service-switcher-title"><header class="service-switcher-head"><h2 id="service-switcher-title">选择服务套餐</h2><span>共 ${selectableServices.length} 种可选</span></header><div class="service-options${selectableServices.length===1?' service-options--single':selectableServices.length===3?' service-options--triple':''}" role="group" aria-label="选择${escapeHtml(catalogGroup?.title||categoryLabel)}服务套餐">${displayServices.map(service=>`<button type="button" class="service-option" data-service-id="${service.id}" aria-pressed="${service.id===selectedServiceId}"><span class="service-option-name">${escapeHtml(service.title)}</span><span class="service-option-price"><small>¥</small>${formatServicePrice(service.price)}</span><span class="service-option-blurb">${escapeHtml(service.blurb)}</span></button>`).join('')}</div>${catalogCategory==="bike"?'<button type="button" class="compare-toggle" data-toggle-compare aria-haspopup="dialog" aria-expanded="false"><span>不确定怎么选？对比套餐内容</span><img class="compare-chevron" src="assets/figma/chevron.svg" alt=""></button>':''}</section>`;
+ if(s.type==='serviceSwitcher'){
+  const isBike=catalogCategory==="bike";
+  const single=displayServices.length===1;
+  const title=single?'服务价格':isBike?'选择保养套餐':'选择服务套餐';
+  const rows=displayServices.map(service=>{
+   const [name,blurb]=(isBike&&bikePackageCardCopy[service.id])||[service.cardTitle??service.title,service.cardBlurb??service.blurb];
+   const label=`<span class="service-option-name">${escapeHtml(name)}</span>`;
+   const detail=`<span class="service-option-blurb">${escapeHtml(blurb)}</span>`;
+   const price=`<span class="service-option-price">${priceMarkup(service.price,single?"extralLarge":"large")}</span>`;
+   return single?`<div class="service-option"><span class="service-option-copy">${label}${detail}</span>${price}</div>`:`<button type="button" class="service-option" data-service-id="${service.id}" aria-pressed="${service.id===selectedServiceId}">${label}${detail}${price}</button>`;
+  }).join('');
+  return `<section class="service-switcher" aria-labelledby="service-switcher-title"><div class="service-switcher-head"><h2 id="service-switcher-title">${title}</h2></div>${single?`<div class="service-options service-options--single">${rows}</div>`:`<div class="service-options service-options--cards" role="group" aria-label="选择${escapeHtml(catalogGroup?.title||categoryLabel)}服务套餐">${rows}</div><p id="service-options-hint" class="service-options-hint" hidden>左右滑动查看更多套餐</p>`}</section>`;
+ }
  if(s.type==='chips') return `<section class="section">${t}<div class="chip-list">${s.items.map((x,i)=>`<button class="chip ${i===(s.selected??0)?'selected':''}" aria-pressed="${i===(s.selected??0)}">${x}</button>`).join('')}</div></section>`;
  if(s.type==='form') return `<section class="section">${t}${s.fields.map(f=>`<div class="field"><label>${f.label}</label>${f.area?`<textarea placeholder="${f.placeholder}"></textarea>`:`<input placeholder="${f.placeholder}" readonly></div>`}</div>`).join('')}</section>`;
  if(s.type==='upload') return `<section class="section">${t}<div class="upload"><button aria-label="添加照片">＋</button><span>${s.text}</span></div></section>`;
@@ -119,105 +128,140 @@ const app=$('.app');
 let storeTimePickerPromise;
 const ensureStoreTimePicker=()=>storeTimePickerPromise ||= window.StoreTimePicker
  ? Promise.resolve(window.StoreTimePicker)
- : new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='components/store-time-picker.js?v=20261104-one-css';script.onload=()=>resolve(window.StoreTimePicker);script.onerror=reject;document.head.append(script)});
-const mainContent=()=>`${isBenefitContext?'<p class="subtle" style="padding:12px 20px;margin:0;background:var(--container-commercial-light)">使用装备权益，无需再次支付。</p>':''}${D.sections.map((section,index)=>`${render(section)}${index===0&&(catalogCategory==="bike"||catalogGroup)?(isBenefitContext||selectableServices.length===0?'':render({type:'serviceSwitcher'}))+storeSummaryMarkup():''}`).join('')}`;
+ : new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='components/store-time-picker.js?v=20261206-checkout-store-list';script.onload=()=>resolve(window.StoreTimePicker);script.onerror=reject;document.head.append(script)}).catch(error=>{storeTimePickerPromise=undefined;throw error});
+function detailSection(title,rows){
+ return `<section class="section arrival-notes"><h2 class="section-title">${title}</h2>
+  <dl class="offer-facts">${rows.map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>
+ </section>`;
+}
+function offerDetails(service){
+ const bike=catalogCategory==="bike";
+ const deep=bike&&service.id==="deep";
+ const items=bike&&service.items?[...service.items]:[["服务内容",service.summary]];
+ if(service.exclusions)items.push(["不含项目",service.exclusions]);
+ const duration=catalogCategory==="badminton"&&service.cardTitle?service.cardTitle:"门店检查装备后确认取件时间，送修需另计往返时间。";
+ let products=categoryLabel;
+ if(bike)products="自行车。折叠结构、全避震转点仅针对相应车型。";
+ if(catalogCategory==="badminton")products=catalogGroup?.id==="tennis-stringing"?"网球拍":"羽毛球拍";
+ if(catalogCategory==="ski")products={"ski-snowboard":"滑雪单板","ski-skis":"滑雪双板"}[service.id]||"滑雪板";
+ const stores=deep?"限指定门店接收，建议送至区域工作室保养。":bike?"提供自行车保养的门店。电助力自行车需另选专属服务，仅部分区域维修中心合作门店承接。":"以提供该项目的门店为准，具体见下方列表。";
+ let fulfillment="到店交付装备，按约定时间取回。";
+ if(bike)fulfillment=deep?"到店 RW 送修：建议由门店代送区域工作室。":"到店立等可取、到店暂存送修或到店 RW 送修（送至区域工作室），具体方式请先与门店确认。";
+ return detailSection("套餐详情",items)+detailSection("服务说明",[
+  ["履约方式",fulfillment],
+  ["服务时长",duration],["适用商品范围",products],["适用门店范围",stores]
+ ])+(bike?`<details class="service-disclosure other-fulfillment"><summary>其他履约方式</summary><p>寄修需先确认项目是否支持及收件地址。到家检测服务适用于部分健身器械，不属于自行车套餐。</p></details>`:'');
+}
+function processMarkup(){
+ const steps=[
+  ["选择服务","根据装备和需求选择服务项目。"],
+  ["预约到店","选择门店和时间，携带装备到店。"],
+  ["签到诊断","技师检查装备，与你确认服务范围、额外费用和取件时间。"],
+  ["验收取回","服务完成后，核对服务项目并取回装备。"]
+ ];
+ return `<section class="section process-section" data-process-section><div class="section-heading"><h2 class="section-title">服务流程</h2></div>
+  <ol class="service-step-list">${steps.map(([name,text])=>`<li><strong>${name}</strong><p>${text}</p></li>`).join('')}</ol></section>`;
+}
+const mainContent=()=>{
+ const benefitNote=isBenefitContext?`<p class="benefit-context-note" role="status">${canBookBenefit?"使用装备权益，无需再次支付。":"当前权益暂不可预约，请核对权益状态。"}</p>`:'';
+ const packagePicker=showPackagePicker?render({type:'serviceSwitcher'}):'';
+ return `${benefitNote}${render({type:'hero'})}${packagePicker}${storeSummaryMarkup()}${offerDetails(activeService())}${processMarkup()}${catalogCategory==="bike"?maintenanceGuideMarkup():''}`;
+};
 const main=()=>`<div class="body-scroll">${mainContent()}</div>`;
 let selectedCity=storeCities[0];
 const sortedStores=(city=selectedCity)=>[...city.stores].sort((a,b)=>a.distance-b.distance);
 let selectedStoreId=sortedStores()[0].id;
-let selectedPreviewDate="";
-let selectedPreviewTime="";
 const selectedStore=()=>selectedCity.stores.find(store=>store.id===selectedStoreId)||sortedStores()[0];
-const selectedCityKey=()=>selectedCity.name.includes("上海")?"shanghai":selectedCity.name.includes("北京")?"beijing":"hangzhou";
-const previewFor=(cityKey,storeId,date,time)=>{const rows=bookingPreviewFixtures[cityKey]?.[storeId]||[];if(!rows.length)return{rows:[],date:"",slots:[],time:""};const activeDate=rows.some(row=>row.date===date)?date:rows[0].date;const slots=rows.find(row=>row.date===activeDate)?.slots||[];const activeTime=slots.includes(time)?time:"";return{rows,date:activeDate,slots,time:activeTime};};
-const currentBookingPreview=()=>{const preview=previewFor(selectedCityKey(),selectedStoreId,selectedPreviewDate,selectedPreviewTime);selectedPreviewDate=preview.date;selectedPreviewTime=preview.time;return preview;};
-const resetBookingPreview=()=>{selectedPreviewDate="";selectedPreviewTime="";currentBookingPreview();};
-function bookingSummaryText(){const preview=currentBookingPreview();return selectedPreviewDate&&selectedPreviewTime?`已选：${preview.date} ${selectedPreviewTime}`:"可约时间"}
-function storeContactMarkup(store){return window.StoreActions.render(store)}
-function storePhoneMarkup(store){return store.phone?`<a class="wechat-phone-link" href="tel:${escapeHtml(store.phone.replace(/[^0-9+]/g,""))}"><small>拨打电话</small><strong>${escapeHtml(store.phone)}</strong></a>`:'<p class="wechat-phone-unavailable">门店电话暂未接入，当前无法拨打。</p>'}
+const storeAvailability=()=>bookingPreviewFixtures[selectedCity.key]?.[selectedStoreId]||[];
 function storeSummaryMarkup(){
  const store=selectedStore();
- const preview=currentBookingPreview();
- const dateCards=preview.rows.map(row=>{
-  const [,month='--',day='--',week='周?']=row.date.match(/(\d{1,2})月(\d{1,2})日\s*(周.)?/ )||[];
-  const available=row.slots.length>0;
-  const selected=row.date===preview.date;
-  const status=!available?'已满':selected&&selectedPreviewTime?`已选 ${selectedPreviewTime}`:'';
-  return `<button type="button" class="store-date-card${selected&&available?' is-selected':''}" ${available?`data-open-store-sheet data-summary-date="${escapeHtml(row.date)}"`: 'disabled'} aria-label="${escapeHtml(row.date)}${available?(status?`，${escapeHtml(status)}`:'，查看可约时段'):'，已满'}"><span>${escapeHtml(week)}</span><strong>${available?`${escapeHtml(month)}/${escapeHtml(day)}`:'已满'}</strong>${status&&available?`<small>${escapeHtml(status)}</small>`:''}</button>`;
- }).join('');
- return `<section class="store-selection" aria-label="门店与预约时间"><div class="store-summary-card store-summary-surface"><div class="store-summary-title"><strong class="store-summary-name">${escapeHtml(store.name)}</strong><button type="button" class="store-nearby-link" data-open-store-sheet aria-label="查看附近${selectedCity.stores.length}个门店">附近 ${selectedCity.stores.length} 个门店 <img src="assets/figma/chevron.svg" alt="" aria-hidden="true"></button></div><div class="store-summary-hours-row"><div class="store-summary-copy"><p class="store-summary-address">${store.distance.toFixed(1)} km｜${escapeHtml(store.address)}</p><p class="store-summary-hours">营业时间 ${escapeHtml(store.hours)}</p></div>${storeContactMarkup(store)}</div><div class="store-date-section"><div class="store-date-heading"><span>${escapeHtml(bookingSummaryText())}</span><button type="button" data-open-store-sheet aria-label="查看更多可约日期和时段">更多可约 <img src="assets/figma/chevron.svg" alt="" aria-hidden="true"></button></div><div class="store-date-rail" role="group" aria-label="门店可约日期">${dateCards||'<p class="store-summary-foot-text">该门店暂无可预约日期</p>'}</div></div></div></section>`;
+ const rows=storeAvailability();
+ const firstAvailable=rows.find(row=>row.slots.length);
+ const dateCards=rows.slice(0,5).map(row=>{
+  const [,month,day,weekday]=/^(\d+)月(\d+)日\s+(周.)$/.exec(row.date) || [];
+  const label=month&&day?`${month}/${day}`:row.date;
+  const status=row===firstAvailable?"最早可约":row.slots.length?"可约":"约满";
+  return `<span class="availability-day${row===firstAvailable?" availability-day--first":""}"><span>${escapeHtml(weekday||"")}</span><strong>${escapeHtml(label)}</strong><span>${status}</span></span>`;
+ }).join("");
+ return `<section class="store-selection" aria-labelledby="applicable-stores">
+  <header class="applicable-stores-head"><div class="applicable-stores-title"><h2 id="applicable-stores">适用门店（${selectedCity.stores.length}）</h2><span>${escapeHtml(selectedCity.name)}</span></div><button type="button" class="store-nearby-link" data-open-store-sheet aria-haspopup="dialog" aria-expanded="false">查看门店 <img src="assets/figma/chevron.svg" alt=""></button></header>
+  <div class="applicable-store"><span class="applicable-store-icon"><img src="vitamin/components/icons/logo-symbol-brand.svg" alt=""></span><div class="applicable-store-copy"><strong>${escapeHtml(store.name)}</strong><p>${store.distance.toFixed(1)}km｜${escapeHtml(store.address)}</p></div></div>
+  <button type="button" class="detail-availability" data-open-availability aria-label="选择门店与时间" aria-describedby="availability-preview" aria-haspopup="dialog" aria-expanded="false"><span class="availability-days" id="availability-preview">${dateCards||'该门店暂无可约时段'}</span><span class="availability-affordance" aria-hidden="true"><span>可约<br>日期</span><span class="availability-arrow"></span></span></button>
+ </section>`;
 }
-function bookingPreviewMarkup(){const store=selectedStore();const preview=currentBookingPreview();const hasSelection=Boolean(selectedPreviewDate&&selectedPreviewTime);return `<section class="store-selection" data-booking-preview aria-labelledby="detail-booking-title"><header class="store-summary-heading"><h2 id="detail-booking-title">可预约日期与时段</h2><span class="subtle">先看档期，再决定是否购买</span></header><p class="subtle" style="margin:0 0 10px">门店：${escapeHtml(store.name)}（示例资源，提交后仍需确认）</p><div class="chip-list" role="group" aria-label="可预约日期">${preview.rows.map(row=>`<button type="button" class="chip ${row.date===preview.date?'selected':''}" data-preview-date="${escapeHtml(row.date)}" aria-pressed="${row.date===preview.date}">${escapeHtml(row.date)}</button>`).join('')}</div><div class="slots" style="margin-top:10px">${preview.slots.map(slot=>`<button type="button" class="slot ${slot===selectedPreviewTime?'selected':''}" data-preview-slot="${slot}" aria-pressed="${slot===selectedPreviewTime}">${slot}${slot===selectedPreviewTime?'<span class="inline-check-icon" aria-hidden="true"></span>':''}</button>`).join('')}</div><p class="subtle" style="margin:10px 0 0">${hasSelection?`已选意向：${escapeHtml(preview.date)} ${escapeHtml(selectedPreviewTime)}。进入结算后可改为“暂不预约”。`:'可先选一个意向时段带入结算，或直接在结算中再选。'}</p></section>`}
-function wechatDialogMarkup(){return `<dialog class="wechat-dialog" data-wechat-dialog aria-labelledby="wechat-dialog-title"><h2 id="wechat-dialog-title">联系门店</h2><p class="wechat-dialog-store" data-wechat-store-name></p><div data-wechat-phone>${storePhoneMarkup(selectedStore())}</div><div class="wechat-qr-placeholder" role="img" aria-label="企业微信二维码待门店提供">企业微信二维码<br>待门店提供</div><p class="wechat-dialog-note">点击长按添加门店服务人员微信</p><button type="button" class="wechat-dialog-close" data-close-wechat>关闭</button></dialog>`}
-function comparisonSheetMarkup(){
- const options=catalogGroup&&catalogCategory==="bike"?selectableServices:serviceOptions;
- return `<div class="compare-sheet-backdrop" data-compare-backdrop aria-hidden="true"><section class="compare-sheet" role="dialog" aria-modal="true" aria-labelledby="compare-sheet-title"><div class="sheet-handle" aria-hidden="true"></div><header class="compare-sheet-head"><div><h2 class="compare-sheet-title" id="compare-sheet-title">套餐详情对比</h2></div><button type="button" class="sheet-close" aria-label="关闭套餐对比" data-close-compare-sheet>×</button></header><p class="compare-sheet-hint">左右滑动查看更多套餐</p><div class="compare-scroll" role="region" aria-label="套餐参数对比表，可横向滑动" tabindex="0"><table class="compare-table"><thead><tr><th scope="col">对比项目</th>${options.map(service=>`<th class="compare-package" scope="col" data-package-id="${service.id}" data-current="${service.id===selectedServiceId}"><span class="compare-package-name">${escapeHtml(service.title)}</span><span class="compare-package-price">¥${formatServicePrice(service.price)}</span><span class="compare-current-label">当前选择</span></th>`).join('')}</tr></thead><tbody>${comparisonGroups.map(group=>`<tr class="compare-group"><th scope="colgroup" colspan="${options.length+1}">${escapeHtml(group.title)}</th></tr>${group.items.map(([label,values])=>`<tr><th scope="row">${escapeHtml(label)}</th>${options.map(service=>`<td data-package-id="${service.id}" data-current="${service.id===selectedServiceId}">${escapeHtml(values[serviceOptions.findIndex(option=>option.id===service.id)])}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div></section></div>`;
-}
-function setSheetOpen(isOpen){
- const backdrop=$('[data-compare-backdrop]');
- const trigger=$('[data-toggle-compare]');
- backdrop.classList.toggle('open',isOpen);
- backdrop.setAttribute('aria-hidden',String(!isOpen));
- trigger?.setAttribute('aria-expanded',String(isOpen));
-document.querySelectorAll('.body-scroll,.footer,prototype-nav').forEach(element=>{element.inert=isOpen});
- if(isOpen){
-  $('[data-close-compare-sheet]').focus({preventScroll:true});
-  const packages=[...document.querySelectorAll('.compare-package')];
-  const currentIndex=packages.findIndex(cell=>cell.dataset.packageId===selectedServiceId);
-  const left=packages.slice(0,Math.max(0,currentIndex)).reduce((width,cell)=>width+cell.offsetWidth,0);
-  $('.compare-scroll').scrollTo({top:0,left,behavior:'instant'});
- }else trigger?.focus({preventScroll:true});
-}
-function setCompareSheetOpen(isOpen){setSheetOpen(isOpen)}
-function updateCompareSelection(){document.querySelectorAll('[data-package-id]').forEach(cell=>{cell.dataset.current=String(cell.dataset.packageId===selectedServiceId)})}
-const priceLabel=()=>{const price=activeService().price;if(Number.isFinite(price)&&price>0)return `¥${formatServicePrice(price)}`;if(Number.isFinite(catalogPrice)&&catalogPrice>0)return `¥${formatServicePrice(catalogPrice)}`;return "价格待确认"};
-const footer=`<footer class="footer${isBenefitContext?' benefit-footer':''}"><div class="purchase-summary" aria-live="polite" aria-atomic="true"><small id="purchase-service">${isBenefitContext?'服务价格':escapeHtml(activeService().title)}</small><strong id="purchase-price">${priceLabel()}</strong></div><button class="primary ${isBenefitContext?'benefit-purchase':''}" type="button" data-purchase>${isBenefitContext?'<span>返回权益详情 · 使用权益兑换</span>':'<span>购买服务</span>'}</button>${isBenefitContext?'':`<a class="repair-consult-float" href="04-repair-request2.html" aria-label="不确定维修项目？描述维修需求" title="描述维修需求"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.3 9.7 21.5 12l-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3L12 2.5Z"/></svg><span>维修咨询</span></a>`}</footer>`;
+const purchasePrice=()=>{const price=activeService().price;if(Number.isFinite(price)&&price>0&&price<1e21)return priceMarkup(price,"extralLarge","primary");if(Number.isFinite(catalogPrice)&&catalogPrice>0&&catalogPrice<1e21)return priceMarkup(catalogPrice,"extralLarge","primary");return "价格待确认"};
+const footer=`<footer class="footer${isBenefitContext?' benefit-footer':''}"><div class="purchase-summary" aria-live="polite" aria-atomic="true"><small id="purchase-service">${isBenefitContext?'装备权益':escapeHtml(activeService().title)}</small><strong id="purchase-price">${isBenefitContext?(canBookBenefit?'无需支付':'暂不可用'):purchasePrice()}</strong></div><vitamin-button class="purchase-button" type="button" variant="primary" size="l" shape="squared" width-fix-mode="widthFix" data-purchase ${isBenefitContext&&!canBookBenefit?'disabled':''} label="${isBenefitContext?'去预约':'购买服务'}"></vitamin-button></footer>`;
 app.className='app layout-a';
-app.innerHTML=`<prototype-nav title="${escapeHtml(D.nav||D.title)}" back-href="01-service-entry.html" back-label="返回服务首页" back-mode="history"></prototype-nav>${main()}${footer}<div class="toast" role="status"></div><div class="modal-backdrop"><div class="modal"><h2>确认取消预约？</h2><p>取消预约后，已选时段将释放。服务单仍保留。</p><div class="modal-actions"><button data-close>暂不取消</button><button class="confirm" data-confirm>确认取消</button></div></div></div>${wechatDialogMarkup()}${comparisonSheetMarkup()}`;
+app.innerHTML=`<prototype-nav title="${escapeHtml("服务详情")}" back-href="../design-vitamin/01-service-entry.html" back-label="返回服务首页" back-mode="history"></prototype-nav>${main()}${footer}<div class="toast" role="status"></div><div class="modal-backdrop"><div class="modal"><h2>确认取消预约？</h2><p>取消预约后，已选时段将释放。服务单仍保留。</p><div class="modal-actions"><button data-close>暂不取消</button><button class="confirm" data-confirm>确认取消</button></div></div></div>`;
+function updatePackageOverflow(){
+ const rail=$('.service-options--cards');
+ if(!rail)return;
+ const overflow=rail.scrollWidth>rail.clientWidth;
+ $('#service-options-hint').hidden=!overflow;
+ if(overflow)rail.setAttribute('aria-describedby','service-options-hint');
+ else rail.removeAttribute('aria-describedby');
+}
+new ResizeObserver(updatePackageOverflow).observe($('.body-scroll'));
+updatePackageOverflow();
+function continueToOrder(selection){
+ if(!isBenefitContext){location.assign(new URL(checkoutUrl(selection),document.baseURI));return}
+ if(canBookBenefit){
+  const next=new URL(benefitBookingUrl(benefitId,{equipment:query.get("equipment"),order:query.get("order")||undefined,sourceOrder:query.get("sourceOrder")||undefined,entry:query.get("entry")||undefined}),location.href);
+  if(selection){
+   ["city","store","storeId"].forEach(key=>next.searchParams.set(key,selection[key]));
+   if(selection.time){next.searchParams.set("date",selection.date);next.searchParams.set("time",selection.time)}
+  }
+  location.assign(next);
+ }
+}
+document.addEventListener('focusin',e=>{
+ const option=e.target.closest('.service-options--cards .service-option');
+ if(!option)return;
+ const rail=option.parentElement;
+ const bounds=rail.getBoundingClientRect();
+ const card=option.getBoundingClientRect();
+ if(card.left<bounds.left)rail.scrollLeft+=card.left-bounds.left;
+ else if(card.right>bounds.right)rail.scrollLeft+=card.right-bounds.right;
+});
 document.addEventListener('click',e=>{
- const serviceChoice=e.target.closest('[data-service-id]');if(serviceChoice){const scrollTop=$('.body-scroll').scrollTop;selectedServiceId=serviceChoice.dataset.serviceId;$('.body-scroll').innerHTML=mainContent();$('#purchase-price').textContent=priceLabel();$('#purchase-service').textContent=activeService().title;updateCompareSelection();document.querySelector(`[data-service-id="${selectedServiceId}"]`).focus({preventScroll:true});$('.body-scroll').scrollTo({top:scrollTop,behavior:'instant'});return}
- if(e.target.closest('[data-toggle-compare]')){setCompareSheetOpen(true);return}
- if(e.target.closest('[data-close-compare-sheet]')||e.target.matches('[data-compare-backdrop]')){setCompareSheetOpen(false);return}
- if(e.target.closest('[data-scroll-to-process]')){$('[data-process-section]')?.scrollIntoView({behavior:'smooth',block:'start'});return}
- const openStoreSheet=e.target.closest('[data-open-store-sheet]');
- if(openStoreSheet){
-  const date=openStoreSheet.dataset.summaryDate||selectedPreviewDate;
-  ensureStoreTimePicker().then(picker=>picker.open({root:app,mode:'preview',initialView:openStoreSheet.matches('.store-nearby-link')?'list':'booking',trigger:openStoreSheet,value:{city:selectedCityKey(),storeId:selectedStoreId,date,time:date===selectedPreviewDate?selectedPreviewTime:''}})).then(selection=>{
-   if(!selection)return;
-   selectedCity=storeCities.find(city=>city.key===selection.city);
-   selectedStoreId=selection.storeId;
-    selectedPreviewDate=bookingPreviewFixtures[selection.city][selection.storeId].find(row=>window.StoreTimePicker.isoDate(row.date)===selection.date)?.date||'';
-   selectedPreviewTime=selection.time;
-   const scroll=$('.body-scroll').scrollTop;
-   $('.body-scroll').innerHTML=mainContent();
-   $('.body-scroll').scrollTop=scroll;
-   $('[data-open-store-sheet]')?.focus({preventScroll:true});
-  });
+ const serviceChoice=e.target.closest('[data-service-id]');
+ if(serviceChoice){
+  const body=$('.body-scroll');
+  const scrollTop=body.scrollTop;
+  const scrollLeft=serviceChoice.closest('.service-options--cards').scrollLeft;
+  selectedServiceId=serviceChoice.dataset.serviceId;
+  body.innerHTML=mainContent();
+  updatePackageOverflow();
+  $('#purchase-price').innerHTML=purchasePrice();
+  $('#purchase-service').textContent=activeService().title;
+  $(`[data-service-id="${selectedServiceId}"]`).focus({preventScroll:true});
+  $('.service-options--cards').scrollTo({left:scrollLeft,behavior:'instant'});
+  body.scrollTo({top:scrollTop,behavior:'instant'});
   return;
  }
- const wechatChoice=e.target.closest('[data-store-wechat]');if(wechatChoice){$('[data-wechat-store-name]').textContent=wechatChoice.dataset.storeName;$('[data-wechat-phone]').innerHTML=storePhoneMarkup({phone:wechatChoice.dataset.storePhone});$('[data-wechat-dialog]').showModal();return}
- if(e.target.closest('[data-close-wechat]')){$('[data-wechat-dialog]').close();return}
+ if(e.target.closest('[data-scroll-to-process]')){$('[data-process-section]')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const openStoreSheet=e.target.closest('[data-open-store-sheet],[data-open-availability]');
+ if(openStoreSheet){
+  const showBooking=openStoreSheet.matches('[data-open-availability]');
+  const continueLabel=showBooking?(isBenefitContext?(canBookBenefit?"去预约":""):"去结算"):undefined;
+  ensureStoreTimePicker().then(picker=>picker.open({root:app,mode:'preview',initialView:showBooking?'booking':'list',continueLabel,trigger:openStoreSheet,value:{city:selectedCity.key,storeId:selectedStoreId}})).then(selection=>{
+   if(!selection)return;
+   if(showBooking){continueToOrder(selection);return}
+   selectedCity=storeCities.find(city=>city.key===selection.city);
+   selectedStoreId=selection.storeId;
+   const scroll=$('.body-scroll').scrollTop;
+   $('.body-scroll').innerHTML=mainContent();
+   updatePackageOverflow();
+   $('.body-scroll').scrollTop=scroll;
+   $('[data-open-store-sheet]')?.focus({preventScroll:true});
+  }).catch(error=>{console.error('预约选择器加载失败',error);const t=$('.toast');t.textContent='门店时间选择暂时无法加载，请稍后重试。';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)});
+  return;
+ }
  const choice=e.target.closest('.chip,.date,.slot');if(choice&&!choice.disabled){const siblings=choice.parentElement.querySelectorAll('.chip,.date,.slot');siblings.forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});choice.classList.add('selected');choice.setAttribute('aria-pressed','true')}
  const radio=e.target.closest('.radio');if(radio){document.querySelectorAll('.radio').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-checked','false')});radio.classList.add('selected');radio.setAttribute('aria-checked','true')}
  if(e.target.closest('[data-action="cancel"]'))$('.modal-backdrop').classList.add('open');
  if(e.target.closest('[data-close]'))$('.modal-backdrop').classList.remove('open');
  if(e.target.closest('[data-confirm]')){$('.modal-backdrop').classList.remove('open');const t=$('.toast');t.textContent='预约已取消';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
  if(e.target.closest('[data-action="online-buy"]')){const t=$('.toast');t.textContent='商品信息暂不可用，请到店咨询。';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
- if(e.target.closest('[data-purchase]'))window.location.href=isBenefitContext?benefitReturnUrl:checkoutUrl();
-});
-$('.wechat-dialog').addEventListener('click',e=>{if(e.target.matches('[data-wechat-dialog]'))e.target.close()});
-document.addEventListener('keydown',e=>{
- if($('[data-wechat-dialog]').open){
-  if(e.key==='Escape'){e.preventDefault();$('[data-wechat-dialog]').close()}
-  return;
- }
- const backdrop=$('[data-compare-backdrop].open');
- if(!backdrop)return;
- if(e.key==='Escape'){e.preventDefault();setSheetOpen(false);return}
- if(e.key==='Tab'){
-  const focusable=[...backdrop.querySelectorAll('button,a[href],[tabindex="0"]')].filter(element=>!element.disabled&&element.getClientRects().length);
-  const first=focusable[0],last=focusable.at(-1);
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus({preventScroll:true})}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus({preventScroll:true})}
- }
+ if(e.target.closest('[data-purchase]'))continueToOrder();
 });

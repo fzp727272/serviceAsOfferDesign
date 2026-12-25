@@ -1,0 +1,24 @@
+body {
+  font-size: var(--vitamin-font-auxiliary-medium-size);
+  line-height: var(--vitamin-font-auxiliary-medium-line-height);
+}
+
+body.vitamin-app :is(.page-lede, .intro, .page-status, .state-message, .info),
+body.vitamin-app.purchase-flow :is(.subheading, .status-sub, .success p, .page-lede),
+body.vitamin-app :is(.page-row, .row, .detail),
+body.vitamin-app.purchase-flow :is(.row, .detail, .detail-row, .page-row),
+body.vitamin-app.purchase-flow.order-detail .page-row,
+body.vitamin-app[data-page="order"] .presentation .artboard .status-sub,
+body .related-products ul,
+body .fee-row,
+body .bubble {
+  font-size: var(--vitamin-font-auxiliary-medium-size);
+  line-height: var(--vitamin-font-auxiliary-medium-line-height);
+}
+
+body.vitamin-app :is(.page-row, .row, .detail) strong,
+body.vitamin-app.purchase-flow :is(.row, .detail, .detail-row, .page-row) strong,
+body.vitamin-app.purchase-flow.order-detail .page-row strong {
+  font-size: var(--vitamin-font-auxiliary-medium-size);
+  line-height: var(--vitamin-font-auxiliary-medium-line-height);
+}

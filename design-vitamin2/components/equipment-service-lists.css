@@ -1,0 +1,58 @@
+.equipment-service-lists .benefit-card {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--vitamin-padding-s);
+  padding: 0 var(--vitamin-padding-s);
+  border: 0;
+  background: var(--vitamin-container-quiet);
+}
+.equipment-service-lists .benefit-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--vitamin-padding-2xs);
+}
+.equipment-service-lists .benefit-copy strong {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-body-small-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.equipment-service-lists .benefit-copy vitamin-tag .vitamin-tag__hotzone { flex: none; }
+.equipment-service-lists .benefits-link {
+  min-height: 44px;
+  flex: none;
+  gap: var(--vitamin-padding-3xs);
+  padding: 0;
+  font: var(--vitamin-type-cn-auxiliary-medium-bold);
+}
+.equipment-service-lists .recommendation-item {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vitamin-padding-s);
+  padding: var(--vitamin-padding-xs) var(--vitamin-padding-s);
+  border: 0;
+  background: var(--vitamin-container-quiet);
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-body-small-bold);
+  text-align: left;
+}
+.equipment-service-lists .recommendation-item + .recommendation-item { border-top: 1px solid var(--vitamin-border-light); }
+.equipment-service-lists .recommendation-price {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--vitamin-padding-3xs);
+  color: var(--vitamin-content-brand);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
+  white-space: nowrap;
+}
+.equipment-service-lists .recommendation-item:active { background: var(--vitamin-container-commercial-neutral-light); }

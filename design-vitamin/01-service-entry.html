@@ -3,161 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#3643ba">
-  <title>服务首页 · Vitamin C</title>
-  <link rel="stylesheet" href="vitamin/tokens.css">
-  <link rel="stylesheet" href="vitamin/components/status-bar.css">
-  <link rel="stylesheet" href="vitamin/components/wechat-mini-program.css">
-  <link rel="stylesheet" href="vitamin/components/button.css">
-  <link rel="stylesheet" href="vitamin/components/tabs.css">
-  <link rel="stylesheet" href="vitamin/components/tag.css">
-  <link rel="stylesheet" href="vitamin/components/price.css">
-  <link rel="stylesheet" href="01-service-entry.css">
-  <link rel="stylesheet" href="journey-panel.css">
-  <script src="vitamin/components/status-bar.js" defer></script>
-  <script src="vitamin/components/wechat-mini-program.js" defer></script>
-  <script src="vitamin/components/button.js" defer></script>
-  <script src="vitamin/components/tabs.js" defer></script>
-  <script src="vitamin/components/tag.js" defer></script>
-  <script src="vitamin/components/price.js" defer></script>
-  <script src="journey-map.js" defer></script>
-  <script src="service-catalog.js" defer></script>
-  <script src="equipment-data.js" defer></script>
-  <script src="01-service-entry.js" defer></script>
+  <title>官方服务 · 迪卡侬</title>
+  <link rel="stylesheet" href="../design-vitamin2/vitamin/tokens.css">
+  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/nav-bar.css">
+  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/price.css">
+  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/logo.css">
+  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/link.css">
+  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/icon.css">
+  <link rel="stylesheet" href="../design-vitamin2/vitamin/components/button.css">
+  <link rel="stylesheet" href="../design-vitamin2/01-service-entry.css">
+  <link rel="stylesheet" href="../design-vitamin2/journey-panel.css">
+  <link rel="stylesheet" href="01-service-entry.css?v=gallery">
+  <script src="../design-vitamin2/vitamin/components/nav-bar.js" defer></script>
+  <script src="../design-vitamin2/vitamin/components/price.js" defer></script>
+  <script src="../design-vitamin2/vitamin/components/logo.js" defer></script>
+  <script src="../design-vitamin2/vitamin/components/icon.js" defer></script>
+  <script src="../design-vitamin2/vitamin/components/link.js" defer></script>
+  <script src="../design-vitamin2/vitamin/components/button.js" defer></script>
+  <script src="../design-vitamin2/booking-fixtures.js" defer></script>
+  <script src="01-service-entry.js?v=order-flow" defer></script>
+  <script src="banner-prototype.js" defer></script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <script src="../design-vitamin2/figma-capture-toolbar.js" defer></script>
 </head>
 <body>
   <main class="figma-preview">
     <section class="device" aria-label="服务首页手机画板">
       <div class="device-screen" data-figma-artboard>
-        <div class="app-scroll" id="app-scroll">
-          <header class="hero">
-            <vitamin-status-bar class="status-bar" prospect="white" transparent></vitamin-status-bar>
-            <vitamin-wechat-mini-program class="wechat-capsule" alt="微信小程序常驻控件（外观示意，非交互）"></vitamin-wechat-mini-program>
-            <img class="hero-cut" src="assets/banner2.png" alt="装备养护，装备随行更自由；专业保养，让每一次出发都更安心。自行车、羽毛球与滑雪装备线稿插画。">
-            <a class="hero-link" href="#service-directory">了解服务 <img src="assets/figma/chevron.svg" alt="" aria-hidden="true"></a>
-          </header>
-          <div class="page-body">
-          <div class="trust-strip" aria-label="服务保障">
-            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="assets/figma/trust-official.svg" alt="" width="22" height="22"></span><span>官方服务</span></div>
-            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="assets/figma/trust-technician.svg" alt="" width="21" height="21"></span><span>专业技师</span></div>
-            <div class="trust-item"><span class="trust-icon" aria-hidden="true"><img src="assets/figma/trust-pricing.svg" alt="" width="22" height="22"></span><span>透明收费</span></div>
+      <div class="app-scroll">
+        <vitamin-nav-bar class="hero-nav" variant="title" theme="dark" title="官方服务" home-href="01-service-entry.html"></vitamin-nav-bar>
+        <header class="hero">
+          <h1><img class="hero-cut" src="assets/banner.png" alt="装备养护，装备随行更自由"></h1>
+        </header>
+        <div class="page-body">
+          <div class="trust-strip" role="group" aria-label="服务保障">
+            <div class="trust-item"><span class="trust-icon"><img src="../design-vitamin2/assets/figma/trust-official.svg" alt="" width="22" height="22"></span>官方服务</div>
+            <div class="trust-item"><span class="trust-icon"><img src="../design-vitamin2/assets/figma/trust-technician.svg" alt="" width="21" height="21"></span>专业技师</div>
+            <div class="trust-item"><span class="trust-icon"><img src="../design-vitamin2/assets/figma/trust-pricing.svg" alt="" width="22" height="22"></span>透明收费</div>
           </div>
-            <section class="personal personal-order" aria-label="当前订单" aria-labelledby="order-heading" hidden>
-              <h2 class="personal-heading" id="order-heading">当前订单</h2>
-              <div class="order-card" role="group" tabindex="0" aria-label="订单：自行车基础保养，按回车或空格查看订单详情">
-                <div class="order-head"><strong>自行车基础保养</strong><span class="order-status is-booked" id="order-status">待到店</span></div>
-                <div class="order-details">
-                  <p id="order-detail">上海徐汇店｜10月24日 周六 14:00</p>
-                  <button type="button" class="order-action" data-action="appointment" id="order-action"><span id="order-action-label">查看预约</span> <img src="assets/figma/chevron.svg" alt="" aria-hidden="true"></button>
+          <section class="order-section" id="current-order" aria-labelledby="order-heading" hidden>
+            <div class="order-summary">
+              <h2 id="order-heading">当前订单</h2>
+              <vitamin-link text="全部订单" href="../design-vitamin2/my-orders.html" suffix-icon="chevron-right"></vitamin-link>
+            </div>
+            <ul id="order-list" aria-live="polite"></ul>
+            <template id="order-template">
+              <li class="current-order">
+                <div class="order-info">
+                  <div class="order-meta"><span class="order-status"></span><span class="order-store"></span></div>
+                  <div class="order-detail"><strong></strong><span></span></div>
+                  <div class="order-title"></div>
                 </div>
-              </div>
-            </section>
-          <section class="directory" id="service-directory" aria-label="服务目录">
-            <vitamin-tabs id="service-category-tabs" type="underline" selected-index="0" aria-label="服务分类">
-              <nav class="category-nav vitamin-tabs" aria-label="服务分类">
-                <button type="button" class="category vitamin-tabs__item is-active" role="tab" aria-selected="true" data-category="all"><span>权益&推荐</span></button>
-                <button type="button" class="category vitamin-tabs__item" role="tab" aria-selected="false" data-category="bike"><span>自行车</span></button>
-                <button type="button" class="category vitamin-tabs__item" role="tab" aria-selected="false" data-category="badminton"><span>羽毛球 / 网球</span></button>
-                <button type="button" class="category vitamin-tabs__item" role="tab" aria-selected="false" data-category="ski"><span>滑雪</span></button>
-              </nav>
-            </vitamin-tabs>
-            <section class="personal directory-personal" aria-label="我的装备与服务">
-              <button type="button" class="equipment" data-action="equipment" id="equipment-bar">
-                <span class="equipment-img"><img src="assets/figma/device-rockrider.png" alt="" id="equipment-image"></span>
-                <span class="equipment-copy"><strong id="equipment-name">Rockrider ST 530 山地自行车</strong><small id="equipment-note">已使用 3个月12天</small></span>
-                <span class="equipment-hint" id="equipment-hint" hidden></span>
-                <img class="chevron" src="assets/figma/chevron.svg" alt="" aria-hidden="true">
-              </button>
-              <button type="button" class="equipment equipment-empty" data-action="equipment" id="equipment-empty-bar" hidden>
-                <span class="equipment-empty-text">关联装备，获取专属服务推荐</span>
-                <span class="equipment-empty-action">添加装备<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6.424 12.426 5.576 11.578 9.151 8 5.576 4.425l.848-.849L10.849 8z"/></svg></span>
-              </button>
-              <div class="personal-benefits">
-                <h2 class="personal-heading"><span></span>专属权益</h2>
-                <div class="benefit-list">
-                  <article class="benefit-card" role="group" tabindex="0" aria-label="权益：新车安全检查，按回车或空格查看权益详情"><img src="assets/service-bike.svg" alt=""><div class="benefit-copy"><strong>新车安全检查</strong><small>有效期至 2026年12月30日</small></div><vitamin-button type="button" class="benefit-action" variant="secondary" size="s" shape="squared" data-benefit="inspection" aria-label="预约新车安全检查" label="去预约"></vitamin-button></article>
-                  <article class="benefit-card" role="group" tabindex="0" aria-label="权益：6 个月免费安全检查，按回车或空格查看权益详情"><img src="assets/service-bike.svg" alt=""><div class="benefit-copy"><strong>6 个月免费安全检查</strong><small>有效期至 2026年12月30日</small></div><vitamin-button type="button" class="benefit-action" variant="secondary" size="s" shape="squared" data-benefit="six-month" aria-label="预约 6 个月免费安全检查" label="去预约"></vitamin-button></article>
-                </div>
-              </div>
-              <section class="recommendations" aria-labelledby="recommendations-heading" hidden>
-                <h2 class="personal-heading" id="recommendations-heading"><span></span>建议为装备做这些养护</h2>
-                <div id="recommended-services"></div>
-              </section>
-            </section>
-            <div id="service-groups"></div>
+                <vitamin-link custom-class="order-cta" size="small"></vitamin-link>
+              </li>
+            </template>
           </section>
-          </div>
+          <section class="catalog" aria-label="服务目录">
+            <div id="service-groups">
+              <section class="offer-group" aria-labelledby="bike-heading">
+                <h2 id="bike-heading"><span>自行车养护</span><small aria-hidden="true">BIKE CARE</small></h2>
+                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-inspection&amp;option=inspection&amp;name=安全检查">
+                    <img class="art" src="assets/inspection.webp" alt="">
+                    <span class="copy"><strong>安全检查</strong>检查紧固件，润滑链条</span>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="69.9">¥69.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
+                  </a>
+                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=basic&amp;name=自行车保养">
+                    <img class="art" src="assets/basic.webp" alt="">
+                    <span class="copy"><strong>标准保养</strong>安全检查、清洁与调试</span>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="199.9">¥199.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
+                  </a>
+                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=full&amp;name=自行车保养">
+                    <img class="art" src="assets/full.webp" alt="">
+                    <span class="copy"><strong>全面保养</strong>加做轮组校正与轴承养护</span>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="299.9">¥299.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
+                  </a>
+                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=bike&amp;group=bike-maintenance&amp;option=deep&amp;name=自行车保养">
+                    <img class="art" src="assets/deep.webp" alt="">
+                    <span class="copy"><strong>深度保养</strong>加做整车深度清洁</span>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="499.9">¥499.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
+                  </a>
+              </section>
+              <section class="offer-group" aria-labelledby="ski-heading">
+                <h2 id="ski-heading"><span>雪板养护</span><small aria-hidden="true">SNOW CARE</small></h2>
+                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-waxing&amp;option=ski-regular&amp;name=滑雪打蜡">
+                    <img class="art" src="assets/ski-regular.webp" alt="">
+                    <span class="copy"><strong>手工打蜡（单层）</strong>上雪前打蜡、抛光</span>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="149.9">¥149.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
+                  </a>
+                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-waxing&amp;option=ski-season&amp;name=滑雪打蜡">
+                    <img class="art" src="assets/ski-season.webp" alt="">
+                    <span class="copy"><strong>手工季末打蜡</strong>季末封蜡存放，不刮蜡</span>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="149.9">¥149.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
+                  </a>
+                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-maintenance&amp;option=ski-snowboard&amp;name=滑雪保养">
+                    <img class="art" src="assets/ski-snowboard.webp" alt="">
+                    <span class="copy"><strong>单板手工保养</strong>单板手工磨刃、打蜡</span>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="199.9">¥199.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
+                  </a>
+                  <a class="offer-card" href="02-service-detail.html?entry=service&amp;category=ski&amp;group=ski-maintenance&amp;option=ski-skis&amp;name=滑雪保养">
+                    <img class="art" src="assets/ski-skis.webp" alt="">
+                    <span class="copy"><strong>双板手工保养</strong>双板手工磨刃、打蜡</span>
+                    <span class="price"><vitamin-price size="large" color="primary" fixed="0" price="249.9">¥249.9</vitamin-price><span class="offer-arrow"><vitamin-icon name="arrow-right" size="size16" origin-size="16"></vitamin-icon></span></span>
+                  </a>
+              </section>
+            </div>
+          </section>
+          <section class="process" aria-labelledby="process-heading">
+            <h2 id="process-heading">服务流程说明</h2>
+            <ol class="process-list">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H4v17h16V4h-2M8 3h8v4H8zM8 12l2 2 5-5M8 17h8"/></svg>
+                <strong>选择服务</strong>确认内容
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+                <strong>预约到店</strong>选门店和时间
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <strong>到店签到</strong>技师诊断
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/></svg>
+                <strong>完成养护</strong>验收取回
+              </li>
+            </ol>
+          </section>
+          <section class="notice" aria-labelledby="notice-heading">
+            <h2 id="notice-heading">服务须知</h2>
+            <p>*本次车辆保养需专业操作，为保障服务质量，车辆将暂由门店代为保管。</p>
+            <p>*如经评估需进行精细处理，将统一送至迪卡侬区域维修中心由专业技师提供服务。</p>
+            <p>*送车时请自行取下并妥善保管车内贵重物品及车身附件。</p>
+          </section>
         </div>
-        <nav class="tabbar" aria-label="主导航">
-          <button type="button" class="tab is-current" id="home-tab" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-6 8 6v11h-6v-7h-4v7Z"/></svg><span>官方服务</span></button>
-          <a class="tab" href="my-orders.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM14 4h6v7h-6zM4 14h7v6H4zM14 14h6v6h-6z"/></svg><span>我的订单</span></a>
-        </nav>
+      </div>
+      <nav class="bottom-nav" aria-label="主导航">
+        <a href="01-service-entry.html" aria-current="page"><vitamin-logo type="symbol-brand" width="24px" alt=""></vitamin-logo>官方服务</a>
+        <a href="../design-vitamin2/my-orders.html"><vitamin-icon name="list-check"></vitamin-icon>我的订单</a>
+      </nav>
       </div>
     </section>
-
     <aside class="journey-panel" aria-labelledby="journey-title">
-      <a class="journey-home" href="index.html">完整流程</a>
+      <vitamin-link custom-class="journey-home" href="../design-vitamin2/index.html" text="完整流程"></vitamin-link>
       <h1 id="journey-title">服务首页 · 场景预览</h1>
-      <p class="panel-intro">切换示例场景，查看订单、权益及推荐服务的展示方式。</p>
-      <a class="panel-link" href="#home-design-notes" id="home-design-notes-link">查看首页设计说明</a>
-      <h2 class="panel-subheading" id="home-benefit-state-heading">权益状态</h2>
-      <div class="scenario-options" role="group" aria-labelledby="home-benefit-state-heading">
-        <button type="button" data-benefit-state="has" aria-pressed="true">有权益</button>
-        <button type="button" data-benefit-state="none" aria-pressed="false">无权益</button>
+      <p class="panel-intro">切换示例场景，查看当前订单和服务目录的展示方式。</p>
+      <vitamin-link custom-class="panel-link" href="#home-design-notes" id="home-design-notes-link" text="查看首页设计说明"></vitamin-link>
+      <h2 class="panel-subheading" id="presence-heading">订单状态</h2>
+      <div class="scenario-options" role="group" aria-labelledby="presence-heading">
+        <button type="button" data-order-presence="has">单笔订单</button>
+        <button type="button" data-order-presence="multiple">多笔订单</button>
+        <button type="button" data-order-presence="none">无订单</button>
       </div>
-      <h2 class="panel-subheading" id="home-order-presence-heading">订单状态</h2>
-      <div class="scenario-options" role="group" aria-labelledby="home-order-presence-heading">
-        <button type="button" data-order-presence="has" aria-pressed="false">有订单</button>
-        <button type="button" data-order-presence="none" aria-pressed="true">无订单</button>
-      </div>
-      <h2 class="panel-subheading" id="equipment-state-heading">装备栏状态</h2>
-      <div class="scenario-options" role="group" aria-labelledby="equipment-state-heading">
-        <button type="button" data-equipment-state="has" aria-pressed="true">有装备</button>
-        <button type="button" data-equipment-state="none" aria-pressed="false">无装备</button>
-      </div>
-      <h2 class="panel-subheading" id="home-order-state-heading">当前订单状态</h2>
-      <div class="scenario-options" role="group" aria-labelledby="home-order-state-heading">
-        <button type="button" data-order-state="pending" aria-pressed="false">待预约</button>
-        <button type="button" data-order-state="booked" aria-pressed="true">待到店</button>
-        <button type="button" data-order-state="queued" aria-pressed="false">排队中</button>
+      <h2 class="panel-subheading" id="state-heading">当前订单状态</h2>
+      <div class="scenario-options" role="group" aria-labelledby="state-heading">
+        <button type="button" data-order-state="pending">待预约</button>
+        <button type="button" data-order-state="booked">待到店</button>
+        <button type="button" data-order-state="queued">排队中</button>
       </div>
       <details class="design-notes" id="home-design-notes" open>
         <summary>首页设计说明与来源</summary>
         <div class="design-note-content">
           <h2>首页定位与信息层级</h2>
-          <p>首页以装备养护为入口，先建立服务信任，再展示与用户相关的订单、装备和权益，最后提供按运动品类组织的完整服务目录，帮助用户从个人需求进入服务。</p>
-          <h3>权益与订单状态切换</h3>
+          <p>顶部展示养护主题与三项服务保障，导航栏和状态栏固定在顶部，背景随滚动逐渐变白，完全变白后显示「官方服务」标题。有订单时优先显示当前进度和下一步操作；没有订单时直接展示全部服务。</p>
+          <h3>服务选择与跳转</h3>
           <ul>
-            <li><strong>权益：</strong>独立切换「有权益 / 无权益」，控制专属权益卡片是否展示。</li>
-            <li><strong>订单：</strong>独立切换「有订单 / 无订单」，控制当前订单卡片是否展示；有订单时可继续切换订单履约状态。</li>
-            <li><strong>推荐：</strong>无权益且有装备时，展示对应装备品类的养护推荐，不受是否有订单影响；无装备时保留装备关联入口，不展示养护推荐。</li>
+            <li>八项服务按自行车、雪板分组，以双列卡片展示。图片按设计比例裁切，下方展示名称、说明和价格。</li>
+            <li>点击整张卡片进入详情，默认选中对应方案。例如选择「全面保养」，详情直接显示轮组与轴承养护内容。</li>
+            <li>目录下方用横向流程图说明选择服务、预约、签到诊断和完成养护四个步骤，并列出送车前的保管须知。</li>
           </ul>
-          <p>切换权益或订单状态后，手机画板回到顶部；两种状态分别写入地址，方便分享或刷新后继续预览。</p>
-          <h3>装备栏与订单状态</h3>
-          <ul>
-            <li><strong>无装备：</strong>装备栏显示「关联装备，获取专属服务推荐」提示，右侧「添加装备」入口，点击进入装备库。</li>
-            <li><strong>有装备：</strong>显示当前装备、使用信息和装备总数，点击装备栏进入装备库选择，确认后返回首页；目录中相关服务标记「为你推荐」。</li>
-            <li><strong>订单状态：</strong>待预约用警告橙、待到店用品牌蓝、排队中用正向绿；详情行文案与操作按钮随状态切换，分别跳转预约选择、预约详情与订单详情。</li>
-          </ul>
-          <h3>入口与跳转</h3>
-          <ul>
-            <li>点击装备进入装备库；「查看预约」进入预约详情；权益的「去预约」先进入权益详情。</li>
-            <li>「了解服务」定位至目录；点击推荐项或目录服务进入对应服务详情，底部「我的订单」进入订单页。</li>
-            <li>分类栏用于定位而非筛选：滚动时同步高亮并吸顶，也可用方向键、Home 和 End 切换。</li>
-          </ul>
-          <h3>内容与原型边界</h3>
-          <p>目录参考价取该服务各方案中的最低价格并标注「起」，具体方案以服务详情为准。推荐、装备、订单和权益均为示例数据，不代表真实订单、个人推荐结果或权益资格；本原型不进行真实支付或权益兑换。</p>
-          <a class="panel-link" href="../docs/figma-1126-16388-implementation-diff.md">查看权益态初始设计记录（历史方案）</a>
+          <h3>订单状态切换</h3>
+          <p>单笔订单可切换状态，多笔订单同时展示三种状态。待预约直接去预约；待到店点击服务名查看预约，点击「导航门店」在腾讯地图中搜索门店；排队中可查看订单。订单操作使用 Vitamin Link 的按钮式页面样式。</p>
           <h3>Vitamin C 组件映射</h3>
-          <p>使用 Vitamin StatusBar、WeChat、Tabs、Button、Tag 与 Price 参考实现；Tabs 用于目录内滚动定位。底部两个入口不属于已核实的 3/4/5 项 TabBar 变体，因此保留本页专属实现，不伪称为标准组件。</p>
+          <p>导航、价格、品牌标识、图标、订单和部分预览链接使用 Vitamin C 参考组件，方案切换箭头使用 Button。导航首页入口是 HTML 工程扩展，指向当前服务首页；微信胶囊仅作展示。双列服务卡片、流程和两项底部导航为业务布局。</p>
         </div>
       </details>
-      <nav class="flow-nav" aria-label="服务流程导航"></nav>
-      <div class="panel-tools"><a href="../design/service-as-offer-ux-spec.html">需求与流程说明</a><a href="../design/design-guide/rule.md">Vitamin C 规范</a></div>
-      <p class="disclaimer">交互原型：数据为示例，不发起真实支付、兑换、签到或退款。</p>
+      <nav class="flow-nav" aria-label="服务流程导航">
+        <section class="flow-group">
+          <h2>发现与购买</h2>
+          <ol class="flow-steps">
+            <li><a href="01-service-entry.html" aria-current="page">服务首页</a><p class="journey-step-description">比较自行车和雪板养护服务。</p></li>
+            <li><a href="02-service-detail.html?category=bike&amp;group=bike-maintenance&amp;option=basic&amp;name=自行车保养">服务详情</a><p class="journey-step-description">查看套餐内容、价格和适用门店。</p></li>
+            <li><a href="../design-vitamin2/05-order-checkout.html">确认订单</a></li>
+            <li><a href="../design-vitamin2/my-orders.html">我的订单</a></li>
+          </ol>
+        </section>
+      </nav>
+      <div class="panel-tools"><vitamin-link href="../design/service-as-offer-ux-spec.html" text="需求与流程说明"></vitamin-link><vitamin-link href="../design/design-guide/rule.md" text="Vitamin C 规范"></vitamin-link></div>
+      <p class="disclaimer">交互原型：数据为示例，不发起真实预约或支付。</p>
     </aside>
   </main>
-  <div class="live-region" id="live-region" aria-live="polite"></div>
 </body>
 </html>
