@@ -70,6 +70,7 @@
   document.addEventListener("click", event => {
     const link = event.target.closest("a[href]");
     if (!link) return;
+    if (link.closest(".journey-navigation")) return;
     const destination = new URL(link.href, location.href);
     const target = destination.pathname.split("/").pop();
     const legacyPicker = ["06-store-selection.html", "07-date-time-selection.html"].includes(target);
@@ -215,14 +216,6 @@
     location.replace(destination.href);
     return;
   }
-  const groups = window.ServiceJourneyMap.groups;
-  const nodes = groups.flatMap(group => group.pages);
-  const currentId = file === "10-service-order-detail.html"
-    ? params.get("selectBooking") === "1" ? "select-booking"
-      : params.get("demoState") === "queued" ? "queued"
-      : params.get("demoState") === "completed" ? "completed" : "booking-created"
-    : nodes.find(item => item.page === file)?.id;
-  const current = nodes.find(item => item.id === currentId);
   const contextKeys = ["category", "name", "description", "price", "context", "benefit", "equipment", "order", "sourceOrder", "entry", "city", "store", "date", "time", "booking", "serviceState", "checkin", "payment", "paymentState"];
   const withContext = (href) => {
     const url = new URL(href, location.href);
@@ -243,108 +236,14 @@
   };
   document.addEventListener("click", event => {
     const link = event.target.closest("a[href]");
-    if (!link || link.hasAttribute("download") || link.getAttribute("href").startsWith("#") || link.hasAttribute("data-fresh-start")) return;
+    if (!link || link.closest(".journey-navigation") || link.hasAttribute("download") || link.getAttribute("href").startsWith("#") || link.hasAttribute("data-fresh-start")) return;
     const url = new URL(link.href);
     if (url.origin === location.origin && url.pathname.includes("/prototype/") && url.pathname.endsWith(".html")) {
       link.href = withContext(link.href).href;
     }
   }, true);
 
-  const homePanel = file === "01-service-entry.html" ? document.querySelector("aside.journey-panel") : null;
-  const oldPanel = document.querySelector("aside.annotation, aside.page-annotation, aside.design-panel, aside.scenario-panel");
-  const panel = homePanel || document.createElement("aside");
-  panel.className = "journey-panel";
-  panel.setAttribute("aria-label", "完整服务流程与设计说明");
-  if (homePanel && current) {
-    const description = document.createElement("p");
-    description.className = "journey-current-description";
-    description.textContent = current.description;
-    homePanel.querySelector(".panel-intro")?.before(description);
-  } else {
-    const home = document.createElement("a");
-    home.className = "journey-home";
-    home.href = "index.html";
-    home.textContent = "完整流程";
-    panel.append(home);
-    const title = document.createElement("h2");
-    title.textContent = current?.title || "服务流程";
-    const description = document.createElement("p");
-    description.textContent = current?.description || "按顾客任务串联服务页面。";
-    panel.append(title, description);
-  }
-  const nav = document.createElement("nav");
-  if (homePanel) nav.className = "flow-nav";
-  nav.setAttribute("aria-label", "服务流程导航");
-  groups.forEach(group => {
-    const section = document.createElement("section");
-    section.className = homePanel ? "flow-group" : "journey-group";
-    const heading = document.createElement(homePanel ? "h2" : "h3");
-    heading.textContent = group.title;
-    const list = document.createElement("ol");
-    list.className = homePanel ? "flow-steps" : "journey-steps";
-    group.pages.forEach(page => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      const destination = withContext(page.href);
-      link.href = destination.href;
-      link.textContent = page.title;
-      if (page.id === currentId) link.setAttribute("aria-current", "page");
-      const note = document.createElement("p");
-      note.className = "journey-step-description";
-      note.textContent = page.description;
-      item.append(link, note);
-      (page.branches || []).forEach(branch => {
-        const branchContent = document.createElement("div");
-        branchContent.className = "journey-step-branch";
-        const branchTitle = document.createElement("strong");
-        branchTitle.textContent = branch.title;
-        branchContent.append(branchTitle);
-        (branch.options || branch.links || []).forEach(option => {
-          const branchLink = document.createElement("a");
-          branchLink.href = withContext(option.href).href;
-          branchLink.textContent = option.title;
-          branchContent.append(branchLink);
-        });
-        item.append(branchContent);
-      });
-      list.append(item);
-    });
-    section.append(heading, list);
-    nav.append(section);
-  });
-  if (homePanel) {
-    homePanel.querySelector(".flow-nav")?.replaceWith(nav);
-  } else if (oldPanel) {
-    const details = document.createElement("details");
-    details.className = "journey-details";
-    const summary = document.createElement("summary");
-    summary.textContent = ["05-payment-result.html", "06-appointment-result.html", "08-appointment-result.html"].includes(file)
-      ? "状态切换"
-      : "设计说明与演示状态";
-    const content = document.createElement("div");
-    while (oldPanel.firstChild) content.append(oldPanel.firstChild);
-    details.append(summary, content);
-    oldPanel.replaceWith(panel);
-    panel.append(details);
-  } else {
-    document.querySelector(".presentation, .page-presentation, .preview, .stage")?.append(panel);
-  }
-  if (!homePanel) panel.append(nav);
-  if (homePanel) return;
-  const tools = document.createElement("div");
-  tools.className = "journey-tools";
-  [["../design/service-as-offer-ux-spec.html#journey", "需求与流程说明"], ["../design/design-guide/design.md", "Vitamin C 规范"]].forEach(([href, label]) => {
-    const link = document.createElement("a");
-    link.href = href;
-    link.textContent = label;
-    tools.append(link);
-  });
-  panel.append(tools);
-  const demo = document.createElement("p");
-  demo.textContent = "交互原型：数据为示例，不发起真实支付、兑换、签到或退款。";
-  if (!["05-order-checkout.html", "05-payment-result.html", "06-appointment-result.html", "08-appointment-result.html"].includes(file)) {
-    panel.append(demo);
-  }
+  window.ServiceJourneyMap.renderPanel();
 
   const root = document.querySelector(".artboard, .page-artboard, .device, .phone");
   if (!root) return;
@@ -454,7 +353,7 @@
       setText(".page-intro h1", "当前服务单不可取消");
       boundaryMessage.textContent = params.get("paymentState") === "unknown"
         ? "支付结果待确认，暂不能取消服务单。请返回订单查看状态，勿重复支付。"
-        : "此服务单不能在此取消。预约建立后、门店扫码签到前，可在服务单内取消本次预约。";
+        : "此服务单不能在此取消。预约建立后、到店扫码签到前，可在服务单内取消本次预约。";
     }
     rows.forEach(row => {
       const label = row.querySelector("span")?.textContent.trim();
@@ -469,7 +368,7 @@
     const events = {
       "order-created": { title: "服务下单成功", description: "这笔服务订单已创建，您可以在订单中查看下一步。", state: params.get("context") === "benefit" ? "pending" : "unpaid" },
       booked: { title: "预约成功", description: "门店和到店时间已确认，请按时携带装备到店。", state: "booked" },
-      reminder: { title: "即将到预约时间", description: "请核对门店与预约时间，到店后向工作人员出示二维码。", state: "booked" },
+      reminder: { title: "即将到预约时间", description: "请核对门店与预约时间，到店后扫描门店签到二维码。", state: "booked" },
       queued: { title: "签到成功，开始排队", description: "请留意门店叫号，排队编号和预计等待时间如下。", state: "queued" },
       completed: { title: "服务已完成", description: "本次服务已完成，您可以查看服务记录。", state: "completed" },
       cancelled: { title: "服务订单已取消", description: "这笔服务订单已取消。此消息不表示退款或权益即时恢复。", state: "cancelled" },
@@ -484,8 +383,8 @@
         setText("#message-title", "无法识别此通知");
         setText("#message-description", "消息中的事件信息无效，请从我的订单查看当前服务。");
         error.textContent = "消息事件无效，不能据此判断服务订单状态。";
-        link.href = "my-orders.html";
-        link.textContent = "前往我的订单";
+        link.dataset.destination = "my-orders.html";
+        link.setAttribute("label", "前往我的订单");
         return;
       }
       setText("#message-title, .page-service .page-tag", item.title);
@@ -505,8 +404,14 @@
       destination.searchParams.set("booking", ["booked", "queued", "completed"].includes(item.state) ? "created" : "none");
       destination.searchParams.set("paymentState", ["unpaid", "cancelled"].includes(item.state) ? "unpaid" : "paid");
       if (item.state === "queued") destination.searchParams.set("checkin", "done");
-      link.href = destination.href;
-      link.textContent = "查看这笔服务订单";
+      link.dataset.destination = destination.href;
+      link.setAttribute("label", "查看这笔服务订单");
+      if (!link.dataset.boundDestination) {
+        link.dataset.boundDestination = "true";
+        link.addEventListener("click", () => {
+          if (link.dataset.destination) location.href = link.dataset.destination;
+        });
+      }
       const current = new URL(location.href);
       current.searchParams.set("messageEvent", messageEvent);
       history.replaceState(null, "", current);
@@ -547,19 +452,18 @@
         "booking-unknown": { tag: "预约待确认", heading: "预约结果待确认", appointment: "待确认", location: "提交结果待确认", payment: params.get("context") === "benefit" ? "权益兑换" : "已支付", progress: -1, action: "查看预约结果", href: "#booking-result-dialog", ticket: false, statusMessage: "暂未查明本次预约结果，请勿重复提交。服务订单保留，查询确认后再继续。" },
       };
       const statusIcons = {
-        unpaid: "payment-pending.svg",
-        pending: "pending.svg",
-        booked: "booked.svg",
-        queued: "queued.svg",
-        "booking-cancelled": "booking-cancelled.svg",
-        active: "service-active.svg",
-        completed: "service-completed.svg",
-        cancelled: "order-cancelled.svg",
-        "payment-unknown": "payment-unknown.svg",
-        "booking-unknown": "booking-unknown.svg",
+        unpaid: "payment",
+        pending: "pending",
+        booked: "map-pin",
+        queued: "time",
+        "booking-cancelled": "cancel",
+        "booking-expired": "overdue",
+        active: "refresh",
+        completed: "completed",
+        cancelled: "cancel",
+        "payment-unknown": "attention",
+        "booking-unknown": "attention",
       };
-      statusIcons["booking-expired"] = statusIcons.pending;
-      const statusIconBase = new URL("assets/order-status/", location.href);
       let state = orderStates[initialState] ? initialState : "pending";
       const primaryAction = root.querySelector("#order-primary-action");
       const resultDialog = document.querySelector("#booking-result-dialog");
@@ -570,12 +474,25 @@
         document.querySelector("#booking-result-description").textContent = created
           ? "已确认预约成功，门店和到店时间已更新到这笔服务订单。"
           : failed ? "已确认本次预约未成功，所选时段未能保留。服务订单仍在，您可以重新选择门店和时间。"
-            : "暂时无法查明本次预约是否成功，请勿重复提交。结果确认前不展示到店二维码。";
+            : "暂时无法查明本次预约是否成功，请勿重复提交。结果确认前不能扫码签到。";
         document.querySelector("#booking-result-summary").textContent = `${params.get("name") || "自行车标准保养套餐"} · ${store} · ${appointment}${created ? "" : "（本次提交信息，非成功凭证）"}`;
         if (!resultDialog.open) resultDialog.showModal();
       };
-      document.querySelector("#cancel-appointment-summary").textContent = `${store} · ${appointment}`;
+      const cancelAppointmentSummary = document.querySelector("#cancel-appointment-summary");
+      if (cancelAppointmentSummary) cancelAppointmentSummary.textContent = `${store} · ${appointment}`;
       let copyToastTimer;
+      if (file === "10-service-order-detail.html") {
+        const scanDemo = document.querySelector("#scan-demo");
+        root.querySelector("#order-checkin-action").addEventListener("click", () => {
+          if (!scanDemo.open) scanDemo.showModal();
+        });
+        document.querySelector("#scan-demo-close").addEventListener("click", () => scanDemo.close());
+        document.querySelector("#scan-demo-complete").addEventListener("click", () => {
+          scanDemo.close();
+          state = "queued";
+          renderOrderState();
+        });
+      }
       setText("#order-number", params.get("order") || "SO-2601024");
       setText("#order-created-at", params.get("orderTime") || "2026-10-24 10:30");
       root.querySelector("#order-number-copy").addEventListener("click", async () => {
@@ -618,10 +535,15 @@
         if (state === "booking-unknown") {
           event.preventDefault();
           showBookingResult("unknown");
+          return;
+        }
+        if (primaryAction.dataset.destination) {
+          if (primaryAction.dataset.external === "true") window.open(primaryAction.dataset.destination, "_blank", "noopener,noreferrer");
+          else location.href = primaryAction.dataset.destination;
         }
       });
-      document.querySelector("[data-cancel-order]").addEventListener("click", () => {
-        document.querySelector("#cancel-order-dialog").close();
+      document.querySelector("[data-cancel-order]")?.addEventListener("click", () => {
+        document.querySelector("#cancel-order-dialog")?.close();
         state = "cancelled";
         renderOrderState();
       });
@@ -629,7 +551,7 @@
         const current = orderStates[state];
         const statusSymbol = root.querySelector(".order-status-symbol");
         statusSymbol.dataset.state = state;
-        statusSymbol.querySelector("img").src = new URL(statusIcons[state], statusIconBase).href;
+        statusSymbol.querySelector("vitamin-icon").setAttribute("name", statusIcons[state]);
         setText("#order-status-tag", current.tag);
         setText("#order-status-heading", current.heading);
         setText("#order-transaction-status", current.payment);
@@ -668,8 +590,8 @@
         if (hasPrimaryAction) {
           const action = isCurrentOrderDetail && state === "completed" ? "查看更多服务" : current.action;
           const href = isCurrentOrderDetail && state === "completed" ? "01-service-entry.html?scenario=all" : current.href;
-          setText("#order-primary-action", action);
-          primaryAction.href = current.outline ? new URL(href, location.href).href : withContext(href).href;
+          primaryAction.setAttribute("label", action);
+          primaryAction.dataset.destination = current.outline ? new URL(href, location.href).href : withContext(href).href;
           primaryAction.classList.toggle("brand-outline", Boolean(current.outline));
           primaryAction.toggleAttribute("data-fresh-start", Boolean(current.outline));
         }
@@ -705,7 +627,8 @@
         } else {
           fulfillment.before(bookingSummary);
         }
-        root.querySelector("#appointment-qr").hidden = state !== "booked";
+        const checkinSection = root.querySelector(isCurrentOrderDetail ? "#appointment-checkin" : "#appointment-qr");
+        checkinSection.hidden = state !== "booked";
         const cancelFeedback = root.querySelector("#cancel-feedback");
         const statusMessage = root.querySelector("#order-status-message");
         const inlinePaymentFeedback = isCurrentOrderDetail && state === "payment-unknown";
@@ -716,7 +639,8 @@
         cancelFeedback.hidden = !hasCancelFeedback;
         cancelFeedback.textContent = hasCancelFeedback ? current.feedback : "";
         root.querySelector("#cancel-appointment-action").hidden = state !== "booked";
-        document.querySelector("#store-contact-name").textContent = store;
+        const storeContactName = document.querySelector("#store-contact-name");
+        if (storeContactName) storeContactName.textContent = store;
         const navigationUrl = new URL("https://apis.map.qq.com/uri/v1/search");
         navigationUrl.searchParams.set("keyword", `${store} ${storeLocation.address}`);
         navigationUrl.searchParams.set("region", cities[city].replace("门店", ""));
@@ -731,12 +655,10 @@
         storeNavigationLink.setAttribute("aria-label", `导航到${store}`);
         if (isCurrentOrderDetail && state === "booked") {
           current.navigationHref = navigationUrl.href;
-          primaryAction.href = current.navigationHref;
-          primaryAction.target = "_blank";
-          primaryAction.rel = "noopener noreferrer";
+          primaryAction.dataset.destination = current.navigationHref;
+          primaryAction.dataset.external = "true";
         } else {
-          primaryAction.removeAttribute("target");
-          primaryAction.removeAttribute("rel");
+          delete primaryAction.dataset.external;
         }
         root.querySelector("#order-timeline").closest(".page-section").hidden = unpaid || current.progress < 0;
         root.querySelectorAll("#order-timeline .page-timeline-item").forEach((item, index) => {
@@ -758,9 +680,10 @@
         if (state === "active" || state === "completed") next.searchParams.set("serviceState", state);
         else next.searchParams.delete("serviceState");
         history.replaceState(null, "", next);
+        window.ServiceJourneyMap.updatePanelCurrent();
         if (hasPrimaryAction) {
           const href = isCurrentOrderDetail && state === "completed" ? "01-service-entry.html?scenario=all" : current.href;
-          primaryAction.href = current.navigationHref || (current.outline || href.startsWith("#") ? href : withContext(href).href);
+          primaryAction.dataset.destination = current.navigationHref || (current.outline || href.startsWith("#") ? href : withContext(href).href);
         }
       };
       document.querySelectorAll("[data-order-state]").forEach(button => {

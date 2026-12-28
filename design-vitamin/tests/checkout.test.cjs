@@ -13,7 +13,7 @@ function setup(query = '') {
 	const elements = new Map();
 	function element(key) {
 		if (!elements.has(key)) elements.set(key, {
-			textContent: '', hidden: false, value: '', checked: false, href: '', attrs: {}, events: {},
+			textContent: '', hidden: false, value: '', checked: false, dataset: {}, attrs: {}, events: {},
 			querySelector(selector) { return element(`${key} ${selector}`); },
 			setAttribute(name, value) { this.attrs[name] = value; },
 			replaceChildren(...children) { this.children = children; },
@@ -55,12 +55,14 @@ function setup(query = '') {
 
 async function main() {
 	const later = setup('?bookingMode=later&payment=points&price=123.45');
+	assert.equal(later.element('#wechat-amount').textContent, '¥123.45');
+	assert.equal(later.element('#points-amount').textContent, '12,345');
 	assert.equal(later.element('#service-fee').children[0].attrs.price, '123.45');
 	assert.equal(later.element('#fee-total').children[0].attrs.price, '123.45');
 	assert.equal(later.element('#item-price').children[0].tagName, 'vitamin-price');
 	assert.equal(later.element('#footer-total').textContent, '12,345 燃值');
-	assert.equal(later.element('#payment-action').textContent, '确认燃值抵扣');
-	assert.equal(new URL(later.element('#payment-action').href).searchParams.get('payment'), 'points');
+	assert.equal(later.element('#payment-action').attrs.label, '确认燃值抵扣');
+	assert.equal(new URL(later.element('#payment-action').dataset.destination).searchParams.get('payment'), 'points');
 	assert.equal(later.element('#open-booking-sheet').hidden, true);
 
 	const now = setup('?bookingMode=now');
@@ -78,7 +80,7 @@ async function main() {
 	now.setPickerResult({city:'shanghai', store:'测试门店', date:'2026-11-04', time:'10:30'});
 	await now.element('#open-booking-sheet').events.click();
 	assert.equal(now.element('#booking-selection').textContent, '测试门店 · 2026-11-04 10:30');
-	const target = new URL(now.element('#payment-action').href);
+	const target = new URL(now.element('#payment-action').dataset.destination);
 	assert.equal(target.searchParams.get('bookingResult'), 'created');
 	assert.equal(target.searchParams.get('time'), '10:30');
 	assert.equal(now.element('#payment-action').attrs['aria-disabled'], 'false');
@@ -86,10 +88,10 @@ async function main() {
 	const preselected = setup('?city=shanghai&store=测试门店&storeId=sh-yangpu&date=2026-11-05&time=14%3A00');
 	assert.equal(preselected.modes.find(input => input.value === 'now').checked, true);
 	assert.equal(preselected.element('#booking-selection').textContent, '测试门店 · 2026-11-05 14:00');
-	assert.equal(new URL(preselected.element('#payment-action').href).searchParams.get('storeId'), 'sh-yangpu');
+	assert.equal(new URL(preselected.element('#payment-action').dataset.destination).searchParams.get('storeId'), 'sh-yangpu');
 	const explicitLater = setup('?bookingMode=later&store=测试门店&date=2026-11-05&time=14%3A00');
 	assert.equal(explicitLater.modes.find(input => input.value === 'later').checked, true);
-	assert.equal(new URL(explicitLater.element('#payment-action').href).searchParams.has('time'), false);
+	assert.equal(new URL(explicitLater.element('#payment-action').dataset.destination).searchParams.has('time'), false);
 	assert.ok(html.indexOf('class="booking-options"') < html.indexOf('class="service"'));
 	assert.ok(html.indexOf('class="service"') < html.indexOf('class="section booking-section"'));
 	assert.ok(html.indexOf('class="section booking-section"') < html.indexOf('class="related-products"'));
@@ -100,7 +102,7 @@ async function main() {
 	later.payments[0].events.change();
 	assert.equal(later.element('#footer-total').children[0].attrs.price, '123.45');
 	assert.equal(later.element('#footer-total').children[0].attrs.fixed, '2');
-	assert.equal(later.element('#payment-action').textContent, '确认支付');
+	assert.equal(later.element('#payment-action').attrs.label, '确认支付');
 	console.log('Checkout: pricing, payment, validation and booking state assertions passed.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

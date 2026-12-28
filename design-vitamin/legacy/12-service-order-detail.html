@@ -6,10 +6,12 @@
   <meta name="description" content="Service as Offer：统一订单详情，展示预约时间、门店与到店二维码">
   <title>订单详情 · Service as Offer</title>
   <link rel="stylesheet" href="../10-service-order-detail.css?v=20261104-one-css">
+  <link rel="stylesheet" href="../vitamin/components/icon.css">
+  <script src="../vitamin/components/icon.js" defer></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script src="../figma-capture-toolbar.js" defer></script>
   <script src="../booking-fixtures.js?v=20261103-picker" defer></script>
-  <script src="../service-journey.js?v=20261104-one-css-popup" defer></script>
+  <script src="../service-journey.js?v=20261222-location-icon" defer></script>
 </head>
 <body class="order-detail">
   <main class="page-presentation">
@@ -23,10 +25,7 @@
           <h1 class="page-heading" id="order-status-heading">已支付，待预约</h1>
           <p class="order-status-message" id="order-status-message" role="status" aria-live="polite" hidden></p>
           <span class="order-status-symbol" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="16" rx="2"/>
-              <path d="M7 3v4m10-4v4M3 11h18m-9 3v4m-2-2h4"/>
-            </svg>
+            <vitamin-icon name="pending" size="size24"></vitamin-icon>
           </span>
           <p class="page-lede" id="booking-cancelled-note" hidden></p>
         </header>
@@ -156,7 +155,7 @@
       <p class="page-annotation-kicker">UX SPEC 10 · REQ-012</p>
       <h1>订单详情</h1>
       <p>以门店服务凭证为视觉主线：顶部浅品牌色将当前状态、排队号与等待时间连成一个重点区域。白色内容区之间以浅灰分区，不增加卡片描边；金额使用深色强调，避免与当前进度争夺注意。排队中不显示底部操作按钮，其他状态按流程展示下一步操作。</p>
-      <p>顶部状态图标随订单状态切换，统一使用付款、日历、时钟、进度和确认等通用线性符号，不使用特定装备元素，适用于不同服务品类。</p>
+      <p>顶部状态图标随订单状态切换，使用 Vitamin Icon 的付款、等待、时钟、进度和确认等通用图标，不使用特定装备元素，适用于不同服务品类。</p>
       <p>预约成功直接进入此订单。门店与时间统一归入预约信息：待到店、排队中置于服务项目上方，已完成置于服务项目下方，已取消置于服务履约下方。预约时间优先以单行展示，窄屏可换行，门店信息随后；导航与消息图标并排放置在营业时间右侧，分别打开地图与联系门店弹窗。待到店时居中展示放大的预约码，签到提示置于二维码下方；内容区统一收紧标题间距与字段行高，保留操作入口的点击区域。到店后由工作人员扫码签到，再显示排队号与预计等待时间。二维码与排队数据均为原型示例。</p>
       <section class="arrival-flow" aria-labelledby="arrival-flow-title">
         <h2 id="arrival-flow-title">预约到店流程</h2>

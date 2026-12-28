@@ -13,17 +13,27 @@
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script src="figma-capture-toolbar.js" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
+  <link rel="stylesheet" href="vitamin/components/result.css">
   <link rel="stylesheet" href="body-typography.css">
+  <script src="vitamin/components/button.js" defer></script>
+  <script src="vitamin/components/result.js" defer></script>
 </head>
 <body>
   <main class="page-presentation">
     <article class="page-artboard">
       <div class="page-body">
+        <vitamin-result status="success" text="预约结果已回到服务订单"></vitamin-result>
         <h1 class="page-heading">正在查看订单预约结果</h1>
         <p>预约时间属于服务订单。正在回到同一订单，查询结果以弹窗反馈。</p>
-        <a class="page-button" href="10-service-order-detail.html?booking=unknown&amp;bookingResult=unknown">查看订单</a>
+        <vitamin-button id="appointment-result-order" type="button" variant="primary" size="l" shape="squared" label="查看订单"></vitamin-button>
       </div>
     </article>
   </main>
+  <script>
+    document.getElementById("appointment-result-order")?.addEventListener("click", () => {
+      location.href = "10-service-order-detail.html?booking=unknown&bookingResult=unknown";
+    });
+  </script>
 </body>
 </html>

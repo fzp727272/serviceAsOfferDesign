@@ -10,7 +10,16 @@
     location.replace(destination);
   </script>
   <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
   <link rel="stylesheet" href="body-typography.css">
+  <script src="vitamin/components/button.js" defer></script>
 </head>
-<body><a href="equipment-library.html?mode=select">进入我的装备与权益</a></body>
+<body>
+  <vitamin-button id="all-benefits-entry" type="button" variant="primary" size="l" shape="squared" label="进入我的装备与权益"></vitamin-button>
+  <script>
+    document.getElementById("all-benefits-entry")?.addEventListener("click", () => {
+      location.href = "equipment-library.html?mode=select";
+    });
+  </script>
+</body>
 </html>

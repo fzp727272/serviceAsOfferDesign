@@ -1,4 +1,67 @@
 /* Shared descriptions and branches for the index-derived journey navigation. */
+.journey-panel .journey-navigation {
+  margin: var(--vitamin-padding-m) 0;
+  border-top: 1px solid var(--vitamin-border-quiet);
+}
+.journey-panel .journey-navigation-title {
+  margin: var(--vitamin-padding-m) 0 var(--vitamin-padding-xs);
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-body-medium-bold);
+}
+.journey-panel .journey-group {
+  padding: var(--vitamin-padding-s) 0;
+  border-top: 1px solid var(--vitamin-border-light);
+}
+.journey-panel .journey-group h4,
+.journey-panel .journey-group summary {
+  margin: 0 0 var(--vitamin-padding-xs);
+  color: var(--vitamin-content-quiet);
+  font: var(--vitamin-type-cn-auxiliary-medium-bold);
+}
+.journey-panel .journey-group summary {
+  min-height: 32px;
+  cursor: pointer;
+}
+.journey-panel .journey-steps {
+  margin: 0 0 0 7px;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--vitamin-border-quiet);
+  list-style: none;
+}
+.journey-panel .journey-steps li { position: relative; margin: 0; }
+.journey-panel .journey-steps li::before {
+  position: absolute;
+  top: 17px;
+  left: -23px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--vitamin-border-quiet);
+  border-radius: 50%;
+  background: var(--vitamin-background-main);
+  content: "";
+}
+.journey-panel .journey-steps li:has(> a[aria-current="page"])::before {
+  border-color: var(--vitamin-border-brand);
+  background: var(--vitamin-container-brand);
+}
+.journey-panel .journey-steps li > a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: var(--vitamin-padding-xs) var(--vitamin-padding-s);
+  color: var(--vitamin-content-neutral);
+  font: var(--vitamin-type-cn-body-small-regular);
+  text-decoration: none;
+}
+.journey-panel .journey-steps li > a[aria-current="page"] {
+  background: var(--vitamin-container-commercial-neutral-light);
+  color: var(--vitamin-content-brand);
+  font-weight: 700;
+}
+.journey-panel .journey-steps li > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.journey-panel .journey-steps li > a:focus-visible,
+.journey-panel .journey-group summary:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: 2px; }
+
 .journey-panel .journey-step-description {
   margin: 0 12px 12px;
   color: #616161;

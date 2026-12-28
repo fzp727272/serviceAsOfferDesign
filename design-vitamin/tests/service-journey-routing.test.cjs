@@ -16,9 +16,11 @@ function setup(page, query = '', selection = null, rows = []) {
     if (!elements.has(key)) {
       const node = {
         dataset: {}, hidden: false, href: '', textContent: '', innerHTML: '',
+        attributes: {},
         classList: {add() {}, toggle() {}},
-        setAttribute() {}, toggleAttribute() {}, removeAttribute() {},
-        addEventListener() {}, append() {}, prepend() {}, after() {}, before() {}, replaceChildren() {},
+        setAttribute(name, value) { this.attributes[name] = value; }, toggleAttribute() {}, removeAttribute() {},
+        addEventListener(type, callback) { this.listeners ||= {}; this.listeners[type] = callback; },
+        append() {}, prepend() {}, after() {}, before() {}, replaceChildren() {},
         insertAdjacentElement() {}, closest() { return this; },
         querySelector(selector) { return element(`${key} ${selector}`); },
         querySelectorAll(selector) { return selector === '.page-row, .rows > .row' ? rows : []; },
@@ -59,9 +61,9 @@ function setup(page, query = '', selection = null, rows = []) {
   vm.runInNewContext(priceSource, context);
   vm.runInNewContext(source, context);
   return {
-    opened, navigations, location,
-    click(href) {
-      const link = {href: new URL(href, location.href).href};
+    opened, navigations, location, element, window,
+    click(href, inJourney = false) {
+      const link = {href: new URL(href, location.href).href, closest(selector) { return inJourney && selector === '.journey-navigation' ? {} : null; }};
       let prevented = false;
       let stopped = false;
       const event = {target: {closest() { return link; }}, preventDefault() { prevented = true; }, stopImmediatePropagation() { stopped = true; }};
@@ -77,6 +79,35 @@ function setup(page, query = '', selection = null, rows = []) {
 async function flush() { await new Promise(resolve => setImmediate(resolve)); }
 
 async function main() {
+  const sidebar = setup('10-service-order-detail.html', '?demoState=booked&booking=created');
+  const sidebarClick = sidebar.click('10-service-order-detail.html?selectBooking=1', true);
+  assert.equal(sidebarClick.prevented, false, 'journey links navigate to their own example state');
+  assert.equal(sidebar.opened.length, 0, 'journey links do not open a picker using the current order state');
+  for (const [state, icon] of Object.entries({
+    unpaid: 'payment', pending: 'pending', booked: 'map-pin', queued: 'time',
+    'booking-cancelled': 'cancel', 'booking-expired': 'overdue', active: 'refresh',
+    completed: 'completed', cancelled: 'cancel', 'payment-unknown': 'attention', 'booking-unknown': 'attention',
+    invalid: 'pending',
+  })) {
+    const app = setup('10-service-order-detail.html', `?demoState=${state}`);
+    assert.equal(app.element('.artboard, .page-artboard, .device, .phone .order-status-symbol vitamin-icon').attributes.name, icon, `${state}: status icon`);
+  }
+  const root = '.artboard, .page-artboard, .device, .phone';
+  for (const state of ['booked', 'pending', 'queued', 'booking-unknown']) {
+    const app = setup('10-service-order-detail.html', `?demoState=${state}`);
+    assert.equal(app.element(`${root} #appointment-checkin`).hidden, state !== 'booked', `${state}: check-in visibility`);
+  }
+  const checkin = setup('10-service-order-detail.html', '?demoState=booked');
+  const checkinButton = checkin.element(`${root} #order-checkin-action`);
+  checkinButton.listeners.click();
+  assert.equal(checkin.element('#scan-demo').open, true);
+  checkin.element('#scan-demo-close').listeners.click();
+  assert.equal(checkin.element('#scan-demo').open, false);
+  assert.equal(new URL(checkin.location.href).searchParams.get('demoState'), 'booked');
+  checkinButton.listeners.click();
+  checkin.element('#scan-demo-complete').listeners.click();
+  assert.equal(checkin.element('#scan-demo').open, false);
+  assert.equal(new URL(checkin.location.href).searchParams.get('demoState'), 'queued');
   for (const payment of ['wechat', 'points']) {
     const amount = {id: 'payment-amount', textContent: 'already rendered'};
     const row = {querySelector(selector) { return selector === 'span' ? {textContent: '实付金额'} : amount; }};

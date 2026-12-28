@@ -3,7 +3,7 @@
   const groups = [
     {
       id: "discovery", title: "发现与购买", main: true, pages: [
-        { id: "home", page: "01-service-entry.html", href: "01-service-entry.html?scenario=all", title: "服务首页", description: "先看进行中服务与装备权益，再浏览服务目录。" },
+        { id: "home", page: "01-service-entry.html", href: "01-service-entry.html?scenario=all", title: "服务首页", description: "查看当前订单，浏览自行车和雪板养护服务。" },
         {
           id: "service-detail", page: "02-service-detail.html", href: "02-service-detail.html?category=bike", title: "服务详情", description: "确认服务内容、关联商品与价格。",
           branches: [{
@@ -44,6 +44,7 @@
         { id: "repair-ai", page: "04-repair-request2.html", href: "04-repair-request2.html", title: "AI 维修咨询", description: "描述装备问题并查看模拟分析和相关服务建议。" },
         { id: "repair-form", page: "04-repair-request.html", href: "04-repair-request.html", title: "描述维修需求", description: "无法判断项目时先描述问题，不直接生成诊断或报价。" },
         { id: "orders", page: "my-orders.html", href: "my-orders.html", title: "我的订单", description: "按状态筛选，从对应订单继续付款、预约或查看记录。" },
+        { id: "unpaid-order", page: "10-service-order-detail.html", href: "10-service-order-detail.html?paymentState=unpaid", title: "待付款服务单", description: "查看待付款服务单并继续支付。" },
         { id: "messages", page: "13-message-landing.html", href: "13-message-landing.html", title: "服务消息", description: "消息进入关联服务单，不跳转泛订单列表。" },
       ],
     },
@@ -196,7 +197,120 @@
     container.replaceChildren(heading, ...paths);
   }
 
-  window.ServiceJourneyMap = { groups, repairVersions, renderMain, entryPaths, renderEntryPaths };
+  function panelCurrent() {
+    const file = location.pathname.split("/").pop();
+    const params = new URLSearchParams(location.search);
+    const nodes = groups.flatMap(group => group.pages);
+    const state = params.get("demoState");
+    const currentId = file === "10-service-order-detail.html"
+      ? params.get("selectBooking") === "1" ? "select-booking"
+        : state === "completed" || (!state && params.get("serviceState") === "completed") ? "completed"
+        : state === "queued" || (!state && params.get("checkin") === "done") ? "queued"
+        : state === "unpaid" || (!state && params.get("paymentState") === "unpaid") ? "unpaid-order"
+        : state === "booked" || (!state && params.get("booking") === "created") ? "booking-created" : null
+      : nodes.find(item => item.page === file)?.id;
+    return { currentId, current: nodes.find(item => item.id === currentId) };
+  }
+
+  function updatePanelCurrent() {
+    const { currentId, current } = panelCurrent();
+    document.querySelectorAll(".journey-navigation [data-journey-id]").forEach(link => {
+      if (link.dataset.journeyId === currentId) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+      if (link.dataset.journeyId === currentId && link.closest("details")) link.closest("details").open = true;
+    });
+    const title = document.querySelector(".journey-panel [data-journey-current-title]");
+    const description = document.querySelector(".journey-panel [data-journey-current-description]");
+    if (title) title.textContent = current?.title || "服务单详情";
+    if (description) description.textContent = current?.description || "查看当前服务单状态与后续操作。";
+  }
+
+  function renderPanel() {
+    const file = location.pathname.split("/").pop();
+    const { currentId, current } = panelCurrent();
+    const homePanel = file === "01-service-entry.html" ? document.querySelector("aside.journey-panel") : null;
+    const oldPanel = document.querySelector("aside.annotation, aside.page-annotation, aside.design-panel, aside.scenario-panel");
+    const panel = homePanel || document.createElement("aside");
+    panel.className = "journey-panel";
+    panel.setAttribute("aria-label", "服务流程与页面说明");
+
+    if (!homePanel) {
+      const home = document.createElement("a");
+      home.className = "journey-home";
+      home.href = "index.html";
+      home.textContent = "完整流程";
+      const title = document.createElement("h2");
+      title.setAttribute("data-journey-current-title", "");
+      title.textContent = current?.title || "服务单详情";
+      const description = document.createElement("p");
+      description.setAttribute("data-journey-current-description", "");
+      description.textContent = current?.description || "查看当前服务单状态与后续操作。";
+      panel.append(home, title, description);
+    }
+
+    const nav = document.createElement("nav");
+    nav.className = "journey-navigation";
+    nav.setAttribute("aria-label", "服务流程导航");
+    const navTitle = document.createElement("h3");
+    navTitle.className = "journey-navigation-title";
+    navTitle.textContent = "使用链路";
+    nav.append(navTitle);
+    groups.forEach(group => {
+      const section = document.createElement(group.main ? "section" : "details");
+      section.className = "journey-group";
+      if (!group.main && group.pages.some(page => page.id === currentId)) section.open = true;
+      const heading = document.createElement(group.main ? "h4" : "summary");
+      heading.textContent = group.title;
+      const list = document.createElement("ol");
+      list.className = "journey-steps";
+      group.pages.filter(page => page.id !== "orders").forEach(page => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.dataset.journeyId = page.id;
+        link.href = page.href;
+        link.textContent = page.title;
+        if (page.id === currentId) link.setAttribute("aria-current", "page");
+        item.append(link);
+        list.append(item);
+      });
+      section.append(heading, list);
+      nav.append(section);
+    });
+
+    if (homePanel) {
+      homePanel.querySelector(".flow-nav")?.remove();
+      const notes = homePanel.querySelector(".design-notes");
+      if (notes && location.hash !== "#home-design-notes") notes.open = false;
+      homePanel.querySelector("#home-design-notes-link").before(nav);
+    } else {
+      if (oldPanel) {
+        const details = document.createElement("details");
+        details.className = "journey-details";
+        const summary = document.createElement("summary");
+        summary.textContent = ["05-payment-result.html", "06-appointment-result.html", "08-appointment-result.html"].includes(file)
+          ? "状态切换" : "设计说明与演示状态";
+        const content = document.createElement("div");
+        while (oldPanel.firstChild) content.append(oldPanel.firstChild);
+        details.append(summary, content);
+        oldPanel.replaceWith(panel);
+        panel.append(nav, details);
+      } else {
+        document.querySelector(".presentation, .page-presentation, .preview, .stage")?.append(panel);
+        panel.append(nav);
+      }
+      const tools = document.createElement("div");
+      tools.className = "journey-tools";
+      [["../design/service-as-offer-ux-spec.html#journey", "需求与流程说明"], ["../design/design-guide/design.md", "Vitamin C 规范"]].forEach(([href, label]) => {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label;
+        tools.append(link);
+      });
+      panel.append(tools);
+    }
+  }
+
+  window.ServiceJourneyMap = { groups, repairVersions, renderMain, entryPaths, renderEntryPaths, renderPanel, updatePanelCurrent };
   const board = document.querySelector("[data-journey-board]");
   if (board) renderMain(board);
   const entries = document.querySelector("[data-entry-paths]");

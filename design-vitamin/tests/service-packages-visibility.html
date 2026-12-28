@@ -27,8 +27,7 @@ async function run() {
       return bounds.left < rect.right && bounds.right > rect.right;
     });
     assert(cards.length === 4 && partial, `${width}px: 应露出下一张套餐卡`);
-    const hint = doc.querySelector(".service-options-hint");
-    assert(hint && !hint.hidden, `${width}px: 应显示横滑提示`);
+    assert(!doc.querySelector(".service-options-hint"), `${width}px: 不应显示横滑提示`);
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, `${width}px: 页面不应横向溢出`);
     cards[0].click();
     rail = doc.querySelector(".service-options--cards");
@@ -40,21 +39,22 @@ async function run() {
     assert(doc.querySelectorAll(".service-option")[3].getAttribute("aria-pressed") === "true", `${width}px: 第四项应被选中`);
     assert(doc.querySelector("#purchase-service").textContent.includes("标准保养"), `${width}px: 购买摘要应更新`);
     assert(doc.querySelector("#purchase-price vitamin-price").getAttribute("price") === "199.9", `${width}px: 购买价格应更新`);
-    assert(doc.querySelector(".service-content-summary").textContent.includes("基础清洁"), `${width}px: 套餐内容应更新`);
+    assert(doc.querySelector(".offer-facts").textContent.includes("花鼓"), `${width}px: 套餐内容应更新`);
+    assert(doc.querySelector(".service-cover img").getAttribute("src") === "assets/basic.webp", `${width}px: 套餐图片应同步更新`);
     assert(doc.querySelector(".service-options--cards").scrollLeft === left, `${width}px: 选择后应保留横向位置`);
-    assert(!doc.querySelector(".service-options-hint").hidden, `${width}px: 重绘后应保留横滑提示`);
+    assert(!doc.querySelector(".service-options-hint"), `${width}px: 重绘后不应显示横滑提示`);
   }
   for (const query of ["?category=bike&group=bike-inspection", "?category=ski&group=ski-waxing", "?category=bike&group=bike-maintenance"]) {
     const doc = await load(query);
     const rail = doc.querySelector(".service-options--cards");
     assert(!rail || rail.scrollWidth <= rail.clientWidth, `${query}: 不应溢出`);
-    assert(!doc.querySelector(".service-options-hint") || doc.querySelector(".service-options-hint").hidden, `${query}: 不应显示横滑提示`);
+    assert(!doc.querySelector(".service-options-hint"), `${query}: 不应显示横滑提示`);
   }
   const doc = await load("?category=bike&group=bike-maintenance", 280);
-  assert(!doc.querySelector(".service-options-hint").hidden, "窄屏三项溢出时应显示提示");
+  assert(!doc.querySelector(".service-options-hint"), "窄屏时不应显示提示");
   frame.style.width = "375px";
   await paint();
-  assert(doc.querySelector(".service-options-hint").hidden, "调整宽度后不再溢出时应隐藏提示");
+  assert(!doc.querySelector(".service-options-hint"), "调整宽度后不应显示提示");
   result.textContent = "PASS";
 }
 run().catch(error => { result.textContent = `FAIL: ${error.message}`; console.error(error); });

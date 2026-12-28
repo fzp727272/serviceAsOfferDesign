@@ -14,8 +14,8 @@ const params = new URLSearchParams(location.search);
     const serviceImages = {bike:'checkout-service.png', badminton:'order-badminton.png', ski:'device-wedze.png'};
     document.querySelector('#service-image').src = `assets/figma/${serviceImages[params.get('category')] || serviceImages.bike}`;
     document.querySelector('#checkout-equipment').textContent = params.get('equipment') || `可用于${category}，到店时确认具体型号`;
-    document.querySelector('#wechat-amount').textContent = `支付 ${formattedPrice}`;
-    document.querySelector('#points-amount').textContent = `需扣除 ${points} 燃值`;
+    document.querySelector('#wechat-amount').textContent = formattedPrice;
+    document.querySelector('#points-amount').textContent = points;
     const trigger = document.querySelector('#open-booking-sheet');
     const toast = document.querySelector('#checkout-toast');
     let toastTimer;
@@ -29,7 +29,7 @@ const params = new URLSearchParams(location.search);
     let selection = {city: params.get('city') || 'shanghai', storeId: params.get('storeId') || '', store: params.get('store') || '', date: params.get('date') || '', time: params.get('time') || ''};
     if (!params.get('store') || !params.get('date')) selection.time = '';
     const renderPayment = () => {
-      const usePoints = document.querySelector('input[name="payment"]:checked').value === 'points';
+      const usePoints = document.querySelector('input[name="payment"]:checked')?.value === 'points';
       mode = modeInputs.find(input => input.checked)?.value || 'later';
       trigger.hidden = mode !== 'now';
       toast.hidden = true;
@@ -41,7 +41,8 @@ const params = new URLSearchParams(location.search);
       document.querySelector('#footer-label').textContent = usePoints ? '需扣燃值' : '应付金额';
       window.PrototypePrice.render(document.querySelector('#footer-total'), usePoints ? `${points} 燃值` : price, {color: 'primary'});
       const action = document.querySelector('#payment-action');
-      action.textContent = mode === 'now' ? (usePoints ? '确认抵扣并提交预约' : '确认支付并提交预约') : (usePoints ? '确认燃值抵扣' : '确认支付');
+      const label = mode === 'now' ? (usePoints ? '确认抵扣并提交预约' : '确认支付并提交预约') : (usePoints ? '确认燃值抵扣' : '确认支付');
+      action.setAttribute('label', label);
       const next = new URL('05-payment-result.html', location.href);
       next.search = params.toString();
       Object.entries({name, price:price.toFixed(2), order:params.get('order') || 'SO-2601024', payment:usePoints ? 'points' : 'wechat', paymentState:'paid', bookingMode:mode}).forEach(([key,value]) => next.searchParams.set(key,value));
@@ -54,7 +55,7 @@ const params = new URLSearchParams(location.search);
         next.searchParams.set('booking','none');
       }
       ['demoState','serviceState','checkin','result','reschedule','oldDate','oldTime','oldCity','oldStore','selectBooking'].forEach(key => next.searchParams.delete(key));
-      action.href = next.href;
+      action.dataset.destination = next.href;
       action.setAttribute('aria-disabled','false');
     };
     let pickerReady;
@@ -83,11 +84,19 @@ const params = new URLSearchParams(location.search);
         if (input.checked && input.value === 'now') chooseBooking();
       });
     });
-    document.querySelector(`input[name="payment"][value="${params.get('payment') === 'points' ? 'points' : 'wechat'}"]`).checked = true;
-    document.querySelectorAll('input[name="payment"]').forEach(input => input.addEventListener('change',renderPayment));
+    const paymentInputs = [...document.querySelectorAll('input[name="payment"]')];
+    paymentInputs.forEach(input => {
+      const match = input.value === (params.get('payment') === 'points' ? 'points' : 'wechat');
+      input.checked = match;
+      input.addEventListener('change', renderPayment);
+    });
     document.querySelector('#payment-action').addEventListener('click',event => {
-      if (mode !== 'now' || selection.time) return;
-      event.preventDefault();
-      showBookingToast();
+      if (mode === 'now' && !selection.time) {
+        event.preventDefault();
+        showBookingToast();
+        return;
+      }
+      const destination = event.currentTarget.dataset.destination;
+      if (destination) location.href = destination;
     });
     renderPayment();

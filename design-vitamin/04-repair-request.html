@@ -11,7 +11,15 @@
   <script src="journey-map.js?v=20261109" defer></script>
   <script src="service-journey.js?v=20261109-journey-map-popup" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
+  <link rel="stylesheet" href="vitamin/components/input.css">
+  <link rel="stylesheet" href="vitamin/components/textarea.css">
+  <link rel="stylesheet" href="vitamin/components/upload.css">
+  <link rel="stylesheet" href="vitamin/components/button.css">
   <script src="vitamin/components/nav-bar.js" defer></script>
+  <script src="vitamin/components/input.js" defer></script>
+  <script src="vitamin/components/textarea.js" defer></script>
+  <script src="vitamin/components/upload.js" defer></script>
+  <script src="vitamin/components/button.js" defer></script>
   <script src="components/prototype-nav.js?v=20261109-shared-nav" defer></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script src="figma-capture-toolbar.js" defer></script>
@@ -36,26 +44,26 @@
         <form data-repair-request>
           <div class="page-form-field">
             <label for="equipment-name">装备名称或型号（选填）</label>
-            <input id="equipment-name" name="equipment" autocomplete="off" placeholder="例如：山地自行车">
+            <vitamin-input id="equipment-name" name="equipment" input-id="equipment-name-input" label="装备名称或型号（选填）" placeholder="例如：山地自行车"></vitamin-input>
             <small>不需要先绑定装备，也可以直接描述问题。</small>
           </div>
           <div class="page-form-field">
             <label for="fault-description">问题描述</label>
-            <textarea id="fault-description" name="description" required placeholder="例如：骑行时后轮有异响，刹车感觉偏软"></textarea>
+            <vitamin-textarea id="fault-description" name="description" type="Independent" label="问题描述" required word-count maxlength="150" placeholder="例如：骑行时后轮有异响，刹车感觉偏软"></vitamin-textarea>
           </div>
           <div class="page-form-field">
             <span class="repair-image-label" id="repair-image-label">问题图片（选填）</span>
             <small id="repair-image-note">上传装备或故障部位照片，帮助门店提前了解情况；最多 5 张。</small>
             <div class="repair-upload">
-              <input class="repair-image-input" id="repair-images" name="images" type="file" accept="image/*" multiple aria-labelledby="repair-image-label" aria-describedby="repair-image-note repair-image-preview repair-image-feedback">
-              <div class="repair-image-preview" id="repair-image-preview" aria-live="polite"></div>
+              <vitamin-upload id="repair-images" name="images" interactive show-add multiple aria-label="问题图片"></vitamin-upload>
+              <div class="repair-image-preview" id="repair-image-preview" aria-live="polite" hidden></div>
               <p class="repair-image-feedback" id="repair-image-feedback" role="status" hidden></p>
             </div>
             <small>本原型仅作本地预览，不会上传。</small>
                <a class="page-inline-action" href="10-service-order-detail.html?selectBooking=1&amp;name=自行车维修&amp;category=bike&amp;context=repair">查看服务门店</a>
         
           </div>
-          <div class="page-section"><button class="page-button" type="submit">保存维修需求</button></div>
+          <div class="page-section"><vitamin-button id="repair-request-submit" type="button" variant="primary" size="l" shape="squared" width-fix-mode="widthFix" label="保存维修需求"></vitamin-button></div>
           <p id="request-feedback" class="page-status page-section" role="status" hidden>维修需求已在本页面保存。图片仅作本地预览，未上传；请到店由工作人员确认项目与报价。</p>
        </form>
       </div>
@@ -74,5 +82,26 @@
     </aside>
   </main>
   <script src="remaining-pages.js"></script>
+  <script>
+    document.getElementById("repair-request-submit")?.addEventListener("click", () => {
+      const description = document.querySelector("#fault-description textarea");
+      if (!description?.value.trim()) {
+        description?.focus();
+        description?.setCustomValidity("请描述问题");
+        description?.reportValidity();
+        return;
+      }
+      description.setCustomValidity("");
+      const message = document.getElementById("request-feedback");
+      if (message) message.hidden = false;
+    });
+    document.querySelector("#repair-images")?.addEventListener("change", (event) => {
+      const feedback = document.getElementById("repair-image-feedback");
+      if (!feedback) return;
+      const count = event.detail?.files?.length || 0;
+      feedback.textContent = count ? `已本地选择 ${count} 张图片，不会上传。` : "";
+      feedback.hidden = !count;
+    });
+  </script>
 </body>
 </html>

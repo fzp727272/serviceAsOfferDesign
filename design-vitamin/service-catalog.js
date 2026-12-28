@@ -21,8 +21,7 @@ const serviceCatalog = [
     options: [
       { id: "badminton-express", title: "2 小时快速穿线", cardTitle: "2 小时取拍", cardBlurb: "拍线不限渠道", blurb: "2小时快取，不限渠道", detail: "不区分球拍及球线的购买渠道", price: 60 },
       { id: "badminton-own", title: "48 小时取 · 自带球拍球线", cardTitle: "48 小时取拍", cardBlurb: "非迪卡侬拍和线", blurb: "非迪卡侬球拍与球线", detail: "非迪卡侬球拍 + 非迪卡侬球线", price: 40 },
-      { id: "badminton-mixed", title: "48 小时取 · 单项购于迪卡侬", cardTitle: "48 小时取拍", cardBlurb: "拍或线购于迪卡侬", blurb: "拍或线任一购于迪卡侬", detail: "球拍或球线购于迪卡侬，二者满足其一", price: 30 },
-      { id: "badminton-decathlon", title: "48 小时取 · 球拍球线均购于迪卡侬", cardTitle: "48 小时取拍", cardBlurb: "拍和线均购于迪卡侬", blurb: "球拍球线均购于迪卡侬", detail: "迪卡侬球拍 + 迪卡侬球线", price: 20 }
+      { id: "badminton-mixed", title: "48 小时取 · 单项购于迪卡侬", cardTitle: "48 小时取拍", cardBlurb: "拍或线购于迪卡侬", blurb: "拍或线任一购于迪卡侬", detail: "球拍或球线购于迪卡侬，二者满足其一", price: 30 }
     ]
   },
   {

@@ -23,6 +23,8 @@
 
   if (page === "order") {
     const card = document.querySelector(".status-card");
+    const successResult = document.querySelector("#payment-success-result");
+    const otherResult = document.querySelector("#payment-other-result");
     const mark = card.querySelector(".check");
     const title = card.querySelector(".status-title");
     const subtitle = card.querySelector(".status-sub");
@@ -89,16 +91,20 @@
 
     const render = () => {
       card.dataset.paymentState = state;
+      successResult.hidden = state !== "paid";
+      otherResult.hidden = state === "paid";
       setPressed(buttons, state, "paymentState");
       if (bookingOptions) bookingOptions.hidden = !(bookingMode === "now");
       if (bookingMode === "now" && bookingButtons.length) {
         setPressed(bookingButtons, bookingState, "bookingState");
       }
-      mark.classList.toggle("warning", state === "unpaid");
-      mark.classList.toggle("neutral", state === "unknown");
-      mark.innerHTML = state === "paid" ? '<img src="assets/figma/selection-check.svg" alt="">' : state === "unpaid" ? "×" : "?";
+      if (mark) {
+        mark.classList.toggle("warning", state === "unpaid");
+        mark.classList.toggle("neutral", state === "unknown");
+        mark.innerHTML = state === "paid" ? '<img src="assets/figma/selection-check.svg" alt="">' : state === "unpaid" ? "×" : "?";
+      }
       if (state === "paid") {
-        title.textContent = bookingMode === "now" ? "支付成功" : "支付成功";
+        if (title) title.textContent = bookingMode === "now" ? "支付成功" : "支付成功";
         subtitle.textContent = bookingMode === "now"
           ? (bookingState === "created"
             ? "支付与预约已确认，可按预约时间到店"
@@ -107,7 +113,7 @@
               : "支付已完成，预约结果待确认，请勿重复提交")
           : "支付已完成，服务单待预约，可稍后安排门店和时间";
       } else {
-        title.textContent = state === "unpaid" ? "支付失败" : "支付结果待确认";
+        if (title) title.textContent = state === "unpaid" ? "支付失败" : "支付结果待确认";
         subtitle.textContent = state === "unpaid" ? "未完成支付，请重新发起支付" : "请稍候，暂不要重复支付或预约";
       }
 
@@ -118,13 +124,14 @@
       if (bookingTimeLabel) bookingTimeLabel.textContent = formatTime();
       if (bookingResultLabel && bookingMode === "now") bookingResultLabel.textContent = bookingResultText[bookingState];
 
-      action.disabled = state === "unknown" || (bookingMode === "now" && state === "paid" && bookingState === "unknown");
+      const actionDisabled = state === "unknown" || (bookingMode === "now" && state === "paid" && bookingState === "unknown");
+      action.toggleAttribute("disabled", actionDisabled);
       loadingToast.hidden = state !== "unknown";
       card.setAttribute("aria-busy", String(state === "unknown"));
       if (state === "paid") {
-        action.textContent = bookingMode === "now"
+        action.setAttribute("label", bookingMode === "now"
           ? (bookingState === "created" ? "查看预约订单" : bookingState === "conflict" ? "去订单重新预约" : "预约确认中")
-          : "去预约";
+          : "去预约");
         feedback.textContent = bookingMode === "now"
           ? (bookingState === "created"
             ? "支付和预约已确认，可在订单中查看门店和到店时间。"
@@ -133,7 +140,7 @@
               : "预约状态未查明，暂不允许重复预约提交。")
           : "服务单已支付且待预约，点击“去预约”继续选择门店与时段。";
       } else {
-        action.textContent = state === "unpaid" ? "重新支付" : "结果确认中";
+        action.setAttribute("label", state === "unpaid" ? "重新支付" : "结果确认中");
         feedback.textContent = state === "unpaid"
           ? "点击“重新支付”返回结算页面。"
           : "支付结果待确认时，暂不允许继续预约或重复支付。";
@@ -158,7 +165,11 @@
         orderLink.searchParams.set("booking", bookingState === "created" ? "created" : bookingState === "unknown" ? "unknown" : "none");
         orderLink.searchParams.set("bookingResult", bookingState);
       }
-      document.querySelector("#result-order-link").href = orderLink.href;
+      const resultOrderLink = document.querySelector("#result-order-link");
+      if (resultOrderLink) {
+        resultOrderLink.dataset.destination = orderLink.href;
+        resultOrderLink.onclick = () => { location.href = orderLink.href; };
+      }
       if (state !== "unknown") stopPolling();
       else if (!pollTimer) {
         pollTimer = window.setInterval(() => {
