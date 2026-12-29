@@ -70,6 +70,7 @@
   document.addEventListener("click", event => {
     const link = event.target.closest("a[href]");
     if (!link) return;
+    if (link.closest(".journey-navigation")) return;
     const destination = new URL(link.href, location.href);
     const target = destination.pathname.split("/").pop();
     const legacyPicker = ["06-store-selection.html", "07-date-time-selection.html"].includes(target);
@@ -215,14 +216,6 @@
     location.replace(destination.href);
     return;
   }
-  const groups = window.ServiceJourneyMap.groups;
-  const nodes = groups.flatMap(group => group.pages);
-  const currentId = file === "10-service-order-detail.html"
-    ? params.get("selectBooking") === "1" ? "select-booking"
-      : params.get("demoState") === "queued" ? "queued"
-      : params.get("demoState") === "completed" ? "completed" : "booking-created"
-    : nodes.find(item => item.page === file)?.id;
-  const current = nodes.find(item => item.id === currentId);
   const contextKeys = ["category", "name", "description", "price", "context", "benefit", "equipment", "order", "sourceOrder", "entry", "city", "store", "date", "time", "booking", "serviceState", "checkin", "payment", "paymentState"];
   const withContext = (href) => {
     const url = new URL(href, location.href);
@@ -243,108 +236,14 @@
   };
   document.addEventListener("click", event => {
     const link = event.target.closest("a[href]");
-    if (!link || link.hasAttribute("download") || link.getAttribute("href").startsWith("#") || link.hasAttribute("data-fresh-start")) return;
+    if (!link || link.closest(".journey-navigation") || link.hasAttribute("download") || link.getAttribute("href").startsWith("#") || link.hasAttribute("data-fresh-start")) return;
     const url = new URL(link.href);
     if (url.origin === location.origin && url.pathname.includes("/prototype/") && url.pathname.endsWith(".html")) {
       link.href = withContext(link.href).href;
     }
   }, true);
 
-  const homePanel = file === "01-service-entry.html" ? document.querySelector("aside.journey-panel") : null;
-  const oldPanel = document.querySelector("aside.annotation, aside.page-annotation, aside.design-panel, aside.scenario-panel");
-  const panel = homePanel || document.createElement("aside");
-  panel.className = "journey-panel";
-  panel.setAttribute("aria-label", "完整服务流程与设计说明");
-  if (homePanel && current) {
-    const description = document.createElement("p");
-    description.className = "journey-current-description";
-    description.textContent = current.description;
-    homePanel.querySelector(".panel-intro")?.before(description);
-  } else {
-    const home = document.createElement("a");
-    home.className = "journey-home";
-    home.href = "index.html";
-    home.textContent = "完整流程";
-    panel.append(home);
-    const title = document.createElement("h2");
-    title.textContent = current?.title || "服务流程";
-    const description = document.createElement("p");
-    description.textContent = current?.description || "按顾客任务串联服务页面。";
-    panel.append(title, description);
-  }
-  const nav = document.createElement("nav");
-  if (homePanel) nav.className = "flow-nav";
-  nav.setAttribute("aria-label", "服务流程导航");
-  groups.forEach(group => {
-    const section = document.createElement("section");
-    section.className = homePanel ? "flow-group" : "journey-group";
-    const heading = document.createElement(homePanel ? "h2" : "h3");
-    heading.textContent = group.title;
-    const list = document.createElement("ol");
-    list.className = homePanel ? "flow-steps" : "journey-steps";
-    group.pages.forEach(page => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      const destination = withContext(page.href);
-      link.href = destination.href;
-      link.textContent = page.title;
-      if (page.id === currentId) link.setAttribute("aria-current", "page");
-      const note = document.createElement("p");
-      note.className = "journey-step-description";
-      note.textContent = page.description;
-      item.append(link, note);
-      (page.branches || []).forEach(branch => {
-        const branchContent = document.createElement("div");
-        branchContent.className = "journey-step-branch";
-        const branchTitle = document.createElement("strong");
-        branchTitle.textContent = branch.title;
-        branchContent.append(branchTitle);
-        (branch.options || branch.links || []).forEach(option => {
-          const branchLink = document.createElement("a");
-          branchLink.href = withContext(option.href).href;
-          branchLink.textContent = option.title;
-          branchContent.append(branchLink);
-        });
-        item.append(branchContent);
-      });
-      list.append(item);
-    });
-    section.append(heading, list);
-    nav.append(section);
-  });
-  if (homePanel) {
-    homePanel.querySelector(".flow-nav")?.replaceWith(nav);
-  } else if (oldPanel) {
-    const details = document.createElement("details");
-    details.className = "journey-details";
-    const summary = document.createElement("summary");
-    summary.textContent = ["05-payment-result.html", "06-appointment-result.html", "08-appointment-result.html"].includes(file)
-      ? "状态切换"
-      : "设计说明与演示状态";
-    const content = document.createElement("div");
-    while (oldPanel.firstChild) content.append(oldPanel.firstChild);
-    details.append(summary, content);
-    oldPanel.replaceWith(panel);
-    panel.append(details);
-  } else {
-    document.querySelector(".presentation, .page-presentation, .preview, .stage")?.append(panel);
-  }
-  if (!homePanel) panel.append(nav);
-  if (homePanel) return;
-  const tools = document.createElement("div");
-  tools.className = "journey-tools";
-  [["../design/service-as-offer-ux-spec.html#journey", "需求与流程说明"], ["../design/design-guide/design.md", "Vitamin C 规范"]].forEach(([href, label]) => {
-    const link = document.createElement("a");
-    link.href = href;
-    link.textContent = label;
-    tools.append(link);
-  });
-  panel.append(tools);
-  const demo = document.createElement("p");
-  demo.textContent = "交互原型：数据为示例，不发起真实支付、兑换、签到或退款。";
-  if (!["05-order-checkout.html", "05-payment-result.html", "06-appointment-result.html", "08-appointment-result.html"].includes(file)) {
-    panel.append(demo);
-  }
+  window.ServiceJourneyMap.renderPanel();
 
   const root = document.querySelector(".artboard, .page-artboard, .device, .phone");
   if (!root) return;
@@ -781,6 +680,7 @@
         if (state === "active" || state === "completed") next.searchParams.set("serviceState", state);
         else next.searchParams.delete("serviceState");
         history.replaceState(null, "", next);
+        window.ServiceJourneyMap.updatePanelCurrent();
         if (hasPrimaryAction) {
           const href = isCurrentOrderDetail && state === "completed" ? "01-service-entry.html?scenario=all" : current.href;
           primaryAction.dataset.destination = current.navigationHref || (current.outline || href.startsWith("#") ? href : withContext(href).href);

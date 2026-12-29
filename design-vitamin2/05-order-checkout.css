@@ -2161,6 +2161,9 @@ body[data-page="checkout"] prototype-nav {
   color: var(--vitamin-content-brand);
   font: var(--vitamin-type-en-num-large);
 }
+.payment-option .points-unit {
+  color: var(--vitamin-content-brand);
+}
 .payment-option input {
   margin-left: 0;
 }

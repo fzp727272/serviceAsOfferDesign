@@ -62,8 +62,8 @@ function setup(page, query = '', selection = null, rows = []) {
   vm.runInNewContext(source, context);
   return {
     opened, navigations, location, element, window,
-    click(href) {
-      const link = {href: new URL(href, location.href).href};
+    click(href, inJourney = false) {
+      const link = {href: new URL(href, location.href).href, closest(selector) { return inJourney && selector === '.journey-navigation' ? {} : null; }};
       let prevented = false;
       let stopped = false;
       const event = {target: {closest() { return link; }}, preventDefault() { prevented = true; }, stopImmediatePropagation() { stopped = true; }};
@@ -79,6 +79,10 @@ function setup(page, query = '', selection = null, rows = []) {
 async function flush() { await new Promise(resolve => setImmediate(resolve)); }
 
 async function main() {
+  const sidebar = setup('10-service-order-detail.html', '?demoState=booked&booking=created');
+  const sidebarClick = sidebar.click('10-service-order-detail.html?selectBooking=1', true);
+  assert.equal(sidebarClick.prevented, false, 'journey links navigate to their own example state');
+  assert.equal(sidebar.opened.length, 0, 'journey links do not open a picker using the current order state');
   for (const [state, icon] of Object.entries({
     unpaid: 'payment', pending: 'pending', booked: 'map-pin', queued: 'time',
     'booking-cancelled': 'cancel', 'booking-expired': 'overdue', active: 'refresh',

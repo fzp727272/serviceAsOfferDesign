@@ -41,7 +41,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 
 .trust-strip { position: relative; z-index: 1; display: grid; height: 56px; grid-template-columns: repeat(3, 1fr); align-items: center; margin: -64px 16px 8px; background: rgb(255 255 255 / 30%); }
 .trust-item { position: relative; display: flex; min-width: 0; justify-content: center; align-items: center; gap: 8px; font: var(--vitamin-type-cn-auxiliary-medium-medium); white-space: nowrap; }
-.trust-item + .trust-item::before { position: absolute; top: 50%; left: 0; width: 1px; height: 32px; background: var(--border-light); content: ""; transform: translateY(-50%); }
+.trust-item + .trust-item::before { position: absolute; top: 50%; left: 0; width: 1px; height: 32px; background: rgb(255 255 255 / 40%); content: ""; transform: translateY(-50%); }
 .trust-icon { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 50%; background: var(--vitamin-background-main); color: var(--brand); box-shadow: var(--vitamin-shadow); }
 .trust-icon img { display: block; }
 

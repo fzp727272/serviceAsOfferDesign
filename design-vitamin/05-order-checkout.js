@@ -28,6 +28,7 @@ const params = new URLSearchParams(location.search);
     let mode = params.get('bookingMode') === 'now' || (params.get('bookingMode') !== 'later' && params.get('store') && params.get('date') && params.get('time')) ? 'now' : 'later';
     let selection = {city: params.get('city') || 'shanghai', storeId: params.get('storeId') || '', store: params.get('store') || '', date: params.get('date') || '', time: params.get('time') || ''};
     if (!params.get('store') || !params.get('date')) selection.time = '';
+    const hasBookingSelection = () => Boolean(selection.store && selection.date && selection.time);
     const renderPayment = () => {
       const usePoints = document.querySelector('input[name="payment"]:checked')?.value === 'points';
       mode = modeInputs.find(input => input.checked)?.value || 'later';
@@ -81,7 +82,7 @@ const params = new URLSearchParams(location.search);
       input.checked = input.value === mode;
       input.addEventListener('change',() => {
         renderPayment();
-        if (input.checked && input.value === 'now') chooseBooking();
+        if (input.checked && input.value === 'now' && !hasBookingSelection()) chooseBooking();
       });
     });
     const paymentInputs = [...document.querySelectorAll('input[name="payment"]')];

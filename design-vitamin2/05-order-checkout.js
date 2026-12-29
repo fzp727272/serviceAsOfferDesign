@@ -4,8 +4,7 @@ const params = new URLSearchParams(location.search);
     const name = params.get('name') || '自行车标准保养套餐';
     const amount = Number(params.get('price'));
     const price = Number.isFinite(amount) && amount > 0 && amount < 1e21 ? amount : 199.9;
-    const formattedPrice = `¥${price.toFixed(2)}`;
-    const points = Math.round(price * 100).toLocaleString('zh-CN');
+    const points = Math.round(price * 100);
     document.querySelector('#service-name').textContent = name;
     document.querySelector('#service-meta').textContent = `${category} · ${params.get('description') || '到店服务'}`;
     ['#item-price', '#service-fee', '#fee-total'].forEach(selector => {
@@ -14,8 +13,8 @@ const params = new URLSearchParams(location.search);
     const serviceImages = {bike:'checkout-service.png', badminton:'order-badminton.png', ski:'device-wedze.png'};
     document.querySelector('#service-image').src = `assets/figma/${serviceImages[params.get('category')] || serviceImages.bike}`;
     document.querySelector('#checkout-equipment').textContent = params.get('equipment') || `可用于${category}，到店时确认具体型号`;
-    document.querySelector('#wechat-amount').textContent = formattedPrice;
-    document.querySelector('#points-amount').textContent = points;
+    document.querySelector('#wechat-amount').setAttribute('price', String(price));
+    document.querySelector('#points-amount').setAttribute('price', String(points));
     const trigger = document.querySelector('#open-booking-sheet');
     const toast = document.querySelector('#checkout-toast');
     let toastTimer;
@@ -28,6 +27,7 @@ const params = new URLSearchParams(location.search);
     let mode = params.get('bookingMode') === 'now' || (params.get('bookingMode') !== 'later' && params.get('store') && params.get('date') && params.get('time')) ? 'now' : 'later';
     let selection = {city: params.get('city') || 'shanghai', storeId: params.get('storeId') || '', store: params.get('store') || '', date: params.get('date') || '', time: params.get('time') || ''};
     if (!params.get('store') || !params.get('date')) selection.time = '';
+    const hasBookingSelection = () => Boolean(selection.store && selection.date && selection.time);
     const renderPayment = () => {
       const usePoints = document.querySelector('input[name="payment"]:checked')?.value === 'points';
       mode = modeInputs.find(input => input.checked)?.value || 'later';
@@ -39,7 +39,10 @@ const params = new URLSearchParams(location.search);
       document.querySelector('#booking-selection').textContent = selection.time ? `${selection.store} · ${selection.date} ${selection.time}` : '请选择门店、日期和时段';
       document.querySelector('#booking-action-label').textContent = selection.time ? '修改' : '选择';
       document.querySelector('#footer-label').textContent = usePoints ? '需扣燃值' : '应付金额';
-      window.PrototypePrice.render(document.querySelector('#footer-total'), usePoints ? `${points} 燃值` : price, {color: 'primary'});
+      document.querySelector('#footer-total-unit').hidden = !usePoints;
+      window.PrototypePrice.render(document.querySelector('#footer-total'), usePoints ? points : price, {
+        color: 'primary', fixed: usePoints ? 0 : 2, unit: usePoints ? '' : '¥',
+      });
       const action = document.querySelector('#payment-action');
       const label = mode === 'now' ? (usePoints ? '确认抵扣并提交预约' : '确认支付并提交预约') : (usePoints ? '确认燃值抵扣' : '确认支付');
       action.setAttribute('label', label);
@@ -81,7 +84,7 @@ const params = new URLSearchParams(location.search);
       input.checked = input.value === mode;
       input.addEventListener('change',() => {
         renderPayment();
-        if (input.checked && input.value === 'now') chooseBooking();
+        if (input.checked && input.value === 'now' && !hasBookingSelection()) chooseBooking();
       });
     });
     const paymentInputs = [...document.querySelectorAll('input[name="payment"]')];
@@ -100,3 +103,4 @@ const params = new URLSearchParams(location.search);
       if (destination) location.href = destination;
     });
     renderPayment();
+    if (mode === 'now' && !hasBookingSelection()) chooseBooking();

@@ -173,7 +173,7 @@
       </section>
       <section class="prototype-controls" aria-labelledby="order-state-heading">
         <h2 id="order-state-heading">订单状态切换</h2>
-        <p>切换查看不同订单状态下的详情、预约信息与下一步操作。仅用于原型演示，不会变更真实订单。</p>
+        <p>切换查看不同订单状态下的详情、预约信息与下一步操作。支付结果待确认和预约结果待确认是可能存在的结果未知状态示例，生产状态映射待确认。仅用于原型演示，不会变更真实订单。</p>
         <div class="state-options" role="group" aria-label="订单状态">
           <button class="state-option" type="button" data-order-state="unpaid" aria-pressed="false">待付款</button>
           <button class="state-option" type="button" data-order-state="pending" aria-pressed="false">待预约</button>
@@ -183,8 +183,8 @@
           <button class="state-option" type="button" data-order-state="active" aria-pressed="false">服务中</button>
           <button class="state-option" type="button" data-order-state="completed" aria-pressed="false">已完成</button>
           <button class="state-option" type="button" data-order-state="cancelled" aria-pressed="false">订单已取消</button>
-          <button class="state-option" type="button" data-order-state="payment-unknown" aria-pressed="false">支付待确认</button>
-          <button class="state-option" type="button" data-order-state="booking-unknown" aria-pressed="false">预约待确认</button>
+          <button class="state-option" type="button" data-order-state="payment-unknown" aria-pressed="false">支付结果待确认（可能状态）</button>
+          <button class="state-option" type="button" data-order-state="booking-unknown" aria-pressed="false">预约结果待确认（可能状态）</button>
         </div>
         <p class="control-feedback" id="order-state-feedback" role="status" aria-live="polite"></p>
         <h3 id="booking-preview-heading">预约资源与结果</h3>

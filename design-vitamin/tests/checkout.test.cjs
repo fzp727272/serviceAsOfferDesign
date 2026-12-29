@@ -32,9 +32,10 @@ function setup(query = '') {
 		querySelectorAll(selector) { return selector.includes('bookingMode') ? modes : payments; },
 	};
 	let pickerResult = null;
+	let pickerOpenCount = 0;
 	const StoreTimePicker = {
 		normalize(value) { return {city: 'shanghai', store: value.store || '', date: value.date || '', time: value.time || ''}; },
-		async open() { return pickerResult; },
+		async open() { pickerOpenCount++; return pickerResult; },
 	};
 	const location = {search: query, href: `http://localhost/prototype/05-order-checkout.html${query}`};
 	const timer = {callback: null, cleared: false};
@@ -50,7 +51,7 @@ function setup(query = '') {
 	};
 	vm.runInNewContext(priceDisplay, context);
 	vm.runInNewContext(script, context);
-	return {element, modes, payments, timer, setPickerResult(value) { pickerResult = value; }};
+	return {element, modes, payments, timer, getPickerOpenCount() { return pickerOpenCount; }, setPickerResult(value) { pickerResult = value; }};
 }
 
 async function main() {
@@ -92,6 +93,15 @@ async function main() {
 	const explicitLater = setup('?bookingMode=later&store=测试门店&date=2026-11-05&time=14%3A00');
 	assert.equal(explicitLater.modes.find(input => input.value === 'later').checked, true);
 	assert.equal(new URL(explicitLater.element('#payment-action').dataset.destination).searchParams.has('time'), false);
+	explicitLater.modes.find(input => input.value === 'now').checked = true;
+	explicitLater.modes.find(input => input.value === 'now').events.change();
+	await Promise.resolve();
+	assert.equal(explicitLater.getPickerOpenCount(), 0, 'switching to immediate booking should not reopen a complete selection');
+	const incomplete = setup('?bookingMode=later&store=测试门店');
+	incomplete.modes.find(input => input.value === 'now').checked = true;
+	incomplete.modes.find(input => input.value === 'now').events.change();
+	await Promise.resolve();
+	assert.equal(incomplete.getPickerOpenCount(), 1, 'switching to immediate booking should prompt for a missing date and time');
 	assert.ok(html.indexOf('class="booking-options"') < html.indexOf('class="service"'));
 	assert.ok(html.indexOf('class="service"') < html.indexOf('class="section booking-section"'));
 	assert.ok(html.indexOf('class="section booking-section"') < html.indexOf('class="related-products"'));

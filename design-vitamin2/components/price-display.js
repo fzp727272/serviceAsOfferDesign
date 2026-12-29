@@ -1,5 +1,5 @@
 (() => {
-  function render(container, value, { size = "extralLarge", color = "default", fixed = 2 } = {}) {
+  function render(container, value, { size = "extralLarge", color = "default", fixed = 2, unit = "¥" } = {}) {
     if (typeof value !== "number") {
       container.textContent = value;
       return;
@@ -12,6 +12,7 @@
     price.setAttribute("size", size);
     price.setAttribute("color", color);
     price.setAttribute("fixed", String(fixed));
+    price.setAttribute("unit", unit);
     container.replaceChildren(price);
   }
 

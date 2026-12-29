@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Service as Offer 购后预约流程设计稿：查看支付与预约结果">
   <title>05 · 支付结果 · Service as Offer</title>
-  <link rel="stylesheet" href="05-payment-result.css?v=20261104-one-css">
+  <link rel="stylesheet" href="05-payment-result.css?v=20261225-result">
   <link rel="stylesheet" href="components/store-time-picker.css?v=20261109-rule-alignment-popup-motion">
   <link rel="stylesheet" href="journey-panel.css?v=20261109">
   <script src="components/order-summary.js?v=20261109-price"></script>
@@ -37,12 +37,15 @@
             <div class="status-title"></div>
           </div>
           <div class="status-sub" id="status-subtitle">支付已完成，现在可以预约服务</div>
+          <div class="payment-total">
+            <span id="payment-amount-label">实付金额</span>
+            <strong id="payment-amount" class="price"><vitamin-price price="199.90" size="extralLarge" color="primary" fixed="2"></vitamin-price></strong>
+          </div>
         </div>
         <section class="section">
           <h3 class="section-title">已购服务</h3>
           <div class="service"></div><script>OrderSummary.mount(document.currentScript.previousElementSibling, "paymentResult");</script>
           <div class="rows">
-            <div class="row"><span id="payment-amount-label">实付金额</span><strong id="payment-amount" class="price"><vitamin-price price="199.90" size="extralLarge" color="primary" fixed="2"></vitamin-price></strong></div>
             <div class="row"><span>支付方式</span><strong id="payment-method">微信支付</strong></div>
             <div class="row" id="booking-row" hidden><span>预约结果</span><strong id="booking-result">已预约，待到店</strong></div>
             <div class="row" id="booking-store-row" hidden><span>预约门店</span><strong id="booking-store">迪卡侬上海五角场店</strong></div>
@@ -51,7 +54,10 @@
           </div>
         </section>
       </section>
-      <footer class="foot"><vitamin-button id="primary-action" type="button" variant="primary" size="s" shape="squared" width-fix-mode="widthFix" label="立即预约"></vitamin-button><vitamin-button id="result-order-link" variant="secondary" size="s" shape="squared" width-fix-mode="widthFix" label="查看订单详情"></vitamin-button></footer>
+      <footer class="foot">
+        <vitamin-button id="result-order-link" variant="secondary" size="l" shape="squared" width-fix-mode="widthFix" label="查看订单详情"></vitamin-button>
+        <vitamin-button id="primary-action" type="button" variant="primary" size="l" shape="squared" width-fix-mode="widthFix" label="立即预约"></vitamin-button>
+      </footer>
       <div class="payment-loading-toast" id="payment-loading-toast" role="status" aria-live="polite" hidden><span class="loading-indicator" aria-hidden="true"></span><span>正在确认支付结果，请勿重复支付</span></div>
     </article>
     <aside class="annotation">

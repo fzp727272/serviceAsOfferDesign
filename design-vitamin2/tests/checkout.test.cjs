@@ -32,9 +32,10 @@ function setup(query = '') {
 		querySelectorAll(selector) { return selector.includes('bookingMode') ? modes : payments; },
 	};
 	let pickerResult = null;
+	let pickerOpenCount = 0;
 	const StoreTimePicker = {
 		normalize(value) { return {city: 'shanghai', store: value.store || '', date: value.date || '', time: value.time || ''}; },
-		async open() { return pickerResult; },
+		async open() { pickerOpenCount++; return pickerResult; },
 	};
 	const location = {search: query, href: `http://localhost/prototype/05-order-checkout.html${query}`};
 	const timer = {callback: null, cleared: false};
@@ -50,20 +51,34 @@ function setup(query = '') {
 	};
 	vm.runInNewContext(priceDisplay, context);
 	vm.runInNewContext(script, context);
-	return {element, modes, payments, timer, setPickerResult(value) { pickerResult = value; }};
+	return {element, modes, payments, timer, getPickerOpenCount() { return pickerOpenCount; }, setPickerResult(value) { pickerResult = value; }};
 }
 
 async function main() {
 	const later = setup('?bookingMode=later&payment=points&price=123.45');
-	assert.equal(later.element('#wechat-amount').textContent, '¥123.45');
-	assert.equal(later.element('#points-amount').textContent, '12,345');
+	assert.equal(later.element('#wechat-amount').attrs.price, '123.45');
+	assert.equal(later.element('#points-amount').attrs.price, '12345');
+	assert.match(html, /id="points-amount"[^>]*color="primary"[^>]*fixed="0"[^>]*unit=""/);
 	assert.equal(later.element('#service-fee').children[0].attrs.price, '123.45');
 	assert.equal(later.element('#fee-total').children[0].attrs.price, '123.45');
 	assert.equal(later.element('#item-price').children[0].tagName, 'vitamin-price');
-	assert.equal(later.element('#footer-total').textContent, '12,345 燃值');
+	assert.equal(later.element('#footer-total').children[0].attrs.price, '12345');
+	assert.equal(later.element('#footer-total').children[0].attrs.fixed, '0');
+	assert.equal(later.element('#footer-total').children[0].attrs.unit, '');
+	assert.equal(later.element('#footer-total-unit').hidden, false);
 	assert.equal(later.element('#payment-action').attrs.label, '确认燃值抵扣');
 	assert.equal(new URL(later.element('#payment-action').dataset.destination).searchParams.get('payment'), 'points');
 	assert.equal(later.element('#open-booking-sheet').hidden, true);
+
+	const openedOnEntry = setup('?bookingMode=now');
+	await Promise.resolve();
+	assert.equal(openedOnEntry.getPickerOpenCount(), 1, 'immediate booking without a selection should open the picker on entry');
+
+	const openedAfterTabSwitch = setup('?bookingMode=later');
+	openedAfterTabSwitch.modes.find(input => input.value === 'now').checked = true;
+	openedAfterTabSwitch.modes.find(input => input.value === 'now').events.change();
+	await Promise.resolve();
+	assert.equal(openedAfterTabSwitch.getPickerOpenCount(), 1, 'immediate booking without a selection should open the picker after switching tabs');
 
 	const now = setup('?bookingMode=now');
 	assert.equal(now.element('#booking-summary').hidden, true);
@@ -86,22 +101,33 @@ async function main() {
 	assert.equal(now.element('#payment-action').attrs['aria-disabled'], 'false');
 
 	const preselected = setup('?city=shanghai&store=测试门店&storeId=sh-yangpu&date=2026-11-05&time=14%3A00');
+	await Promise.resolve();
 	assert.equal(preselected.modes.find(input => input.value === 'now').checked, true);
+	assert.equal(preselected.getPickerOpenCount(), 0, 'a complete selection should not open the picker on entry');
 	assert.equal(preselected.element('#booking-selection').textContent, '测试门店 · 2026-11-05 14:00');
 	assert.equal(new URL(preselected.element('#payment-action').dataset.destination).searchParams.get('storeId'), 'sh-yangpu');
 	const explicitLater = setup('?bookingMode=later&store=测试门店&date=2026-11-05&time=14%3A00');
 	assert.equal(explicitLater.modes.find(input => input.value === 'later').checked, true);
 	assert.equal(new URL(explicitLater.element('#payment-action').dataset.destination).searchParams.has('time'), false);
+	explicitLater.modes.find(input => input.value === 'now').checked = true;
+	explicitLater.modes.find(input => input.value === 'now').events.change();
+	await Promise.resolve();
+	assert.equal(explicitLater.getPickerOpenCount(), 0, 'changing to immediate booking should retain a complete existing selection');
 	assert.ok(html.indexOf('class="booking-options"') < html.indexOf('class="service"'));
 	assert.ok(html.indexOf('class="service"') < html.indexOf('class="section booking-section"'));
 	assert.ok(html.indexOf('class="section booking-section"') < html.indexOf('class="related-products"'));
 	assert.doesNotMatch(html, /class="booking-title"/);
+	assert.ok(html.includes('<vitamin-price id="wechat-amount"'));
+	assert.ok(html.includes('<vitamin-price id="points-amount"'));
+	assert.doesNotMatch(html, /class="payment-amount">(?:支付|需扣除)/);
 
 	later.payments[0].checked = true;
 	later.payments[1].checked = false;
 	later.payments[0].events.change();
 	assert.equal(later.element('#footer-total').children[0].attrs.price, '123.45');
 	assert.equal(later.element('#footer-total').children[0].attrs.fixed, '2');
+	assert.equal(later.element('#footer-total').children[0].attrs.unit, '¥');
+	assert.equal(later.element('#footer-total-unit').hidden, true);
 	assert.equal(later.element('#payment-action').attrs.label, '确认支付');
 	console.log('Checkout: pricing, payment, validation and booking state assertions passed.');
 }

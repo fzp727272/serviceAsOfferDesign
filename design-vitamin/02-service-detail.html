@@ -5,7 +5,9 @@
 <link rel="stylesheet" href="02-service-detail.css?v=20261106-hero-fix">
 <link rel="stylesheet" href="02-service-detail-restored.css?v=20261222-store-logo-border">
 <link rel="stylesheet" href="components/store-time-picker.css?v=20261206-checkout-store-list">
-<link rel="stylesheet" href="journey-panel.css?v=20261109">
+<link rel="stylesheet" href="journey-panel.css?v=20261225">
+<script src="journey-map.js?v=20261225" defer></script>
+<script src="journey-panel-init.js?v=20261225" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
   <link rel="stylesheet" href="vitamin/components/button.css">
   <link rel="stylesheet" href="vitamin/components/price.css">
@@ -26,7 +28,6 @@
     .service-detail .app .service-options--cards .service-option{background:var(--vitamin-background-main);border-color:var(--vitamin-border-quiet);text-align:left}
     .service-detail .app .service-option[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--vitamin-border-brand)}
     .service-option[aria-pressed="true"] .service-option-name{color:var(--vitamin-content-brand)}
-    .service-detail .app .applicable-store{margin-block:var(--vitamin-spacing-s)}
     .offer-facts{margin:0}
     .offer-facts > div{display:grid;grid-template-columns:6em 1fr;gap:var(--vitamin-spacing-s);font:var(--vitamin-type-cn-body-small-regular)}
     .offer-facts > div + div{margin-top:var(--vitamin-spacing-s);padding-top:var(--vitamin-spacing-s);border-top:1px solid var(--vitamin-border-light)}
