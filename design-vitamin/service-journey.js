@@ -663,23 +663,28 @@
               : "微信支付");
         const unpaid = state === "unpaid" || (state === "cancelled" && !cancelledPaid);
         const amount = state === "cancelled" && cancelRecord?.paid ? cancelRecord.amount : Number(params.get("price") || 199.9);
-        setText("#order-amount-label", state === "cancelled" && !cancelledPaid ? "支付说明" : unpaid ? "待付金额" : state === "payment-unknown" ? "订单金额" : "实付金额");
+        setText("#order-amount-label", state === "cancelled" && !cancelledPaid || isCurrentDetail && noTransaction ? "支付说明" : unpaid ? "待付金额" : state === "payment-unknown" ? "订单金额" : isCurrentDetail ? "已支付" : "实付金额");
         const orderAmount = state === "cancelled" && !cancelledPaid ? noTransaction ? "无支付交易" : "未支付，无需退款" :
           params.get("context") === "benefit" ? "权益兑换，无需支付" :
           Number.isFinite(amount) && amount >= 0 && amount < 1e21 ? amount : "金额异常，请核对订单";
         if (file === "10-service-order-detail.html") {
           window.PrototypePrice.render(root.querySelector("#order-amount"), orderAmount, {size: "large"});
+          const serviceTotal = noTransaction ? "权益兑换" : Number.isFinite(amount) && amount >= 0 && amount < 1e21 ? amount : "金额异常，请核对订单";
+          window.PrototypePrice.render(root.querySelector("#order-service-total"), serviceTotal, {size: "medium"});
         } else {
           setText("#order-amount", typeof orderAmount === "number" ? `¥${orderAmount.toFixed(2)}` : orderAmount);
         }
         setText("#order-source", params.get("context") === "benefit" ? "装备权益兑换" : "线上购买");
-        setText("#order-equipment", params.get("equipment") || "未指定，到店时确认");
+        const hasServiceEquipment = isCurrentDetail && ["active", "completed"].includes(state);
+        setText("#order-equipment", params.get("equipment") || (hasServiceEquipment ? "Rockrider ST 530 山地自行车（示例）" : "未指定，到店时确认"));
+        if (isCurrentDetail) root.querySelector("#order-equipment-rfid-row").hidden = !hasServiceEquipment;
         setText("#order-appointment-status", state === "cancelled" && cancelledBooking === "created" ? "已取消" : current.appointment);
         setText("#order-appointment-location", current.location);
         setText("#order-store-name", store);
         setText("#order-store-address", storeLocation.address);
         setText("#order-store-distance", storeLocation.distance || "");
-        root.querySelector("#order-store-distance").hidden = !storeLocation.distance;
+        const storeDistance = root.querySelector("#order-store-distance");
+        if (storeDistance) storeDistance.hidden = !storeLocation.distance;
         setText("#order-store-hours", `营业时间 ${storeLocation.hours}`);
         setText("#order-store-appointment-time", appointment);
         const isCurrentOrderDetail = file === "10-service-order-detail.html";
@@ -767,8 +772,6 @@
           setText("#history-booking-time", appointment);
           setText("#history-booking-contact", root.querySelector("#order-booking-contact").textContent);
           setText("#history-booking-store", store);
-          setText("#history-booking-address", storeLocation.address);
-          setText("#history-booking-hours", storeLocation.hours);
           bookingList.hidden = !showHistoryBooking;
           storeCard.hidden = showHistoryBooking;
         }
@@ -778,7 +781,8 @@
         bookingCancelledNote.textContent = state === "booking-cancelled" ? current.feedback : "";
         bookingSummary.hidden = hasAppointment;
         if (bookingCancelled) {
-          fulfillment.after(appointmentDetails);
+          if (isCurrentOrderDetail) root.querySelector("#order-information").before(appointmentDetails);
+          else fulfillment.after(appointmentDetails);
         } else if (showHistoryBooking) {
           root.querySelector("#order-information").after(appointmentDetails);
         } else if (state === "completed") {
@@ -786,10 +790,9 @@
         } else {
           serviceDetails.before(appointmentDetails);
         }
-        if (state === "cancelled") {
-          fulfillment.after(bookingSummary);
-        } else {
-          fulfillment.before(bookingSummary);
+        if (!isCurrentOrderDetail) {
+          if (state === "cancelled") fulfillment.after(bookingSummary);
+          else fulfillment.before(bookingSummary);
         }
         const checkinSection = root.querySelector(isCurrentOrderDetail ? "#appointment-checkin" : "#appointment-qr");
         checkinSection.hidden = state !== "booked";
@@ -797,7 +800,7 @@
         const statusMessage = root.querySelector("#order-status-message");
         const inlinePaymentFeedback = isCurrentOrderDetail && state === "payment-unknown";
         const message = inlinePaymentFeedback ? current.feedback : current.statusMessage ||
-          (["queued", "active"].includes(state) ? "签到后不能自助取消订单，如需取消请联系门店处理。" : "");
+          (!isCurrentOrderDetail && ["queued", "active"].includes(state) ? "签到后不能自助取消订单，如需取消请联系门店处理。" : "");
         statusMessage.hidden = !message;
         statusMessage.textContent = message || "";
         const hasCancelFeedback = Boolean(current.feedback) && !bookingCancelled && !orderCancelled && !inlinePaymentFeedback;
@@ -813,8 +816,10 @@
         document.querySelector("#store-navigation-address").textContent = `${store} · ${storeLocation.address}`;
         document.querySelector("#wechat-navigation-link").href = navigationUrl.href;
         const storeMapLink = root.querySelector("#order-store-map-link");
-        storeMapLink.href = navigationUrl.href;
-        storeMapLink.setAttribute("aria-label", `在微信地图中查看${store}`);
+        if (storeMapLink) {
+          storeMapLink.href = navigationUrl.href;
+          storeMapLink.setAttribute("aria-label", `在微信地图中查看${store}`);
+        }
         const storeNavigationLink = root.querySelector("#order-store-navigation-link");
         storeNavigationLink.href = navigationUrl.href;
         storeNavigationLink.setAttribute("aria-label", `导航到${store}`);
@@ -825,9 +830,10 @@
         } else {
           delete primaryAction.dataset.external;
         }
-        root.querySelector("#order-timeline").closest(".page-section").hidden = unpaid || state === "cancelled" || current.progress < 0;
-        root.querySelectorAll("#order-timeline .page-timeline-item").forEach((item, index) => {
-          const progress = state === "completed" ? 4 : current.progress;
+        const timeline = root.querySelector("#order-timeline");
+        const progress = state === "completed" ? 4 : current.progress;
+        fulfillment.hidden = unpaid || state === "cancelled" || progress < 0;
+        Array.from(timeline.children).forEach((item, index) => {
           item.classList.toggle("current", index === progress);
           item.classList.toggle("complete", index < progress);
           if (index === progress) item.setAttribute("aria-current", "step");

@@ -163,7 +163,18 @@ function processMarkup(){
   ["签到诊断","技师检查装备，与你确认服务范围、额外费用和取件时间。"],
   ["验收取回","服务完成后，核对服务项目并取回装备。"]
  ];
+ const serviceId=activeService().id;
+ const bikeImages=[
+  ["assets/process-bike-workshop.webp","技师在工作室检查自行车",""],
+  ["assets/basic.webp","技师维修自行车轮组","basic"],
+  ["assets/full.webp","技师检查自行车轮组","full"],
+  ["assets/deep.webp","技师在工作室调试自行车","deep"],
+  ["assets/inspection.webp","技师调试自行车刹车","inspection"]
+ ];
+ const images=catalogCategory==="bike"?bikeImages.filter(([, , heroId])=>heroId!==serviceId)
+  :catalogCategory==="ski"&&!["ski-regular","ski-season","ski-skis"].includes(serviceId)?[["assets/process-ski.webp","技师在工作室维修滑雪板"]]:[];
  return `<section class="section process-section" data-process-section><div class="section-heading"><h2 class="section-title">服务流程</h2></div>
+  ${images.length?`<figure class="process-image"><div class="process-image-grid">${images.map(([src,alt])=>`<img src="${src}" alt="${alt}" loading="lazy">`).join('')}</div><figcaption>维修场景示意</figcaption></figure>`:''}
   <ol class="service-step-list">${steps.map(([name,text])=>`<li><strong>${name}</strong><p>${text}</p></li>`).join('')}</ol></section>`;
 }
 const mainContent=()=>{

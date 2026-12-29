@@ -89,6 +89,12 @@
 .service-detail .app .section-heading .section-title:before{display:none}
 .service-detail .app .section-heading p{margin-top:6px;font-size:12px;line-height:20px;color:var(--mid)}
 .service-detail .service-content-summary{margin:12px 0 16px!important;padding:12px;background:var(--container-commercial-light);font-size:14px;line-height:22px}
+.service-detail .process-image{margin:0 0 var(--vitamin-padding-m)}
+.service-detail .process-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vitamin-padding-xs)}
+.service-detail .process-image-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.service-detail .process-image-grid img[src$="process-bike-workshop.webp"]{object-position:center 30%}
+.service-detail .process-image-grid img:only-child{grid-column:1/-1;aspect-ratio:2/1}
+.service-detail .process-image figcaption{margin-top:var(--vitamin-padding-2xs);color:var(--vitamin-content-quiet);font:var(--vitamin-type-cn-auxiliary-small)}
 .service-detail .service-step-list{list-style:none;margin:0;padding:0;counter-reset:service-step}
 .service-detail .service-step-list li{position:relative;padding:0 0 20px 38px;counter-increment:service-step}
 .service-detail .service-step-list li:before{content:counter(service-step);position:absolute;left:0;top:0;width:24px;height:24px;background:var(--container-commercial-light);color:var(--brand);text-align:center;font-size:12px;line-height:24px;font-weight:700}

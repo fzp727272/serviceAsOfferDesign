@@ -36,6 +36,9 @@ function setup(page, query = '', selection = null, rows = [], savedCancellation 
         node.open = function () { this.isOpen = true; };
         node.close = function () { this.isOpen = false; };
       }
+      if (key.endsWith(' #order-timeline')) {
+        node.children = Array.from({ length: 5 }, (_, index) => element(`${key} > ${index}`));
+      }
       elements.set(key, node);
     }
     return elements.get(key);
@@ -126,6 +129,14 @@ async function main() {
     const app = setup('10-service-order-detail.html', `?${query}`);
     assert.equal(app.element(`${root} #order-cancel-action`).hidden, !visible, `${query}: cancellation visibility`);
   }
+  for (const state of ['queued', 'active']) {
+    const app = setup('10-service-order-detail.html', `?demoState=${state}`);
+    const message = app.element(`${root} #order-status-message`);
+    assert.equal(message.hidden, true, `${state}: no cancellation notice`);
+    assert.equal(message.textContent, '', `${state}: cancellation notice removed`);
+  }
+  const bookingUnknown = setup('10-service-order-detail.html', '?demoState=booking-unknown');
+  assert.match(bookingUnknown.element(`${root} #order-status-message`).textContent, /预约结果/);
   const storeCancelled = setup('10-service-order-detail.html', '?demoState=cancelled&paymentState=paid&cancelSource=store');
   assert.equal(storeCancelled.element(`${root} #order-status-heading`).textContent, '门店已取消订单');
   assert.equal(storeCancelled.element(`${root} #cancel-actor`).textContent, '门店');

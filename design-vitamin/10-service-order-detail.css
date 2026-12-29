@@ -1716,6 +1716,37 @@ body.order-detail {
 .order-detail .page-intro .page-lede {
   margin-bottom: 0;
 }
+.order-detail-inline-status prototype-nav {
+  --prototype-nav-background: var(--vitamin-background-alternative);
+}
+.vitamin-app.purchase-flow.order-detail-inline-status .page-intro {
+  margin: 0;
+  padding: var(--vitamin-padding-xs) var(--vitamin-padding-m) var(--vitamin-padding-s);
+  background: var(--vitamin-background-alternative);
+}
+.order-detail-inline-status .order-status-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vitamin-padding-xs);
+  color: var(--vitamin-content-neutral);
+  text-align: center;
+}
+.order-detail-inline-status .order-status-title .order-status-symbol {
+  position: static;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  color: inherit;
+}
+.vitamin-app.purchase-flow.order-detail-inline-status .page-heading {
+  min-width: 0;
+  margin: 0;
+  font: var(--vitamin-type-cn-title-small-bold);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
 .order-detail .order-status-message {
   margin: 10px 0 0;
   padding: 8px 10px;
@@ -1728,8 +1759,8 @@ body.order-detail {
 .order-detail-inline-status .order-status-message:not([hidden]) {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--vitamin-padding-xs);
+  margin-top: var(--vitamin-padding-xs);
   padding: 0;
   border: 0;
   background: transparent;
@@ -1743,7 +1774,7 @@ body.order-detail {
   content: "";
 }
 .vitamin-app.purchase-flow.order-detail .page-section {
-  margin: 0;
+  margin: 0 16px;
   padding: 12px 16px;
   border-top: 6px solid var(--background-alternative);
   background: var(--container-neutral);
@@ -1904,6 +1935,10 @@ body.order-detail {
   font-size: 16px;
   line-height: 24px;
 }
+.vitamin-app.purchase-flow.order-detail .order-payment-details .page-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--vitamin-padding-s);
+}
 .order-detail .order-booking-contact {
   display: flex;
   align-items: baseline;
@@ -1987,10 +2022,11 @@ body.order-detail {
 }
 .order-detail .order-store-address {
   gap: 0;
+  overflow-wrap: anywhere;
   font-size: 12px;
   line-height: 20px;
 }
-.order-detail .order-store-distance:not([hidden])::after {
+.order-detail .order-store-details:not([hidden]) .order-store-card:not([hidden]) .order-store-distance:not([hidden])::after {
   content: "｜";
 }
 .order-detail .order-store-address-row .order-store-address {
@@ -2024,12 +2060,10 @@ body.order-detail {
 .order-detail .order-store-hours {
   display: block;
   min-width: 0;
-  overflow: hidden;
+  overflow-wrap: anywhere;
   color: var(--content-quiet);
   font-size: 12px;
   line-height: 20px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .order-detail .order-store-actions .store-icon-actions {
   align-self: flex-end;
@@ -2213,6 +2247,99 @@ body.order-detail {
   letter-spacing: -1px;
   font-variant-numeric: tabular-nums;
 }
+.order-detail-inline-status :is(.ticket-code, .store-queue-result) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vitamin-padding-s);
+  margin: 0 var(--vitamin-padding-m) 0 var(--vitamin-padding-m);
+  padding: var(--vitamin-padding-s) var(--vitamin-padding-m);
+  border: none;
+  background: #E3E6FC;
+  text-align: start;
+}
+.order-detail-inline-status .ticket-code .ticket-copy p {
+  font: var(--vitamin-type-cn-body-small-regular);
+}
+.order-detail-inline-status .ticket-code vitamin-button { flex: none; }
+.order-detail-inline-status .store-queue-result h2 { font: var(--vitamin-type-cn-body-small-bold); }
+.order-detail-inline-status .store-queue-number {
+  font: var(--vitamin-type-cn-title-extral-large);
+  letter-spacing: normal;
+}
+#order-fulfillment {
+  padding: var(--vitamin-padding-m) var(--vitamin-padding-m) var(--vitamin-padding-s);
+  background: transparent;
+}
+.order-progress {
+  --order-progress-dot-size: 18px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--vitamin-content-quiet);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
+  text-align: center;
+}
+.order-progress li {
+  position: relative;
+}
+.order-progress li::before {
+  box-sizing: border-box;
+  display: block;
+  width: var(--order-progress-dot-size);
+  height: var(--order-progress-dot-size);
+  margin: 0 auto var(--vitamin-padding-xs);
+  border: 5px solid transparent;
+  background: var(--vitamin-border-quiet) padding-box;
+  border-radius: var(--vitamin-radius-round);
+  content: "";
+}
+.order-progress li:not(:last-child)::after {
+  position: absolute;
+  top: calc(var(--order-progress-dot-size) / 2 - 1px);
+  inset-inline-start: calc(50% + var(--order-progress-dot-size) / 2 + 4px);
+  width: calc(100% - var(--order-progress-dot-size) - 8px);
+  height: 2px;
+  background: var(--vitamin-border-quiet);
+  content: "";
+}
+.order-progress li.complete::before,
+.order-progress li.current:last-child::before {
+  border: 0;
+  background: var(--vitamin-container-brand);
+}
+.order-progress :is(.complete, .current:last-child) strong::before {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  border: solid var(--vitamin-content-on-brand-neutral);
+  border-width: 0 2px 2px 0;
+  transform: translateX(-50%) rotate(45deg);
+  content: "";
+}
+.order-progress li.complete::after {
+  background: var(--vitamin-border-brand);
+}
+.order-progress li.current {
+  color: var(--vitamin-content-brand);
+}
+.order-progress li.current:not(:last-child)::before {
+  border: 2px solid var(--vitamin-border-brand);
+  padding: 3px;
+  background: var(--vitamin-container-brand) content-box;
+  box-shadow: 0 0 0 4px var(--vitamin-container-commercial-neutral-light);
+}
+.order-progress strong {
+  font: inherit;
+}
+.order-progress .current strong {
+  font: var(--vitamin-type-cn-auxiliary-medium-bold);
+}
 .order-detail .page-timeline {
   margin: 4px 0 0 5px;
   padding-left: 17px;
@@ -2251,6 +2378,7 @@ body.order-detail {
 .order-detail .page-foot-actions,
 .order-detail .page-foot-actions.single-action {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
 }
