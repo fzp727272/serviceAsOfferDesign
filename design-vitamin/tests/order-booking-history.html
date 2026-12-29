@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>订单预约信息回归测试</title>
+<pre id="result">运行中</pre>
+<iframe id="page" title="订单详情测试" style="width:375px;height:812px;border:0"></iframe>
+<script>
+const frame = document.querySelector("#page");
+const result = document.querySelector("#result");
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+async function run() {
+  frame.src = "../10-service-order-detail.html?demoState=active&storeId=sh-yangpu&date=2026-11-05&time=14%3A30";
+  await new Promise(resolve => frame.addEventListener("load", resolve, {once:true}));
+  const doc = frame.contentDocument;
+  for (const width of [320, 375]) {
+    frame.style.width = `${width}px`;
+    for (const state of ["active", "completed"]) {
+      doc.querySelector(`[data-order-state="${state}"]`).click();
+      await paint();
+      const orderInformation = doc.querySelector("#order-information");
+      const booking = doc.querySelector("#order-store-details");
+      const list = doc.querySelector("#order-booking-list");
+      assert(!doc.querySelector("#service-record"), `${width}px ${state}: 不应显示服务记录`);
+      assert(!booking.hidden && orderInformation.nextElementSibling === booking, `${width}px ${state}: 预约信息应在订单信息下方`);
+      assert(!list.hidden && list.getClientRects().length && booking.querySelector(".order-store-card").hidden, `${width}px ${state}: 应显示预约列表`);
+      assert(doc.querySelector("#history-booking-time").textContent === "2026-11-05 14:30", `${width}px ${state}: 预约时间应保留`);
+      assert(doc.querySelector("#history-booking-store").textContent === "迪卡侬上海五角场店", `${width}px ${state}: 门店应保留`);
+      assert(doc.querySelector("#history-booking-contact").textContent === "XXX 131****7162", `${width}px ${state}: 预约人应保留`);
+      assert(!list.querySelector("#order-store-contact") && !list.querySelector("#order-store-navigation-link"), `${width}px ${state}: 预约列表不应显示门店操作`);
+      assert(doc.querySelector(`[data-journey-id="${state}"]`).getAttribute("aria-current") === "page", `${width}px ${state}: 链路应高亮当前状态`);
+      assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, `${width}px ${state}: 页面不应横向溢出`);
+    }
+    doc.querySelector('[data-order-state="booked"]').click();
+    await paint();
+    const booking = doc.querySelector("#order-store-details");
+    assert(!booking.hidden && booking.nextElementSibling.id === "order-service-details", `${width}px: 待到店预约卡应回到服务项目上方`);
+    assert(booking.querySelector("#order-booking-list").hidden && !booking.querySelector(".order-store-card").hidden, `${width}px: 待到店应恢复门店卡片`);
+    assert(booking.querySelector(".order-store-actions #order-store-contact") && booking.querySelector(".order-store-actions #order-store-navigation-link"), `${width}px: 待到店应保留门店操作`);
+  }
+  result.textContent = "PASS";
+}
+run().catch(error => { result.textContent = `FAIL: ${error.message}`; console.error(error); });
+</script>
+</html>

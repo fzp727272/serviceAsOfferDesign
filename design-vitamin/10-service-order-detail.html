@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Service as Offer：统一订单详情，展示预约时间、门店与到店签到入口">
   <title>订单详情 · Service as Offer</title>
-  <link rel="stylesheet" href="10-service-order-detail.css?v=20261225-checkin">
+  <link rel="stylesheet" href="10-service-order-detail.css?v=20261229-cancellation">
   <link rel="stylesheet" href="components/store-time-picker.css?v=20261109-rule-alignment-popup-motion">
-  <link rel="stylesheet" href="journey-panel.css?v=20261109">
+  <link rel="stylesheet" href="journey-panel.css?v=20261229-refund-tabs">
   <script src="booking-fixtures.js?v=20261103-picker" defer></script>
-  <script src="journey-map.js?v=20261109" defer></script>
-  <script src="service-journey.js?v=20261225-checkin" defer></script>
+  <script src="journey-map.js?v=20261229-refund-tabs" defer></script>
+  <script src="order-cancellation.js"></script>
+  <script src="vitamin/components/popup.js" defer></script>
+  <script src="service-journey.js?v=20261229-cancellation" defer></script>
   <link rel="stylesheet" href="vitamin/tokens.css">
   <link rel="stylesheet" href="vitamin/components/icon.css">
   <link rel="stylesheet" href="vitamin/components/button.css">
   <link rel="stylesheet" href="vitamin/components/price.css">
   <link rel="stylesheet" href="vitamin/components/input.css">
   <link rel="stylesheet" href="vitamin/components/dialog.css">
+  <link rel="stylesheet" href="vitamin/components/popup.css">
   <script src="vitamin/components/icon.js" defer></script>
   <script src="vitamin/components/button.js" defer></script>
   <script src="vitamin/components/price.js"></script>
@@ -39,6 +42,7 @@
           <span class="page-tag blue" id="order-status-tag">待预约</span>
           <h1 class="page-heading" id="order-status-heading">已支付，待预约</h1>
           <p class="order-status-message" id="order-status-message" role="status" aria-live="polite" hidden></p>
+          <p class="order-status-message" id="cancellation-storage-error" role="alert" hidden>无法读取本地取消记录，请检查浏览器存储。</p>
           <span class="order-status-symbol" aria-hidden="true">
             <vitamin-icon name="pending" size="size24"></vitamin-icon>
           </span>
@@ -53,9 +57,6 @@
         <section class="store-queue-result" id="store-queue-result" aria-labelledby="store-queue-title" aria-live="polite" hidden>
           <h2 id="store-queue-title">门店排队号</h2>
           <strong class="store-queue-number" id="store-queue-number">A-023</strong>
-          <p class="store-queue-status">预计等待</p>
-          <p class="store-queue-wait" id="store-queue-wait">预计等待约 20 分钟</p>
-          <p class="store-queue-note">排队号和等待时间为原型示例，实际以门店系统为准。</p>
         </section>
         <section class="page-section order-store-details" id="order-store-details" aria-labelledby="order-booking-title" hidden>
           <h2 class="page-section-title" id="order-booking-title">预约信息</h2>
@@ -85,6 +86,13 @@
             </div>
             </div>
           </div>
+          <div class="order-detail-card order-booking-list" id="order-booking-list" hidden>
+            <div class="page-row"><span>预约时间</span><strong id="history-booking-time"></strong></div>
+            <div class="page-row"><span>预约人</span><strong id="history-booking-contact"></strong></div>
+            <div class="page-row"><span>服务门店</span><strong id="history-booking-store"></strong></div>
+            <div class="page-row"><span>门店地址</span><strong id="history-booking-address"></strong></div>
+            <div class="page-row"><span>营业时间</span><strong id="history-booking-hours"></strong></div>
+          </div>
         </section>
         <p class="page-status" id="cancel-feedback" role="status" hidden></p>
         <section class="page-section" id="order-service-details">
@@ -105,6 +113,12 @@
           <div class="order-detail-card">
           <div class="page-row"><span>交易状态</span><strong id="order-transaction-status">已支付</strong></div>
           <div class="page-row order-payment-total"><span id="order-amount-label">实付金额</span><strong id="order-amount"><vitamin-price price="199.90" size="large" fixed="2"></vitamin-price></strong></div>
+          <div class="page-row refund-entry-row" id="refund-entry-row" hidden>
+            <span>退款状态</span>
+            <vitamin-button id="refund-entry" type="button" variant="text-blue" size="m" label="退款处理中" aria-label="查看退款记录">
+              <svg slot="end-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+            </vitamin-button>
+          </div>
           </div>
         </section>
         <section class="page-section" id="booking-summary">
@@ -120,18 +134,10 @@
           <div class="page-timeline" id="order-timeline" aria-label="服务阶段">
             <div class="page-timeline-item current"><strong>待预约</strong><p>选择服务门店和时间。</p></div>
             <div class="page-timeline-item"><strong>已预约，待到店</strong><p>按预约时间前往服务门店。</p></div>
-            <div class="page-timeline-item"><strong>签到成功，排队中</strong><p>到店扫码签到后查看排队号和预计等待时间。</p></div>
+            <div class="page-timeline-item"><strong>签到成功，排队中</strong><p>到店扫码签到后查看门店排队号。</p></div>
             <div class="page-timeline-item"><strong>服务中</strong><p>门店正在处理服务项目。</p></div>
-            <div class="page-timeline-item"><strong>已完成</strong><p>查看本次服务记录。</p></div>
+            <div class="page-timeline-item"><strong>已完成</strong><p>本次服务已完成。</p></div>
           </div>
-          </div>
-        </section>
-        <section class="page-section" id="service-record" hidden>
-          <h2 class="page-section-title">服务记录</h2>
-          <div class="order-detail-card">
-          <div class="page-row"><span>服务项目</span><strong>自行车标准保养套餐</strong></div>
-          <div class="page-row"><span>服务结果</span><strong>服务已完成</strong></div>
-          <div class="page-row"><span>完成时间</span><strong>以门店服务记录为准</strong></div>
           </div>
         </section>
         <section class="page-section order-information" id="order-information" aria-labelledby="order-information-title">
@@ -153,23 +159,58 @@
         <div class="page-foot-actions single-action" id="order-foot-actions">
           <vitamin-button id="order-cancel-action" type="button" variant="tertiary" size="m" shape="squared" label="取消服务单" hidden></vitamin-button>
           <vitamin-button id="cancel-appointment-action" type="button" variant="tertiary" size="m" shape="squared" label="取消本次预约" hidden></vitamin-button>
-          <vitamin-button id="order-primary-action" type="button" variant="primary" size="m" shape="squared" label="选择门店与时段"></vitamin-button>
+          <vitamin-button id="order-contact-action" type="button" variant="tertiary" size="m" shape="squared" label="联系门店" hidden></vitamin-button>
+          <vitamin-button id="order-primary-action" type="button" variant="primary" size="m" shape="squared" label="去预约"></vitamin-button>
         </div>
       </div>
+      <vitamin-popup class="refund-history-popup" id="refund-history-popup" direction="up" title="退款记录" show-close-btn>
+        <div slot="body" id="cancellation-details">
+          <ol class="refund-history-timeline" aria-label="退款和取消进度">
+            <li class="refund-history-event">
+              <strong id="refund-status"></strong>
+              <span id="refund-time-row"><span id="refund-time"></span></span>
+            </li>
+            <li class="refund-history-event" id="refund-processing-event" hidden>
+              <strong>退款处理中</strong>
+              <span id="refund-processing-time"></span>
+            </li>
+            <li class="refund-history-event" id="refund-initiation-event" hidden>
+              <strong>发起退款</strong>
+              <span id="refund-initiation-time"></span>
+            </li>
+            <li class="refund-history-event">
+              <strong id="refund-cancel-event">订单已取消</strong>
+              <span id="cancel-time"></span>
+            </li>
+          </ol>
+          <dl class="refund-history-details">
+            <div><dt>取消方</dt><dd id="cancel-actor"></dd></div>
+            <div><dt>取消原因</dt><dd id="cancel-reason"></dd></div>
+            <div id="refund-amount-row"><dt>退款金额</dt><dd id="refund-amount"></dd></div>
+            <div id="refund-channel-row"><dt>退款去向</dt><dd>原支付渠道</dd></div>
+          </dl>
+          <p class="refund-history-note" id="refund-note"></p>
+        </div>
+        <vitamin-button slot="footer" id="refund-history-close" type="button" variant="tertiary" size="l" shape="squared" width-fix-mode="widthFix" label="知道了"></vitamin-button>
+      </vitamin-popup>
     </article>
     <aside class="page-annotation">
       <p class="page-annotation-kicker">UX SPEC 10 · REQ-012</p>
       <h1>订单详情</h1>
-      <p>以门店服务凭证为视觉主线：顶部浅品牌色将当前状态、排队号与等待时间连成一个重点区域。白色内容区之间以浅灰分区，不增加卡片描边；金额使用深色强调，避免与当前进度争夺注意。排队中不显示底部操作按钮，其他状态按流程展示下一步操作。</p>
+      <p>用户可在到店签到成功前取消订单；门店可在服务完成前取消订单。已付款订单按实付金额原路全额退款，退款进度独立展示。</p>
       <p>顶部状态图标随订单状态切换，使用 Vitamin Icon 的付款、等待、时钟、进度和确认等通用图标，不使用特定装备元素，适用于不同服务品类。</p>
-      <p>预约成功直接进入此订单。门店与时间统一归入预约信息：待到店、排队中置于服务项目上方，已完成置于服务项目下方，已取消置于服务履约下方。扫码页面及签到结果仅为演示，不调用摄像头或门店系统。</p>
+      <p>预约成功直接进入此订单。门店与时间统一归入预约信息：待到店、排队中置于服务项目上方；服务中、已完成以列表形式置于订单信息下方；已取消置于服务履约下方。扫码页面及签到结果仅为演示，不调用摄像头或门店系统。</p>
       <section class="arrival-flow" aria-labelledby="arrival-flow-title">
         <h2 id="arrival-flow-title">预约到店流程</h2>
         <ol>
-          <li><strong>完成预约</strong><span>订单显示门店与到店时间</span></li>
-          <li><strong>到店扫码签到</strong><span>使用微信扫描门店签到二维码</span></li>
-          <li><strong>签到成功，进入排队</strong><span>查看排队号与预计等待时间</span></li>
+          <li><strong>支付后选择门店与时段</strong><span>选择城市、门店、日期和可约时段；预约成功后，订单详情显示确认的门店与到店时间。预约结果待确认时请勿重复提交，也不能签到。</span></li>
+          <li><strong>核对预约信息并按时到店</strong><span>出发前在订单详情确认门店地址与预约时间；预约提醒用于核对安排，不代表已经签到。</span></li>
+          <li><strong>扫描门店签到二维码</strong><span>到店后使用微信扫描门店提供的签到二维码；签到成功前，服务单仍为待到店。</span></li>
+          <li><strong>签到成功，进入排队</strong><span>订单显示排队号及预计等待信息，请留意门店叫号；扫码失败时联系门店协助，不要重复创建预约。</span></li>
+          <li><strong>门店开始服务</strong><span>门店开始处理后，服务单状态更新为“服务中”；可在订单详情查看服务进度。</span></li>
+          <li><strong>服务完成</strong><span>服务结束后订单状态更新为“已完成”，可在订单详情查看服务记录并在“我的订单”中查询历史订单。</span></li>
         </ol>
+        <p>取消分支：签到前可取消服务订单；如只需取消本次门店和时段，可单独取消预约，服务订单保留且不发起退款。已支付的服务订单取消后按实付金额原路全额退款；门店可在服务完成前取消订单。取消后可在订单详情查看退款处理中、成功或异常状态。</p>
       </section>
       <section class="prototype-controls" aria-labelledby="order-state-heading">
         <h2 id="order-state-heading">订单状态切换</h2>
@@ -187,6 +228,14 @@
           <button class="state-option" type="button" data-order-state="booking-unknown" aria-pressed="false">预约结果待确认（可能状态）</button>
         </div>
         <p class="control-feedback" id="order-state-feedback" role="status" aria-live="polite"></p>
+        <h3>退款状态演示</h3>
+        <p>仅切换退款结果演示，不连接订单或支付系统。</p>
+        <div class="state-options" role="group" aria-label="退款演示状态">
+          <button class="state-option" type="button" data-refund-state="processing">退款处理中</button>
+          <button class="state-option" type="button" data-refund-state="succeeded">退款成功</button>
+          <button class="state-option" type="button" data-refund-state="failed">退款异常</button>
+        </div>
+        <p class="control-feedback" id="refund-preview-feedback" role="status"></p>
         <h3 id="booking-preview-heading">预约资源与结果</h3>
         <p>在待预约状态下选择演示场景，再打开门店与时间选择；弹窗打开时也可切换。仅用于原型演示，不调用真实接口。</p>
         <div class="state-options" role="group" aria-labelledby="booking-preview-heading">
@@ -210,7 +259,7 @@
       </section>
       <h2>内容边界</h2>
       <ul><li>示例状态是已支付、待预约，不代表生产状态映射已确认。</li><li>服务图只帮助识别项目，不代替维修过程照片或检测报告。</li><li>无工单服务仍能查看服务单状态。</li></ul>
-      <p class="page-status warning">状态文案按 Spec 暂行映射展示；权威来源与同步 SLA 未定。无独立预约单，不提供更换预约；签收核销与资金处置暂缓。</p>
+      <p class="page-status warning">取消和退款均为本地演示；真实交易、取消并发校验、到账时效与通知能力待接入确认。权益处理不在本次范围内。</p>
       <nav class="page-flow-nav" aria-label="页面原型导航">
         <a aria-current="page" href="10-service-order-detail.html">10 服务单</a><a href="13-message-landing.html">13 消息落地</a>
       </nav>
@@ -242,7 +291,31 @@
     <p>预约时间属于这笔服务订单。当前不提供直接更换预约；请在订单内查看已有预约安排。</p>
     <div class="page-modal-actions"><button class="page-button" type="button" data-close-dialog autofocus>返回订单</button></div>
   </dialog>
-  <vitamin-dialog id="cancel-order-dialog"></vitamin-dialog>
+  <dialog class="page-modal cancellation-dialog" id="order-cancellation-confirm" aria-labelledby="order-cancellation-title" aria-describedby="order-cancellation-impact">
+    <h2 id="order-cancellation-title">确认取消订单？</h2>
+    <div class="cancellation-summary">
+      <strong id="order-cancellation-name"></strong>
+      <p id="order-cancellation-number"></p>
+      <p id="order-cancellation-booking" hidden></p>
+    </div>
+    <div class="cancellation-impact" id="order-cancellation-impact">
+      <p id="order-cancellation-refund"></p>
+      <p id="order-cancellation-booking-impact" hidden>本次预约也将一并取消。</p>
+    </div>
+    <label class="cancellation-reason-label" for="order-cancellation-reason">取消原因 <span>（必选）</span></label>
+    <select id="order-cancellation-reason" required autofocus>
+      <option value="">请选择取消原因</option>
+      <option value="不再需要服务">不再需要服务</option>
+      <option value="时间或门店不合适">时间或门店不合适</option>
+      <option value="门店无法提供服务">门店无法提供服务</option>
+      <option value="其他原因">其他原因</option>
+    </select>
+    <p id="order-cancellation-error" role="alert" hidden></p>
+    <div class="page-modal-actions">
+      <vitamin-button id="order-cancellation-back" type="button" variant="tertiary" size="l" width-fix-mode="widthFix" label="保留订单"></vitamin-button>
+      <vitamin-button id="order-cancellation-submit" type="button" variant="warn" size="l" width-fix-mode="widthFix" label="取消订单"></vitamin-button>
+    </div>
+  </dialog>
   <dialog class="page-modal" id="store-navigation-dialog" aria-labelledby="store-navigation-dialog-title">
     <h2 id="store-navigation-dialog-title">前往服务门店</h2>
     <p id="store-navigation-address">请确认门店信息后打开地图导航。</p>
@@ -269,22 +342,6 @@
         location.replace(url);
       }
     });
-    document.getElementById("order-cancel-action")?.addEventListener("click", async () => {
-      const result = await document.getElementById("cancel-order-dialog").showModal({
-        title: "取消这笔服务单？",
-        content: "仅待支付的服务单可在此取消。支付成功后，预约建立且到店扫码前可取消本次预约。",
-        cancelText: "保留",
-        confirmText: "确认",
-        confirmColor: "#C91C1C"
-      });
-      if (result.confirm) {
-        const url = new URL(location.href);
-        url.searchParams.set("demoState", "cancelled");
-        url.searchParams.set("paymentState", "unpaid");
-        url.searchParams.set("booking", "none");
-        location.replace(url);
-      }
-    });
     document.getElementById("order-store-contact")?.addEventListener("click", async () => {
       await document.getElementById("store-contact-dialog").showModal({
         title: "联系服务门店",
@@ -292,6 +349,7 @@
         showCancel: false,
         confirmText: "关闭"
       });
+      document.getElementById("order-contact-action")?.addEventListener("click", () => document.getElementById("order-store-contact").click());
     });
   </script>
   <script src="remaining-pages.js"></script>

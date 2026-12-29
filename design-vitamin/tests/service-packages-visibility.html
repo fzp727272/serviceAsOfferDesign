@@ -19,6 +19,14 @@ async function load(query, width = 375) {
 async function run() {
   for (const width of [320, 360, 375, 390]) {
     const doc = await load("", width);
+    assert(!doc.querySelector(".other-fulfillment"), `${width}px: 不应显示其他履约方式`);
+    assert(doc.querySelector(".hero-copy .service-summary").textContent === "在安全检查基础上，增加花鼓调节和多部位润滑", `${width}px: 应显示所选套餐简述`);
+    const guide = doc.querySelector(".maintenance-guide");
+    const summary = guide.querySelector("summary");
+    const guideStyle = getComputedStyle(guide);
+    const previous = guide.previousElementSibling;
+    assert(Math.abs(guide.getBoundingClientRect().top - previous.getBoundingClientRect().bottom - 8) < 1, `${width}px: 保养说明卡片间距应与其他卡片一致`);
+    assert(Math.abs(summary.getBoundingClientRect().top - guide.getBoundingClientRect().top - parseFloat(guideStyle.paddingTop)) < 1, `${width}px: 保养说明标题应从卡片内边距开始`);
     let rail = doc.querySelector(".service-options--cards");
     const cards = [...rail.querySelectorAll(".service-option")];
     const rect = rail.getBoundingClientRect();
@@ -30,6 +38,8 @@ async function run() {
     assert(!doc.querySelector(".service-options-hint"), `${width}px: 不应显示横滑提示`);
     assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, `${width}px: 页面不应横向溢出`);
     cards[0].click();
+    assert(doc.querySelector(".hero-copy .service-summary").textContent === "检查主要部件、紧固件并润滑链条", `${width}px: 简述应随套餐更新`);
+    assert(getComputedStyle(doc.querySelector(".hero-copy .service-summary")).color === getComputedStyle(doc.querySelector(".service-option-blurb")).color, `${width}px: 简述颜色应与套餐说明一致`);
     rail = doc.querySelector(".service-options--cards");
     rail.scrollLeft = rail.scrollWidth;
     await paint();

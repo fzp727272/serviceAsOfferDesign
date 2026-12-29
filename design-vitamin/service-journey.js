@@ -113,69 +113,6 @@
     location.replace(destination.href);
     return;
   }
-  const changeDialog = document.createElement("dialog");
-  changeDialog.className = "service-change-dialog";
-  changeDialog.setAttribute("aria-labelledby", "service-change-title");
-  changeDialog.innerHTML = `
-    <h2 id="service-change-title"></h2>
-    <p data-change-message></p>
-    <dl data-change-summary></dl>
-    <div class="service-change-actions">
-      <button type="button" data-change-close autofocus></button>
-      <button type="button" data-change-cancel>确认取消服务单</button>
-    </div>`;
-  document.body.append(changeDialog);
-  const closeChange = changeDialog.querySelector("[data-change-close]");
-  const cancelChange = changeDialog.querySelector("[data-change-cancel]");
-  let changeContext;
-  closeChange.addEventListener("click", () => changeDialog.close());
-  cancelChange.addEventListener("click", () => {
-    changeDialog.close();
-    const localCancel = document.querySelector("[data-cancel-order]");
-    if (localCancel) {
-      localCancel.click();
-    } else {
-      const destination = new URL("10-service-order-detail.html", location.href);
-      destination.search = changeContext.toString();
-      destination.searchParams.set("demoState", "cancelled");
-      destination.searchParams.set("paymentState", "unpaid");
-      destination.searchParams.set("booking", "none");
-      destination.searchParams.delete("change");
-      location.assign(destination.href);
-    }
-  });
-  const openChange = (kind, context) => {
-    changeContext = context;
-    const state = context.get("demoState");
-    const booking = context.get("booking");
-    const blocked = context.has("serviceState") || context.get("checkin") === "done" ||
-      ["queued", "active", "completed", "cancelled", "payment-unknown", "booking-unknown"].includes(state);
-    const canChange = !blocked && context.get("context") !== "benefit" && booking !== "created" && booking !== "unknown" &&
-        (context.get("paymentState") === "unpaid" || state === "unpaid" ||
-          (!context.has("paymentState") && !context.has("booking") && !state));
-    changeDialog.querySelector("h2").textContent = canChange ? "取消这笔待付款服务单？" : "当前服务单不可取消";
-    changeDialog.querySelector("[data-change-message]").textContent = canChange
-        ? "取消后将不再继续支付。本原型只展示交互，不会变更真实订单。"
-        : context.get("paymentState") === "unknown" || state === "payment-unknown"
-          ? "支付结果待确认，暂不能取消服务单。请查看订单状态，勿重复支付。"
-          : "仅待付款服务单可取消。已支付订单在预约成功、扫码签到前可取消本次预约，服务单仍保留。";
-    closeChange.textContent = canChange ? "保留服务单" : "知道了";
-    cancelChange.hidden = !canChange;
-    const summary = changeDialog.querySelector("[data-change-summary]");
-    summary.replaceChildren();
-    if (canChange) {
-      const rows = [["服务", context.get("name") || "自行车标准保养套餐"]];
-      rows.forEach(([label, value]) => {
-        const term = document.createElement("dt");
-        const detail = document.createElement("dd");
-        term.textContent = label;
-        detail.textContent = value;
-        summary.append(term, detail);
-      });
-    }
-    summary.hidden = !canChange;
-    changeDialog.showModal();
-  };
   document.addEventListener("click", event => {
     const link = event.target.closest("a[href]");
     if (!link) return;
@@ -188,7 +125,10 @@
     if (!link.closest(".journey-panel")) {
       destination.searchParams.forEach((value, key) => context.set(key, value));
     }
-    openChange(kind, context);
+    const order = new URL("10-service-order-detail.html", location.href);
+    order.search = context.toString();
+    order.searchParams.set("change", "cancel");
+    location.assign(order.href);
   }, true);
   if (file === "index.html") return;
   if (params.has("change")) {
@@ -197,7 +137,7 @@
     destination.searchParams.delete("change");
     history.replaceState(null, "", destination);
     if (kind === "cancel") {
-      setTimeout(() => openChange(kind, new URLSearchParams(location.search)), 0);
+      setTimeout(() => document.querySelector("#order-cancel-action")?.click(), 0);
     }
   }
   const purchasePages = ["05-order-checkout.html", "05-payment-result.html", "06-appointment-result.html", "07-appointment-detail-cancel.html", "08-reschedule-review.html", "10-service-order-detail.html", "11-service-cancel-review.html", "08-appointment-result.html", "09-appointment-detail-cancel.html", "10-reschedule-review.html", "12-service-order-detail.html", "13-service-cancel-review.html"];
@@ -259,6 +199,21 @@
     thumb.replaceChildren(image);
   });
   const setText = (selector, text) => root.querySelectorAll(selector).forEach(node => { node.textContent = text; });
+  let savedCancellation = null;
+  if (file === "10-service-order-detail.html" && params.has("order")) {
+    try {
+      savedCancellation = window.OrderCancellation.get(params.get("order"));
+      if (savedCancellation) {
+        ["context", "store", "storeId", "city", "date"].forEach(key => {
+          if (savedCancellation[key]) params.set(key, savedCancellation[key]);
+        });
+        if (savedCancellation.bookingTime) params.set("time", savedCancellation.bookingTime);
+      }
+    } catch (error) {
+      console.error("读取取消演示记录失败", error);
+      root.querySelector("#cancellation-storage-error").hidden = false;
+    }
+  }
   const equipmentHints = {
     bike: "可用于自行车，到店时确认具体型号",
     badminton: "可用于羽毛球，到店时确认具体型号",
@@ -306,7 +261,6 @@
     if (label === "预约") value.textContent = `${appointment} ${store}`;
     if (label === "装备" && params.has("equipment")) value.textContent = params.get("equipment");
     if (label === "实付金额" && value.id !== "payment-amount" && Number.isFinite(Number(params.get("price"))) && params.has("price")) value.textContent = `¥${Number(params.get("price")).toFixed(2)}`;
-    if (label === "实付金额" && value.id !== "payment-amount" && params.get("payment") === "points" && params.has("price") && Number.isFinite(Number(params.get("price")))) value.textContent = `${Math.round(Number(params.get("price")) * 100).toLocaleString("zh-CN")} 燃值`;
     if (["交易", "交易状态"].includes(label) && params.get("context") === "benefit") value.textContent = "权益兑换，无需支付";
     if (["交易", "交易状态"].includes(label) && params.get("paymentState") === "unpaid") value.textContent = "待支付";
   });
@@ -370,8 +324,11 @@
       booked: { title: "预约成功", description: "门店和到店时间已确认，请按时携带装备到店。", state: "booked" },
       reminder: { title: "即将到预约时间", description: "请核对门店与预约时间，到店后扫描门店签到二维码。", state: "booked" },
       queued: { title: "签到成功，开始排队", description: "请留意门店叫号，排队编号和预计等待时间如下。", state: "queued" },
-      completed: { title: "服务已完成", description: "本次服务已完成，您可以查看服务记录。", state: "completed" },
-      cancelled: { title: "服务订单已取消", description: "这笔服务订单已取消。此消息不表示退款或权益即时恢复。", state: "cancelled" },
+      completed: { title: "服务已完成", description: "本次服务已完成，您可以查看订单详情。", state: "completed" },
+      cancelled: { title: "服务订单已取消", description: "这笔服务订单已取消，请在订单详情查看资金处理进度。", state: "cancelled" },
+      "store-cancelled": { title: "门店已取消服务订单", description: "门店已取消这笔服务订单，请在订单详情查看原因和资金处理进度。", state: "cancelled", paid: true },
+      "refund-succeeded": { title: "退款成功", description: "退款已原路退回，请在订单详情查看退款信息。此消息仅为演示。", state: "cancelled", paid: true, refund: "succeeded" },
+      "refund-failed": { title: "退款处理异常", description: "退款尚未完成，请在订单详情查看处理提示。此消息仅为演示。", state: "cancelled", paid: true, refund: "failed" },
     };
     let messageEvent = params.get("messageEvent") || (params.get("serviceState") === "completed" ? "completed" : booked ? "booked" : "order-created");
     const renderMessage = () => {
@@ -402,7 +359,11 @@
       ["serviceState", "checkin", "bookingResult", "messageEvent"].forEach(key => destination.searchParams.delete(key));
       destination.searchParams.set("demoState", item.state);
       destination.searchParams.set("booking", ["booked", "queued", "completed"].includes(item.state) ? "created" : "none");
-      destination.searchParams.set("paymentState", ["unpaid", "cancelled"].includes(item.state) ? "unpaid" : "paid");
+      destination.searchParams.set("paymentState", item.state === "unpaid" ? "unpaid" : item.state === "cancelled" ? (item.paid || params.get("paymentState") === "paid" ? "paid" : "unpaid") : "paid");
+      if (messageEvent === "store-cancelled") destination.searchParams.set("cancelSource", "store");
+      else destination.searchParams.delete("cancelSource");
+      if (item.refund) destination.searchParams.set("refundState", item.refund);
+      else destination.searchParams.delete("refundState");
       if (item.state === "queued") destination.searchParams.set("checkin", "done");
       link.dataset.destination = destination.href;
       link.setAttribute("label", "查看这笔服务订单");
@@ -430,13 +391,13 @@
       root.querySelector("#cancel-appointment-action").hidden = true;
     }
     if (file.endsWith("service-order-detail.html")) {
-      const initialState = params.get("demoState") ||
-        (params.get("checkin") === "done" ? "queued" :
-          params.get("paymentState") === "unknown" ? "payment-unknown" :
+      const initialState = params.get("demoState") === "cancelled" ? "cancelled" :
+        params.get("serviceState") === "completed" ? "completed" :
+          params.get("serviceState") === "active" ? "active" :
+            params.get("checkin") === "done" ? "queued" :
+              params.get("demoState") || (params.get("paymentState") === "unknown" ? "payment-unknown" :
           booking === "unknown" ? "booking-unknown" :
           params.get("paymentState") === "unpaid" ? "unpaid" :
-          params.get("serviceState") === "completed" ? "completed" :
-            params.get("serviceState") === "active" ? "active" :
               booking === "cancelled" ? "booking-cancelled" : booked ? "booked" : "pending");
       const orderStates = {
         unpaid: { tag: "待付款", heading: "订单待支付", appointment: "尚未创建", location: "选择后显示", payment: "待支付", progress: 0, action: "继续支付", href: "05-order-checkout.html", ticket: false },
@@ -465,6 +426,22 @@
         "booking-unknown": "attention",
       };
       let state = orderStates[initialState] ? initialState : "pending";
+      const cancellation = window.OrderCancellation;
+      const isCurrentDetail = file === "10-service-order-detail.html";
+      let cancelRecord = savedCancellation;
+      if (cancelRecord) state = "cancelled";
+      let previewCancelSource = state === "cancelled" ? params.get("cancelSource") : null;
+      let cancelledPaid = cancelRecord ? cancelRecord.paid : params.get("paymentState") === "paid";
+      let cancelledBooking = cancelRecord ? cancelRecord.booking : params.get("cancelledBooking");
+      const requestedRefundState = cancellation?.normalizeRefundState(params.get("refundState"));
+      let refundState = cancelRecord?.refundState || (Object.hasOwn(cancellation?.refundLabels || {}, requestedRefundState) ? requestedRefundState : "processing");
+      const previewTimes = {
+        cancelled: "2026-10-24 10:40:00（示例）",
+        initiated: "2026-10-24 10:40:10（示例）",
+        processing: "2026-10-24 10:42:00（示例）",
+        succeeded: "2026-10-24 11:10:00（示例）",
+        failed: "2026-10-24 11:10:00（示例）",
+      };
       const primaryAction = root.querySelector("#order-primary-action");
       const resultDialog = document.querySelector("#booking-result-dialog");
       const showBookingResult = result => {
@@ -483,6 +460,12 @@
       let copyToastTimer;
       if (file === "10-service-order-detail.html") {
         const scanDemo = document.querySelector("#scan-demo");
+        const refundPopup = root.querySelector("#refund-history-popup");
+        root.querySelector("#refund-entry").addEventListener("click", () => {
+          refundPopup.open();
+          refundPopup.querySelector(".vitamin-popup__close").focus();
+        });
+        root.querySelector("#refund-history-close").addEventListener("click", () => refundPopup.close());
         root.querySelector("#order-checkin-action").addEventListener("click", () => {
           if (!scanDemo.open) scanDemo.showModal();
         });
@@ -547,26 +530,143 @@
         state = "cancelled";
         renderOrderState();
       });
+      if (isCurrentDetail) {
+        const dialog = document.querySelector("#order-cancellation-confirm");
+        const reason = document.querySelector("#order-cancellation-reason");
+        const errorMessage = document.querySelector("#order-cancellation-error");
+        function clearReasonError() {
+          reason.removeAttribute("aria-invalid");
+          reason.removeAttribute("aria-describedby");
+          errorMessage.hidden = true;
+        }
+        reason.addEventListener("change", () => {
+          if (reason.value && reason.hasAttribute("aria-invalid")) clearReasonError();
+        });
+        root.querySelector("#order-cancel-action").addEventListener("click", () => {
+          if (!cancellation.canCancel(state)) return;
+          reason.value = "";
+          clearReasonError();
+          const booked = state === "booked";
+          const bookingSummary = dialog.querySelector("#order-cancellation-booking");
+          dialog.querySelector("#order-cancellation-name").textContent = params.get("name") || "自行车标准保养套餐";
+          dialog.querySelector("#order-cancellation-number").textContent = `订单号 ${params.get("order") || "SO-2601024"}`;
+          bookingSummary.textContent = booked ? `${store} · ${appointment}` : "";
+          bookingSummary.hidden = !booked;
+          dialog.querySelector("#order-cancellation-booking-impact").hidden = !booked;
+          const amount = Number(params.get("price") || 199.9);
+          dialog.querySelector("#order-cancellation-refund").textContent = params.get("context") === "benefit"
+            ? "本单无支付交易，无需退款。"
+            : state === "unpaid"
+            ? "订单未支付，无需退款。"
+            : Number.isFinite(amount) && amount >= 0 && amount < 1e21
+            ? `实付 ¥${amount.toFixed(2)} 将全额退回原支付渠道。`
+            : "订单金额异常，暂不能取消，请核对订单。";
+          dialog.showModal();
+        });
+        document.querySelector("#order-cancellation-back").addEventListener("click", () => dialog.close());
+        document.querySelector("#order-cancellation-submit").addEventListener("click", () => {
+          if (!cancellation.canCancel(state)) {
+            errorMessage.textContent = "订单状态已变化，当前不能取消，请重新查看订单。";
+            errorMessage.hidden = false;
+            return;
+          }
+          if (!reason.value) {
+            errorMessage.textContent = "请选择取消原因。";
+            errorMessage.hidden = false;
+            reason.setAttribute("aria-invalid", "true");
+            reason.setAttribute("aria-describedby", errorMessage.id);
+            reason.focus();
+            return;
+          }
+          const amount = Number(params.get("price") || 199.9);
+          const paid = state !== "unpaid" && params.get("context") !== "benefit";
+          if (paid && (!Number.isFinite(amount) || amount < 0 || amount >= 1e21)) {
+            errorMessage.textContent = "订单金额异常，暂不能取消，请核对订单。";
+            errorMessage.hidden = false;
+            return;
+          }
+          const now = new Date().toLocaleString("zh-CN", { hour12: false });
+          const record = {
+            order: params.get("order") || "SO-2601024",
+            context: params.get("context") || "purchase",
+            store,
+            storeId: params.get("storeId"),
+            city,
+            date,
+            bookingTime: time,
+            paid,
+            amount: paid ? amount : null,
+            booking: ["booked", "queued", "active"].includes(state) ? "created" : "none",
+            actor: "customer",
+            reason: reason.value,
+            time: now,
+            refundState: paid ? "processing" : null,
+            refundUpdatedAt: paid ? now : null,
+            refundEvents: paid ? [{ state: "initiated", time: now }, { state: "processing", time: now }] : [],
+          };
+          try {
+            cancellation.save(record);
+          } catch (error) {
+            console.error("保存取消演示记录失败", error);
+            errorMessage.textContent = "无法保存本地演示记录，请检查浏览器存储后重试。";
+            errorMessage.hidden = false;
+            return;
+          }
+          cancelRecord = record;
+          cancelledPaid = record.paid;
+          cancelledBooking = record.booking;
+          refundState = record.refundState;
+          state = "cancelled";
+          dialog.close();
+          renderOrderState();
+        });
+        document.querySelectorAll("[data-refund-state]").forEach(button => {
+          button.addEventListener("click", () => {
+            const feedback = document.querySelector("#refund-preview-feedback");
+            if (state !== "cancelled" || !cancelledPaid) {
+              feedback.textContent = "请先查看已支付且已取消的订单，再切换退款演示状态。";
+              return;
+            }
+            const nextState = button.dataset.refundState;
+            if (nextState !== refundState && cancelRecord) {
+              const now = new Date().toLocaleString("zh-CN", { hour12: false });
+              const nextRecord = { ...cancelRecord, refundState: nextState, refundUpdatedAt: now, refundEvents: [...cancellation.refundEvents(cancelRecord), { state: nextState, time: now }] };
+              try {
+                cancellation.save(nextRecord);
+              } catch (error) {
+                console.error("保存退款演示状态失败", error);
+                feedback.textContent = "无法保存本地退款演示状态，请检查浏览器存储。";
+                return;
+              }
+              cancelRecord = nextRecord;
+            }
+            refundState = nextState;
+            feedback.textContent = "仅切换本地演示状态，不代表实际退款结果。";
+            renderOrderState();
+          });
+        });
+      }
       const renderOrderState = () => {
         const current = orderStates[state];
         const statusSymbol = root.querySelector(".order-status-symbol");
         statusSymbol.dataset.state = state;
         statusSymbol.querySelector("vitamin-icon").setAttribute("name", statusIcons[state]);
         setText("#order-status-tag", current.tag);
-        setText("#order-status-heading", current.heading);
-        setText("#order-transaction-status", current.payment);
+        const storeCancelled = state === "cancelled" && (cancelRecord ? cancelRecord.actor === "store" : previewCancelSource === "store");
+        setText("#order-status-heading", storeCancelled ? "门店已取消订单" : current.heading);
+        const noTransaction = params.get("context") === "benefit";
+        setText("#order-transaction-status", state === "cancelled" ? cancelledPaid ? "已支付" : noTransaction ? "无支付交易" : "未支付" : current.payment);
         setText("#order-payment-method", params.get("context") === "benefit"
           ? "权益兑换"
           : state === "payment-unknown" ? "待确认"
-            : state === "unpaid" || state === "cancelled" ? "未支付"
-              : params.get("payment") === "points" ? "燃值抵扣" : "微信支付");
-        const unpaid = state === "unpaid" || state === "cancelled";
-        const amount = Number(params.get("price") || 199.9);
-        setText("#order-amount-label", state === "cancelled" ? "支付说明" : unpaid ? "待付金额" : state === "payment-unknown" ? "订单金额" : "实付金额");
-        const orderAmount = state === "cancelled" ? "未支付，无需退款" :
+            : state === "unpaid" || (state === "cancelled" && !cancelledPaid) ? "未支付"
+              : "微信支付");
+        const unpaid = state === "unpaid" || (state === "cancelled" && !cancelledPaid);
+        const amount = state === "cancelled" && cancelRecord?.paid ? cancelRecord.amount : Number(params.get("price") || 199.9);
+        setText("#order-amount-label", state === "cancelled" && !cancelledPaid ? "支付说明" : unpaid ? "待付金额" : state === "payment-unknown" ? "订单金额" : "实付金额");
+        const orderAmount = state === "cancelled" && !cancelledPaid ? noTransaction ? "无支付交易" : "未支付，无需退款" :
           params.get("context") === "benefit" ? "权益兑换，无需支付" :
-          Number.isFinite(amount) && amount >= 0 && amount < 1e21 ? params.get("payment") === "points"
-            ? `${Math.round(amount * 100).toLocaleString("zh-CN")} 燃值` : amount : "金额异常，请核对订单";
+          Number.isFinite(amount) && amount >= 0 && amount < 1e21 ? amount : "金额异常，请核对订单";
         if (file === "10-service-order-detail.html") {
           window.PrototypePrice.render(root.querySelector("#order-amount"), orderAmount, {size: "large"});
         } else {
@@ -574,7 +674,7 @@
         }
         setText("#order-source", params.get("context") === "benefit" ? "装备权益兑换" : "线上购买");
         setText("#order-equipment", params.get("equipment") || "未指定，到店时确认");
-        setText("#order-appointment-status", current.appointment);
+        setText("#order-appointment-status", state === "cancelled" && cancelledBooking === "created" ? "已取消" : current.appointment);
         setText("#order-appointment-location", current.location);
         setText("#order-store-name", store);
         setText("#order-store-address", storeLocation.address);
@@ -588,35 +688,99 @@
           : !["queued", "completed"].includes(state);
         primaryAction.hidden = !hasPrimaryAction;
         if (hasPrimaryAction) {
-          const action = isCurrentOrderDetail && state === "completed" ? "查看更多服务" : current.action;
+          const action = isCurrentOrderDetail && state === "pending" ? "去预约" : isCurrentOrderDetail && state === "completed" ? "查看更多服务" : current.action;
           const href = isCurrentOrderDetail && state === "completed" ? "01-service-entry.html?scenario=all" : current.href;
           primaryAction.setAttribute("label", action);
           primaryAction.dataset.destination = current.outline ? new URL(href, location.href).href : withContext(href).href;
           primaryAction.classList.toggle("brand-outline", Boolean(current.outline));
           primaryAction.toggleAttribute("data-fresh-start", Boolean(current.outline));
         }
-        root.querySelector("#order-cancel-action").hidden = state !== "unpaid";
+        const canCancelOrder = isCurrentDetail ? cancellation.canCancel(state) : state === "unpaid";
+        const canContact = isCurrentDetail && (["queued", "active"].includes(state) || (state === "cancelled" && cancelledPaid && refundState === "failed"));
+        root.querySelector("#order-cancel-action").hidden = !canCancelOrder;
+        root.querySelector("#order-cancel-action").setAttribute("label", "取消订单");
+        if (isCurrentDetail) {
+          root.querySelector("#order-contact-action").hidden = !canContact;
+          const refundEntryRow = root.querySelector("#refund-entry-row");
+          refundEntryRow.hidden = state !== "cancelled";
+          const refundPopup = root.querySelector("#refund-history-popup");
+          if (state !== "cancelled" && refundPopup.querySelector("dialog")?.open) refundPopup.close();
+          refundEntryRow.dataset.status = refundPopup.dataset.status = cancelledPaid ? refundState : "none";
+          const refundLabel = cancelledPaid ? cancellation.refundLabels[refundState] : "无需退款";
+          const refundEntry = root.querySelector("#refund-entry");
+          refundEntry.setAttribute("label", refundLabel);
+          refundEntry.setAttribute("aria-label", `查看退款记录，${refundLabel}`);
+          const events = cancelRecord ? cancellation.refundEvents(cancelRecord) : [];
+          const recordedTimes = Object.fromEntries(["initiated", "processing", "succeeded", "failed"].map(eventState => [
+            eventState, [...events].reverse().find(event => event.state === eventState)?.time,
+          ]));
+          recordedTimes.cancelled = cancelRecord?.time;
+          const timelineStates = ["cancelled", "initiated", "processing", ...(["succeeded", "failed"].includes(refundState) ? [refundState] : [])];
+          const eventTime = eventState => {
+            if (recordedTimes[eventState]) return recordedTimes[eventState];
+            if (!cancelRecord) return previewTimes[eventState] || "记录未提供";
+            const index = timelineStates.indexOf(eventState);
+            const adjacent = index < 0 ? [] : [...timelineStates.slice(0, index).reverse(), ...timelineStates.slice(index + 1)];
+            const anchor = adjacent.map(key => recordedTimes[key]).find(Boolean);
+            return anchor ? `${anchor}（示例）` : previewTimes[eventState] || "记录未提供";
+          };
+          setText("#cancel-actor", cancelRecord ? cancelRecord.actor === "store" ? "门店" : "用户" : storeCancelled ? "门店" : "演示状态，未指定");
+          setText("#cancel-time", eventTime("cancelled"));
+          setText("#cancel-reason", cancelRecord?.reason || "演示状态，未指定");
+          setText("#refund-cancel-event", storeCancelled ? "门店已取消订单" : cancelRecord ? "用户已取消订单" : "订单已取消");
+          setText("#refund-status", cancelledPaid && refundState === "failed" ? "退款异常，请联系门店" : refundLabel);
+          setText("#refund-time", eventTime(refundState));
+          root.querySelector("#refund-time-row").hidden = !cancelledPaid;
+          root.querySelector("#refund-processing-event").hidden = !cancelledPaid || !["succeeded", "failed"].includes(refundState);
+          root.querySelector("#refund-initiation-event").hidden = !cancelledPaid;
+          setText("#refund-processing-time", eventTime("processing"));
+          setText("#refund-initiation-time", eventTime("initiated"));
+          root.querySelector("#refund-amount-row").hidden = !cancelledPaid;
+          root.querySelector("#refund-channel-row").hidden = !cancelledPaid;
+          setText("#refund-amount", typeof orderAmount === "number" ? `¥${orderAmount.toFixed(2)}` : orderAmount);
+          const refundNote = root.querySelector("#refund-note");
+          refundNote.hidden = cancelledPaid && refundState === "succeeded";
+          setText("#refund-note", !cancelledPaid ? noTransaction ? "本单无支付交易。" : "订单未支付，无需退款。" :
+            refundState === "succeeded" ? "" :
+              refundState === "failed" ? "退款尚未完成，请联系门店或客服核实。" :
+                "全额原路退回，实际处理及到账时间待确认。");
+          document.querySelectorAll("[data-refund-state]").forEach(button => button.setAttribute("aria-pressed", String(state === "cancelled" && cancelledPaid && button.dataset.refundState === refundState)));
+        }
         const footActions = root.querySelector("#order-foot-actions");
-        footActions.hidden = !hasPrimaryAction && !(isCurrentOrderDetail && state === "booked");
-        footActions.classList.toggle("single-action", state !== "unpaid");
-        root.querySelector("#service-record").hidden = state !== "completed";
+        footActions.hidden = !hasPrimaryAction && !canCancelOrder && !canContact;
+        footActions.classList.toggle("single-action", Number(hasPrimaryAction) + Number(canCancelOrder) + Number(canContact) + Number(state === "booked") === 1);
+        const showHistoryBooking = isCurrentOrderDetail && (["active", "completed"].includes(state) || (state === "cancelled" && cancelledBooking === "created"));
+        if (!isCurrentOrderDetail) root.querySelector("#service-record").hidden = state !== "completed";
         root.querySelector("#store-queue-result").hidden = state !== "queued";
-        const hasAppointment = ["booked", "queued", "active", "completed", "booking-cancelled"].includes(state);
+        const hasAppointment = ["booked", "queued", "active", "completed", "booking-cancelled"].includes(state) || (state === "cancelled" && cancelledBooking === "created");
         const appointmentDetails = root.querySelector("#order-store-details");
         const bookingSummary = root.querySelector("#booking-summary");
         const serviceDetails = root.querySelector("#order-service-details");
         const fulfillment = root.querySelector("#order-fulfillment");
-        const bookingCancelled = state === "booking-cancelled";
+        const bookingCancelled = state === "booking-cancelled" || (state === "cancelled" && cancelledBooking === "created");
         setText("#order-booking-title", bookingCancelled ? "已取消预约" : "预约信息");
         appointmentDetails.classList.toggle("is-cancelled", bookingCancelled);
         appointmentDetails.hidden = !hasAppointment;
+        if (isCurrentOrderDetail) {
+          const bookingList = root.querySelector("#order-booking-list");
+          const storeCard = appointmentDetails.querySelector(".order-store-card");
+          setText("#history-booking-time", appointment);
+          setText("#history-booking-contact", root.querySelector("#order-booking-contact").textContent);
+          setText("#history-booking-store", store);
+          setText("#history-booking-address", storeLocation.address);
+          setText("#history-booking-hours", storeLocation.hours);
+          bookingList.hidden = !showHistoryBooking;
+          storeCard.hidden = showHistoryBooking;
+        }
         const orderCancelled = state === "cancelled";
         const bookingCancelledNote = root.querySelector("#booking-cancelled-note");
-        bookingCancelledNote.hidden = !bookingCancelled;
-        bookingCancelledNote.textContent = bookingCancelled ? current.feedback : "";
+        bookingCancelledNote.hidden = state !== "booking-cancelled";
+        bookingCancelledNote.textContent = state === "booking-cancelled" ? current.feedback : "";
         bookingSummary.hidden = hasAppointment;
         if (bookingCancelled) {
           fulfillment.after(appointmentDetails);
+        } else if (showHistoryBooking) {
+          root.querySelector("#order-information").after(appointmentDetails);
         } else if (state === "completed") {
           serviceDetails.after(appointmentDetails);
         } else {
@@ -632,7 +796,8 @@
         const cancelFeedback = root.querySelector("#cancel-feedback");
         const statusMessage = root.querySelector("#order-status-message");
         const inlinePaymentFeedback = isCurrentOrderDetail && state === "payment-unknown";
-        const message = inlinePaymentFeedback ? current.feedback : current.statusMessage;
+        const message = inlinePaymentFeedback ? current.feedback : current.statusMessage ||
+          (["queued", "active"].includes(state) ? "签到后不能自助取消订单，如需取消请联系门店处理。" : "");
         statusMessage.hidden = !message;
         statusMessage.textContent = message || "";
         const hasCancelFeedback = Boolean(current.feedback) && !bookingCancelled && !orderCancelled && !inlinePaymentFeedback;
@@ -660,7 +825,7 @@
         } else {
           delete primaryAction.dataset.external;
         }
-        root.querySelector("#order-timeline").closest(".page-section").hidden = unpaid || current.progress < 0;
+        root.querySelector("#order-timeline").closest(".page-section").hidden = unpaid || state === "cancelled" || current.progress < 0;
         root.querySelectorAll("#order-timeline .page-timeline-item").forEach((item, index) => {
           const progress = state === "completed" ? 4 : current.progress;
           item.classList.toggle("current", index === progress);
@@ -673,7 +838,15 @@
         const next = new URL(location.href);
         next.searchParams.set("demoState", state);
         next.searchParams.set("paymentState", state === "payment-unknown" ? "unknown" : unpaid ? "unpaid" : "paid");
+        if (state === "cancelled" && cancelRecord) next.searchParams.set("order", cancelRecord.order);
+        if (state === "cancelled" && cancelledPaid) next.searchParams.set("refundState", refundState);
+        else next.searchParams.delete("refundState");
         next.searchParams.set("booking", state === "booking-unknown" ? "unknown" : ["booked", "queued", "active", "completed"].includes(state) ? "created" : ["booking-cancelled", "booking-expired"].includes(state) ? "cancelled" : "none");
+        if (state === "cancelled" && cancelledBooking === "created") next.searchParams.set("cancelledBooking", "created");
+        else next.searchParams.delete("cancelledBooking");
+        if (isCurrentDetail) next.searchParams.delete("actor");
+        if (state === "cancelled" && !cancelRecord && previewCancelSource === "store") next.searchParams.set("cancelSource", "store");
+        else next.searchParams.delete("cancelSource");
         ["bookingResult", "result", "reschedule", "oldDate", "oldTime", "oldCity", "oldStore", "notice"].forEach(key => next.searchParams.delete(key));
         if (state === "queued") next.searchParams.set("checkin", "done");
         else next.searchParams.delete("checkin");
@@ -688,6 +861,13 @@
       };
       document.querySelectorAll("[data-order-state]").forEach(button => {
         button.addEventListener("click", () => {
+          if (button.dataset.orderState === "cancelled" && state !== "cancelled") {
+            cancelledPaid = state !== "unpaid" && state !== "payment-unknown";
+            cancelledBooking = ["booked", "queued", "active"].includes(state) ? "created" : "none";
+            cancelRecord = null;
+            refundState = "processing";
+          }
+          if (button.dataset.orderState !== state) previewCancelSource = null;
           state = button.dataset.orderState;
           renderOrderState();
         });
@@ -717,8 +897,8 @@
         });
       });
       renderOrderState();
-      if (bookingResult && params.get("selectBooking") !== "1") showBookingResult(bookingResult);
-      if (params.get("selectBooking") === "1") {
+      if (state !== "cancelled" && bookingResult && params.get("selectBooking") !== "1") showBookingResult(bookingResult);
+      if (state !== "cancelled" && params.get("selectBooking") === "1") {
         const current = new URL(location.href);
         current.searchParams.delete("selectBooking");
         history.replaceState(null, "", current);

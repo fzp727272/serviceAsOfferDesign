@@ -1,11 +1,12 @@
 const orders = [
       { number: "DX20240905102", status: "待付款", title: "自行车基础保养", equipment: "Rockrider ST 530", store: "迪卡侬上海五角场店", price: "199", image: "order-bike-pending.png", actions: ["取消服务", "立即付款"] },
-      { number: "DX20240905102", status: "待预约", title: "自行车基础保养", equipment: "Rockrider ST 530", store: "迪卡侬上海五角场店", price: "199", image: "order-bike-awaiting.png", actions: ["立即预约"] },
-      { number: "DX20240905101", status: "待到店", title: "自行车基础保养", equipment: "Rockrider ST 530", store: "迪卡侬上海五角场店", price: "199", image: "order-bike-awaiting.png", appointment: "9月5日 周六 · 14:00 到店", actions: ["查看预约"] },
-      { number: "DX20240908339", status: "待到店", benefit: "新车安装权益", title: "自行车新车安装", equipment: "Riverside Touring", store: "迪卡侬上海花木店", image: "order-bike-install.png", appointment: "9月8日 · 10:00 到店", actions: ["查看预约"] },
-      { number: "DX20240908126", status: "排队中", title: "自行车基础保养", equipment: "Rockrider ST 530", store: "迪卡侬上海五角场店", price: "199", image: "order-bike-awaiting.png", appointment: "已签到 · 排队号 A-023 · 预计等待约 20 分钟", actions: ["查看订单"] },
-      { number: "DX20240905088", status: "服务中", title: "自行车维修", equipment: "Specialized Allez", store: "迪卡侬上海五角场店", image: "order-bike-repair.png", warning: "有新的维修方案需要确认", actions: ["查看并确认"] },
+      { number: "DX20240905103", status: "待预约", title: "自行车基础保养", equipment: "Rockrider ST 530", store: "迪卡侬上海五角场店", price: "199", image: "order-bike-awaiting.png", actions: ["取消服务", "立即预约"] },
+      { number: "DX20240905101", status: "待到店", title: "自行车基础保养", equipment: "Rockrider ST 530", store: "迪卡侬上海五角场店", price: "199", image: "order-bike-awaiting.png", appointment: "9月5日 周六 · 14:00 到店", actions: ["取消服务", "查看预约"] },
+      { number: "DX20240908339", status: "待到店", benefit: "新车安装权益", title: "自行车新车安装", equipment: "Riverside Touring", store: "迪卡侬上海花木店", image: "order-bike-install.png", appointment: "9月8日 · 10:00 到店", actions: ["取消服务", "查看预约"] },
+      { number: "DX20240908126", status: "排队中", title: "自行车基础保养", equipment: "Rockrider ST 530", store: "迪卡侬上海五角场店", price: "199", image: "order-bike-awaiting.png", appointment: "已签到 · 排队号 A-023", actions: ["查看订单"] },
+      { number: "DX20240905088", status: "服务中", title: "自行车维修", equipment: "Specialized Allez", store: "迪卡侬上海五角场店", image: "order-bike-repair.png", actions: ["查看并确认"] },
       { number: "DX20240821004", status: "已完成", title: "羽毛球拍穿线", equipment: "PERFLY BR 990", store: "上海五角场店", image: "order-badminton.png", actions: ["查看记录", "再次穿线"] },
+      { number: "DX20240821005", status: "已取消", title: "自行车基础保养", equipment: "Rockrider ST 530", store: "迪卡侬上海五角场店", price: "199", image: "order-bike-awaiting.png", refundState: "processing", cancelSource: "store", paid: true, actions: ["查看订单"] },
     ];
     const filters = [
       { id: "all", label: "全部", count: "20" },
@@ -36,7 +37,7 @@ const orders = [
         ${order.benefit ? `<p class="order-benefit">${escapeHtml(order.benefit)}</p>` : ""}
         <div class="order-card-body"><img src="assets/figma/${order.image}" alt="" width="64" height="64"><div class="order-service-copy"><strong>${escapeHtml(order.title)}</strong><small>设备：${escapeHtml(order.equipment)}</small><small>门店：${escapeHtml(order.store)}</small></div></div>
         ${order.appointment ? `<div class="order-info-banner">${escapeHtml(order.appointment)}</div>` : ""}
-        ${order.warning ? `<div class="order-info-banner">ⓘ ${escapeHtml(order.warning)}</div>` : ""}
+        ${order.status === "已取消" ? `<div class="order-info-banner">${order.cancelSource === "store" ? "门店已取消 · " : ""}${escapeHtml(order.paid ? window.OrderCancellation.refundLabels[order.refundState] : order.benefit ? "无支付交易" : "未支付，无需退款")}</div>` : ""}
         <div class="order-card-foot">${order.benefit ? '<strong class="order-benefit-label">免费权益</strong>' : order.price ? `<strong class="order-price"><vitamin-price price="${escapeHtml(order.price)}" size="large" fixed="2"></vitamin-price></strong>` : "<span></span>"}<div class="order-card-foot-actions">${order.actions.map(action => `<vitamin-button type="button" class="order-action" variant="${action === primaryActions[order.status] ? "primary" : "secondary"}" size="s" shape="squared" label="${escapeHtml(action)}" data-order-index="${orders.indexOf(order)}" data-order-action="${escapeHtml(action)}"></vitamin-button>`).join("")}</div></div>
       </article>`;
     }
@@ -63,13 +64,23 @@ const orders = [
     function openOrder(order, action) {
       const routes = { "立即付款": "05-order-checkout.html", "立即预约": "10-service-order-detail.html", "查看预约": "10-service-order-detail.html", "查看订单": "10-service-order-detail.html", "取消服务": "10-service-order-detail.html", "查看并确认": "10-service-order-detail.html", "查看记录": "10-service-order-detail.html", "再次穿线": "02-service-detail.html" };
       const next = new URL(routes[action], location.href);
-      next.search = new URLSearchParams({ name: order.title, equipment: order.equipment, order: order.number, category: order.title.includes("羽毛球") ? "badminton" : "bike", booking: ["待到店", "排队中"].includes(order.status) ? "created" : "none" });
+      next.search = new URLSearchParams({ name: order.title, equipment: order.equipment, order: order.number, store: order.store, category: order.title.includes("羽毛球") ? "badminton" : "bike", booking: ["待到店", "排队中"].includes(order.status) ? "created" : "none" });
       if (order.status === "排队中") next.searchParams.set("checkin", "done");
       if (action === "立即预约") next.searchParams.set("selectBooking", "1");
       if (order.price) next.searchParams.set("price", order.price);
+      else if (order.status === "服务中" && !order.benefit) next.searchParams.set("price", "unknown");
       if (order.benefit) next.searchParams.set("context", "benefit");
       if (order.status === "待付款") next.searchParams.set("paymentState", "unpaid");
-      if (action === "取消服务") next.searchParams.set("demoState", order.status === "待付款" ? "unpaid" : "pending");
+      if (action === "取消服务") {
+        next.searchParams.set("demoState", order.status === "待付款" ? "unpaid" : order.status === "待到店" ? "booked" : "pending");
+        next.searchParams.set("change", "cancel");
+      }
+      if (order.status === "已取消") {
+        next.searchParams.set("demoState", "cancelled");
+        next.searchParams.set("paymentState", order.paid ? "paid" : "unpaid");
+        if (order.refundState) next.searchParams.set("refundState", order.refundState);
+        if (order.cancelSource === "store") next.searchParams.set("cancelSource", "store");
+      }
       if (order.status === "服务中") next.searchParams.set("serviceState", "active");
       if (order.status === "已完成" && action !== "再次穿线") next.searchParams.set("serviceState", "completed");
       location.assign(next);
@@ -98,6 +109,21 @@ const orders = [
       if (order) openOrder(order, "查看订单");
     });
     window.addEventListener("DOMContentLoaded", () => {
+      try {
+        orders.forEach(order => {
+          const record = window.OrderCancellation.get(order.number);
+          if (!record) return;
+          order.status = "已取消";
+          order.paid = record.paid;
+          order.refundState = record.refundState;
+          order.cancelSource = record.actor;
+          order.appointment = "";
+          order.actions = ["查看订单"];
+        });
+      } catch (error) {
+        console.error("读取取消演示记录失败", error);
+        showToast("无法读取本地取消记录，请检查浏览器存储。");
+      }
       filterRoot.enableFirstScroll = false;
       filterRoot.items = filters.map(filter => ({
         key: filter.id,

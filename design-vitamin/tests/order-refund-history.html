@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>订单退款记录回归测试</title>
+<pre id="result">运行中</pre>
+<iframe id="page" title="订单详情测试" style="width:375px;height:812px;border:0"></iframe>
+<script>
+const frame = document.querySelector("#page");
+const result = document.querySelector("#result");
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+async function run() {
+  frame.src = "../10-service-order-detail.html?demoState=cancelled&paymentState=paid";
+  await new Promise(resolve => frame.addEventListener("load", resolve, {once:true}));
+  const doc = frame.contentDocument;
+  for (const width of [320, 375]) {
+    frame.style.width = `${width}px`;
+    for (const [state, token, count] of [
+      ["processing", "--vitamin-status-info", 3],
+      ["succeeded", "--vitamin-status-positive", 4],
+      ["failed", "--vitamin-status-negative", 4],
+    ]) {
+      doc.querySelector(`[data-refund-state="${state}"]`).click();
+      await paint();
+      const probe = doc.createElement("span");
+      probe.style.color = `var(${token})`;
+      doc.body.append(probe);
+      const expectedColor = frame.contentWindow.getComputedStyle(probe).color;
+      probe.remove();
+      const label = doc.querySelector("#refund-entry .vitamin-button__label");
+      assert(frame.contentWindow.getComputedStyle(label).color === expectedColor, `${width}px ${state}: 退款状态文字颜色`);
+      doc.querySelector("#refund-entry button").click();
+      await paint();
+      const events = [...doc.querySelectorAll(".refund-history-event")].filter(event => !event.hidden);
+      assert(events.length === count, `${width}px ${state}: 退款节点数量`);
+      assert(events.every(event => event.textContent.includes("示例")), `${width}px ${state}: 应显示示例时间`);
+      doc.querySelector("#refund-history-close button").click();
+    }
+  }
+  result.textContent = "PASS";
+}
+run().catch(error => { result.textContent = `FAIL: ${error.message}`; console.error(error); });
+</script>
+</html>

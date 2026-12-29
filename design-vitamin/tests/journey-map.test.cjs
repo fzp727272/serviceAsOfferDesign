@@ -9,7 +9,7 @@ vm.runInNewContext(fs.readFileSync(path.join(base, 'journey-map.js'), 'utf8'), {
   window, document: {querySelector() { return null; }},
 });
 const {groups, entryPaths, repairVersions} = window.ServiceJourneyMap;
-assert.deepEqual(Array.from(groups, group => group.title), ['发现与购买', '预约服务', '到店与完成', '权益、维修与其他入口']);
+assert.deepEqual(Array.from(groups, group => group.title), ['发现与购买', '预约服务', '到店与完成', '取消订单与退款', '权益、维修与其他入口']);
 assert.equal(entryPaths.length, 5);
 const nodes = groups.flatMap(group => group.pages);
 assert.equal(new Set(nodes.map(node => node.id)).size, nodes.length);
@@ -27,7 +27,7 @@ for (const file of ['index.html', ...new Set(nodes.map(node => node.page))]) {
   assert.ok(map >= 0 && journey > map, `${file} loads map before journey logic`);
   assert.match(html, /href="journey-panel\.css\?/);
 }
-const links = ['select-booking', 'booking-created', 'queued', 'completed', 'unpaid-order'].map(id => ({
+const links = ['select-booking', 'booking-created', 'queued', 'active', 'completed', 'cancel-appointment', 'cancel-order', 'refund-progress', 'unpaid-order'].map(id => ({
   dataset: {journeyId: id},
   attributes: {},
   parent: {open: false},
@@ -54,7 +54,14 @@ for (const [query, expected] of [
   ['?demoState=unpaid&booking=created', 'unpaid-order'],
   ['?booking=created', 'booking-created'],
   ['?demoState=queued', 'queued'],
+  ['?demoState=active&checkin=done', 'active'],
+  ['?serviceState=active', 'active'],
+  ['?serviceState=active&checkin=done', 'queued'],
   ['?demoState=completed&checkin=done', 'completed'],
+  ['?booking=cancelled', 'cancel-appointment'],
+  ['?demoState=cancelled&paymentState=paid&refundState=pending', 'refund-progress'],
+  ['?demoState=cancelled&paymentState=paid&refundState=processing', 'refund-progress'],
+  ['?demoState=cancelled&paymentState=paid', 'cancel-order'],
   ['?demoState=pending', null],
 ]) {
   location.search = query;

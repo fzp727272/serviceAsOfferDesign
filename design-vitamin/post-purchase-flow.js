@@ -149,9 +149,8 @@
       const amount = Number(params.get("price") || 199.9);
       document.querySelector("#payment-amount-label").textContent = state === "paid" ? "实付金额" : "订单金额";
       renderAmount(Number.isFinite(amount) && amount >= 0 && amount < 1e21
-        ? params.get("payment") === "points" ? `${Math.round(amount * 100).toLocaleString("zh-CN")} 燃值` : amount
-        : "金额异常，请返回订单核对");
-      document.querySelector("#payment-method").textContent = params.get("payment") === "points" ? "燃值抵扣" : "微信支付";
+        ? amount : "金额异常，请返回订单核对");
+      document.querySelector("#payment-method").textContent = "微信支付";
       document.querySelector("#payment-order").textContent = params.get("order") || "SO-2601024";
       const current = new URL(location.href);
       current.searchParams.set("paymentState", state);

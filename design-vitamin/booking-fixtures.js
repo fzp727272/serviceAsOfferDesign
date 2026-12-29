@@ -1,23 +1,45 @@
 const bookingWeek = ["11月3日 周二","11月4日 周三","11月5日 周四","11月6日 周五","11月7日 周六","11月8日 周日","11月9日 周一"];
-const bookingSchedule = (weekdaySlots, weekendSlots) => bookingWeek.map((date, index) => ({
-  date,
-  slots: index === 4 || index === 5 ? weekendSlots : weekdaySlots
-}));
+const bookingDemoServiceDurationMinutes = 45;
+const bookingMinutes = time => {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+const bookingSchedule = (hours, fullSlots) => bookingWeek.map((date, index) => {
+  const [start, end] = hours[index];
+  const slots = [];
+  for (let minute = bookingMinutes(start); minute + 30 <= bookingMinutes(end); minute += 30) {
+    slots.push(`${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`);
+  }
+  return {date, slots, fullSlots};
+});
+const bookingSlotStatus = (row, time, durationMinutes = bookingDemoServiceDurationMinutes) => {
+  if (!row?.slots.includes(time)) return "unavailable";
+  if (row.fullSlots.includes(time)) return "full";
+  const start = bookingMinutes(time);
+  const requiredSlots = Math.ceil(durationMinutes / 30);
+  for (let index = 1; index < requiredSlots; index++) {
+    const minute = start + index * 30;
+    const next = `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+    if (!row.slots.includes(next) || row.fullSlots.includes(next)) return "insufficient";
+  }
+  return "available";
+};
+const bookingHours = (weekday, friday, saturday, sunday) => [weekday, weekday, weekday, friday, saturday, sunday, weekday];
 const bookingPreviewFixtures = {
   shanghai: {
-    "sh-yangpu": bookingSchedule(["10:00","14:00","19:00"],["10:30","15:00","19:30"]),
-    "sh-xuhui": bookingSchedule(["09:30","13:30","18:30"],["10:30","16:00","19:30"]),
-    "sh-pudong": bookingSchedule(["10:00","14:30","19:00"],["11:30","15:30","20:00"])
+    "sh-yangpu": bookingSchedule(bookingHours(["10:00","22:00"],["09:00","21:00"],["09:00","21:00"],["09:00","22:00"]),["10:30","14:30","19:30"]),
+    "sh-xuhui": bookingSchedule(bookingHours(["09:30","21:30"],["09:30","21:30"],["09:00","22:00"],["09:00","22:00"]),["11:30","16:00","19:30"]),
+    "sh-pudong": bookingSchedule(bookingHours(["10:00","22:00"],["10:00","22:00"],["10:00","22:00"],["10:00","22:00"]),["11:30","15:30","20:00"])
   },
   beijing: {
-    "bj-datun": bookingSchedule(["10:00","13:30","18:00"],["11:00","15:00","19:30"]),
-    "bj-shuangjing": bookingSchedule(["10:30","14:30","19:00"],["09:30","13:00","18:30"]),
-    "bj-wukesong": bookingSchedule(["10:00","14:00","18:00"],["11:00","15:00","20:00"])
+    "bj-datun": bookingSchedule(bookingHours(["10:00","21:00"],["10:00","21:00"],["09:30","21:30"],["09:30","21:30"]),["11:00","15:00","19:30"]),
+    "bj-shuangjing": bookingSchedule(bookingHours(["09:00","22:00"],["09:00","22:00"],["09:00","22:00"],["09:00","22:00"]),["09:30","14:30","19:00"]),
+    "bj-wukesong": bookingSchedule(bookingHours(["10:00","20:30"],["09:00","21:30"],["09:00","21:30"],["09:00","21:30"]),["11:00","15:00","20:00"])
   },
   hangzhou: {
-    "hz-binjiang": bookingSchedule(["09:30","13:30","18:30"],["10:30","14:30","19:00"]),
-    "hz-west": bookingSchedule(["10:00","14:00","18:30"],["11:30","15:30","20:00"]),
-    "hz-xiasha": bookingSchedule(["10:00","13:30","19:00"],["11:00","16:00","20:30"])
+    "hz-binjiang": bookingSchedule(bookingHours(["09:00","21:30"],["09:00","21:30"],["09:00","21:30"],["09:00","21:30"]),["10:30","14:30","19:00"]),
+    "hz-west": bookingSchedule(bookingHours(["10:00","21:00"],["10:00","21:00"],["09:00","22:00"],["09:00","22:00"]),["11:30","15:30","20:00"]),
+    "hz-xiasha": bookingSchedule(bookingHours(["09:30","21:00"],["09:00","21:30"],["09:00","21:30"],["09:00","21:30"]),["11:00","16:00","20:30"])
   }
 };
 const storeCities = [

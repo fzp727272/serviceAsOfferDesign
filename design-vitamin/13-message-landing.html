@@ -67,11 +67,14 @@
           <vitamin-button class="state-option" data-message-event="queued" variant="tertiary" size="s" shape="squared" label="扫码成功开始排队"></vitamin-button>
           <vitamin-button class="state-option" data-message-event="completed" variant="tertiary" size="s" shape="squared" label="服务完成"></vitamin-button>
           <vitamin-button class="state-option" data-message-event="cancelled" variant="tertiary" size="s" shape="squared" label="订单取消"></vitamin-button>
+          <vitamin-button class="state-option" data-message-event="store-cancelled" variant="tertiary" size="s" shape="squared" label="门店取消"></vitamin-button>
+          <vitamin-button class="state-option" data-message-event="refund-succeeded" variant="tertiary" size="s" shape="squared" label="退款成功"></vitamin-button>
+          <vitamin-button class="state-option" data-message-event="refund-failed" variant="tertiary" size="s" shape="squared" label="退款异常"></vitamin-button>
         </div>
       </section>
       <h2>落地边界</h2>
       <ul><li>六类事件已确认；临近时间阈值、模板、订阅授权与消息字段仍待补。</li><li>进入同一服务订单，不存在独立预约单。</li><li>失效链接、跨账号与发送失败恢复仍待确认；原型不发送真实微信消息。</li></ul>
-      <p class="page-status warning">GAP-019 · 事件已确认，不承诺通知必达；服务完成不等同核销或入账。</p>
+      <p class="page-status warning">退款和门店取消消息为新增建议，仅供演示；模板、授权及送达能力待确认，不承诺通知必达。</p>
       <nav class="page-flow-nav" aria-label="页面原型导航">
         <a href="my-orders.html">我的订单</a><a aria-current="page" href="13-message-landing.html">13 消息落地</a>
         <a href="10-service-order-detail.html">10 服务单详情</a><a href="01-service-entry.html">01 服务首页</a>

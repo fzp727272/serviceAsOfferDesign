@@ -92,7 +92,7 @@ function render(s){
   const serviceTitle=catalogCategory==="bike"?bikePackageCardCopy[service.id]?.[0]||service.title:catalogGroup?.title||service.title;
   const hasCategory=catalogCategory==="badminton"?/羽毛球|网球/.test(serviceTitle):serviceTitle.includes(categoryLabel);
   const title=hasCategory?serviceTitle:`${categoryLabel}${serviceTitle}`;
-  return `<section class="section hero">${cover?`<div class="service-cover ${homeImage||catalogCategory==="bike"?'':'is-illustration'}"><img src="${cover}" alt="${escapeHtml(categoryLabel)}服务场景示意"><span>服务场景示意</span></div>`:''}<div class="hero-copy"><h1>${escapeHtml(title)}</h1><div class="service-attributes">
+  return `<section class="section hero">${cover?`<div class="service-cover ${homeImage||catalogCategory==="bike"?'':'is-illustration'}"><img src="${cover}" alt="${escapeHtml(categoryLabel)}服务场景示意"><span>服务场景示意</span></div>`:''}<div class="hero-copy"><h1>${escapeHtml(title)}</h1><p class="service-summary">${escapeHtml(service.summary)}</p><div class="service-attributes">
    <span><img src="assets/figma/maintain-repair.svg" alt="">到店服务</span>
    <span><img src="assets/figma/calendar-check.svg" alt="">可选时段</span>
    <span><img src="assets/figma/insurance.svg" alt="">先行报价</span>
@@ -154,7 +154,7 @@ function offerDetails(service){
  return detailSection("套餐详情",items)+detailSection("服务说明",[
   ["履约方式",fulfillment],
   ["服务时长",duration],["适用商品范围",products],["适用门店范围",stores]
- ])+(bike?`<details class="service-disclosure other-fulfillment"><summary>其他履约方式</summary><p>寄修需先确认项目是否支持及收件地址。到家检测服务适用于部分健身器械，不属于自行车套餐。</p></details>`:'');
+ ]);
 }
 function processMarkup(){
  const steps=[
@@ -180,11 +180,12 @@ const storeAvailability=()=>bookingPreviewFixtures[selectedCity.key]?.[selectedS
 function storeSummaryMarkup(){
  const store=selectedStore();
  const rows=storeAvailability();
- const firstAvailable=rows.find(row=>row.slots.length);
+ const hasAvailable=row=>row.slots.some(time=>bookingSlotStatus(row,time)==="available");
+ const firstAvailable=rows.find(hasAvailable);
  const dateCards=rows.slice(0,5).map(row=>{
   const [,month,day,weekday]=/^(\d+)月(\d+)日\s+(周.)$/.exec(row.date) || [];
   const label=month&&day?`${month}/${day}`:row.date;
-  const status=row===firstAvailable?"最早可约":row.slots.length?"可约":"约满";
+  const status=row===firstAvailable?"最早可约":hasAvailable(row)?"可约":"无可约";
   return `<span class="availability-day${row===firstAvailable?" availability-day--first":""}"><span>${escapeHtml(weekday||"")}</span><strong>${escapeHtml(label)}</strong><span>${status}</span></span>`;
  }).join("");
  return `<section class="store-selection" aria-labelledby="applicable-stores">

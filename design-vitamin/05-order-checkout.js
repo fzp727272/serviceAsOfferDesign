@@ -5,7 +5,6 @@ const params = new URLSearchParams(location.search);
     const amount = Number(params.get('price'));
     const price = Number.isFinite(amount) && amount > 0 && amount < 1e21 ? amount : 199.9;
     const formattedPrice = `¥${price.toFixed(2)}`;
-    const points = Math.round(price * 100).toLocaleString('zh-CN');
     document.querySelector('#service-name').textContent = name;
     document.querySelector('#service-meta').textContent = `${category} · ${params.get('description') || '到店服务'}`;
     ['#item-price', '#service-fee', '#fee-total'].forEach(selector => {
@@ -15,7 +14,6 @@ const params = new URLSearchParams(location.search);
     document.querySelector('#service-image').src = `assets/figma/${serviceImages[params.get('category')] || serviceImages.bike}`;
     document.querySelector('#checkout-equipment').textContent = params.get('equipment') || `可用于${category}，到店时确认具体型号`;
     document.querySelector('#wechat-amount').textContent = formattedPrice;
-    document.querySelector('#points-amount').textContent = points;
     const trigger = document.querySelector('#open-booking-sheet');
     const toast = document.querySelector('#checkout-toast');
     let toastTimer;
@@ -30,7 +28,6 @@ const params = new URLSearchParams(location.search);
     if (!params.get('store') || !params.get('date')) selection.time = '';
     const hasBookingSelection = () => Boolean(selection.store && selection.date && selection.time);
     const renderPayment = () => {
-      const usePoints = document.querySelector('input[name="payment"]:checked')?.value === 'points';
       mode = modeInputs.find(input => input.checked)?.value || 'later';
       trigger.hidden = mode !== 'now';
       toast.hidden = true;
@@ -39,14 +36,13 @@ const params = new URLSearchParams(location.search);
       document.querySelector('#booking-summary').querySelector('strong').textContent = mode === 'later' ? '支付成功后可在服务单中预约到店。' : '选择门店和到店时间';
       document.querySelector('#booking-selection').textContent = selection.time ? `${selection.store} · ${selection.date} ${selection.time}` : '请选择门店、日期和时段';
       document.querySelector('#booking-action-label').textContent = selection.time ? '修改' : '选择';
-      document.querySelector('#footer-label').textContent = usePoints ? '需扣燃值' : '应付金额';
-      window.PrototypePrice.render(document.querySelector('#footer-total'), usePoints ? `${points} 燃值` : price, {color: 'primary'});
+      window.PrototypePrice.render(document.querySelector('#footer-total'), price, {color: 'primary'});
       const action = document.querySelector('#payment-action');
-      const label = mode === 'now' ? (usePoints ? '确认抵扣并提交预约' : '确认支付并提交预约') : (usePoints ? '确认燃值抵扣' : '确认支付');
+      const label = mode === 'now' ? '确认支付并提交预约' : '确认支付';
       action.setAttribute('label', label);
       const next = new URL('05-payment-result.html', location.href);
       next.search = params.toString();
-      Object.entries({name, price:price.toFixed(2), order:params.get('order') || 'SO-2601024', payment:usePoints ? 'points' : 'wechat', paymentState:'paid', bookingMode:mode}).forEach(([key,value]) => next.searchParams.set(key,value));
+      Object.entries({name, price:price.toFixed(2), order:params.get('order') || 'SO-2601024', payment:'wechat', paymentState:'paid', bookingMode:mode}).forEach(([key,value]) => next.searchParams.set(key,value));
       if (mode === 'now' && selection.time) {
         Object.entries(selection).forEach(([key,value]) => next.searchParams.set(key,value));
         next.searchParams.set('booking','created');
@@ -84,12 +80,6 @@ const params = new URLSearchParams(location.search);
         renderPayment();
         if (input.checked && input.value === 'now' && !hasBookingSelection()) chooseBooking();
       });
-    });
-    const paymentInputs = [...document.querySelectorAll('input[name="payment"]')];
-    paymentInputs.forEach(input => {
-      const match = input.value === (params.get('payment') === 'points' ? 'points' : 'wechat');
-      input.checked = match;
-      input.addEventListener('change', renderPayment);
     });
     document.querySelector('#payment-action').addEventListener('click',event => {
       if (mode === 'now' && !selection.time) {

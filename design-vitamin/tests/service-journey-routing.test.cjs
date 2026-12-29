@@ -6,8 +6,9 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../service-journey.js'), 'utf8');
 const mapSource = fs.readFileSync(path.join(__dirname, '../journey-map.js'), 'utf8');
 const priceSource = fs.readFileSync(path.join(__dirname, '../components/price-display.js'), 'utf8');
+const cancellationSource = fs.readFileSync(path.join(__dirname, '../order-cancellation.js'), 'utf8');
 
-function setup(page, query = '', selection = null, rows = []) {
+function setup(page, query = '', selection = null, rows = [], savedCancellation = null) {
   const listeners = {};
   const opened = [];
   const navigations = [];
@@ -20,12 +21,21 @@ function setup(page, query = '', selection = null, rows = []) {
         classList: {add() {}, toggle() {}},
         setAttribute(name, value) { this.attributes[name] = value; }, toggleAttribute() {}, removeAttribute() {},
         addEventListener(type, callback) { this.listeners ||= {}; this.listeners[type] = callback; },
-        append() {}, prepend() {}, after() {}, before() {}, replaceChildren() {},
+        append() {}, prepend() {}, after() {}, before() {}, replaceChildren(...children) { this.children = children; },
         insertAdjacentElement() {}, closest() { return this; },
         querySelector(selector) { return element(`${key} ${selector}`); },
-        querySelectorAll(selector) { return selector === '.page-row, .rows > .row' ? rows : []; },
+        querySelectorAll(selector) {
+          if (selector === '.page-row, .rows > .row') return rows;
+          return ['#order-payment-method', '#order-status-heading', '#cancel-actor', '#cancel-time', '#refund-status', '#refund-cancel-event', '#refund-time', '#refund-processing-time', '#refund-initiation-time', '#refund-note'].includes(selector)
+            ? [element(`${key} ${selector}`)] : [];
+        },
         showModal() { this.open = true; }, close() { this.open = false; },
+        focus() { this.focused = true; },
       };
+      if (key.endsWith(' #refund-history-popup')) {
+        node.open = function () { this.isOpen = true; };
+        node.close = function () { this.isOpen = false; };
+      }
       elements.set(key, node);
     }
     return elements.get(key);
@@ -53,12 +63,20 @@ function setup(page, query = '', selection = null, rows = []) {
   const StoreTimePicker = {async open(options) { opened.push(options); return selection; }};
   const window = {StoreTimePicker, clearTimeout() {}, setTimeout() {}};
   const history = {replaceState(_state, _title, url) { current = new URL(url, current); }};
-  const context = {document, location, window, history, StoreTimePicker, URL, URLSearchParams, console, setTimeout() {}, navigator: {}};
+  const localStorage = {
+    getItem(key) {
+      return key === 'service-order-cancellations-v1' && savedCancellation
+        ? JSON.stringify({[savedCancellation.order]: savedCancellation}) : null;
+    },
+    setItem() {},
+  };
+  const context = {document, location, window, history, localStorage, StoreTimePicker, URL, URLSearchParams, console, setTimeout() {}, navigator: {}};
   // The fake document has no index board; only the shared data is needed here.
   const querySelector = document.querySelector;
   document.querySelector = selector => selector === '[data-journey-board]' || selector === '[data-entry-paths]' ? null : querySelector(selector);
   vm.runInNewContext(mapSource, context);
   vm.runInNewContext(priceSource, context);
+  vm.runInNewContext(cancellationSource, context);
   vm.runInNewContext(source, context);
   return {
     opened, navigations, location, element, window,
@@ -93,6 +111,92 @@ async function main() {
     assert.equal(app.element('.artboard, .page-artboard, .device, .phone .order-status-symbol vitamin-icon').attributes.name, icon, `${state}: status icon`);
   }
   const root = '.artboard, .page-artboard, .device, .phone';
+  for (const [query, visible] of [
+    ['demoState=unpaid', true],
+    ['demoState=pending', true],
+    ['demoState=booked&context=benefit', true],
+    ['demoState=queued', false],
+    ['demoState=active', false],
+    ['demoState=queued&actor=store', false],
+    ['demoState=active&actor=store', false],
+    ['demoState=completed&actor=store', false],
+    ['demoState=pending&checkin=done', false],
+    ['demoState=payment-unknown', false],
+  ]) {
+    const app = setup('10-service-order-detail.html', `?${query}`);
+    assert.equal(app.element(`${root} #order-cancel-action`).hidden, !visible, `${query}: cancellation visibility`);
+  }
+  const storeCancelled = setup('10-service-order-detail.html', '?demoState=cancelled&paymentState=paid&cancelSource=store');
+  assert.equal(storeCancelled.element(`${root} #order-status-heading`).textContent, '门店已取消订单');
+  assert.equal(storeCancelled.element(`${root} #cancel-actor`).textContent, '门店');
+  assert.equal(storeCancelled.element(`${root} #order-cancel-action`).hidden, true);
+  assert.equal(storeCancelled.element(`${root} #refund-cancel-event`).textContent, '门店已取消订单');
+  for (const [query, label, visible, paid, status] of [
+    ['demoState=pending', '无需退款', false, false, 'none'],
+    ['demoState=cancelled&paymentState=paid&refundState=pending', '退款处理中', true, true, 'processing'],
+    ['demoState=cancelled&paymentState=paid&refundState=processing', '退款处理中', true, true, 'processing'],
+    ['demoState=cancelled&paymentState=paid&refundState=succeeded', '退款成功', true, true, 'succeeded'],
+    ['demoState=cancelled&paymentState=paid&refundState=failed', '退款异常', true, true, 'failed'],
+    ['demoState=cancelled', '无需退款', true, false, 'none'],
+    ['demoState=cancelled&context=benefit', '无需退款', true, false, 'none'],
+  ]) {
+    const app = setup('10-service-order-detail.html', `?${query}`);
+    const entry = app.element(`${root} #refund-entry`);
+    assert.equal(app.element(`${root} #refund-entry-row`).hidden, !visible, `${query}: refund entry visibility`);
+    assert.equal(entry.attributes.label, label, `${query}: entry status`);
+    assert.equal(entry.attributes['aria-label'], `查看退款记录，${label}`, `${query}: accessible entry`);
+    assert.equal(app.element(`${root} #refund-entry-row`).dataset.status, status, `${query}: entry color state`);
+    assert.equal(app.element(`${root} #refund-history-popup`).dataset.status, status, `${query}: popup color state`);
+    const timelineLabel = status === 'failed' ? '退款异常，请联系门店' : label;
+    assert.equal(app.element(`${root} #refund-status`).textContent, timelineLabel, `${query}: popup status`);
+    assert.equal(app.element(`${root} #refund-time-row`).hidden, !paid, `${query}: refund time visibility`);
+    assert.equal(app.element(`${root} #refund-processing-event`).hidden, !['succeeded', 'failed'].includes(status), `${query}: processing history`);
+    assert.equal(app.element(`${root} #refund-initiation-event`).hidden, !paid, `${query}: initiation history`);
+    assert.equal(app.element(`${root} #refund-note`).hidden, status === 'succeeded', `${query}: success note hidden`);
+    if (paid) {
+      assert.match(app.element(`${root} #refund-time`).textContent, /示例/, `${query}: mock timestamp`);
+      assert.match(app.element(`${root} #refund-processing-time`).textContent, /示例/);
+      assert.match(app.element(`${root} #refund-initiation-time`).textContent, /示例/);
+      assert.match(app.element(`${root} #cancel-time`).textContent, /示例/);
+    }
+    assert.equal(app.element(`${root} #refund-amount-row`).hidden, !paid, `${query}: refund amount visibility`);
+    assert.equal(app.element(`${root} #refund-channel-row`).hidden, !paid, `${query}: refund channel visibility`);
+    if (visible) {
+      const popup = app.element(`${root} #refund-history-popup`);
+      entry.listeners.click();
+      assert.equal(popup.isOpen, true, `${query}: opens popup`);
+      assert.equal(app.element(`${root} #refund-history-popup .vitamin-popup__close`).focused, true);
+      app.element(`${root} #refund-history-close`).listeners.click();
+      assert.equal(popup.isOpen, false, `${query}: closes popup`);
+    }
+  }
+  const saved = setup('10-service-order-detail.html', '?order=saved-order', null, [], {
+    order: 'saved-order', paid: true, amount: 199, actor: 'customer',
+    time: '2026-12-01 10:00:00', refundState: 'succeeded', refundUpdatedAt: '2026-12-01 11:00:00',
+  });
+  assert.equal(saved.element(`${root} #cancel-time`).textContent, '2026-12-01 10:00:00');
+  assert.equal(saved.element(`${root} #refund-time`).textContent, '2026-12-01 11:00:00');
+  assert.equal(saved.element(`${root} #refund-processing-time`).textContent, '2026-12-01 10:00:00（示例）');
+  assert.equal(saved.element(`${root} #refund-initiation-time`).textContent, '2026-12-01 10:00:00（示例）');
+  const partial = setup('10-service-order-detail.html', '?order=partial-order', null, [], {
+    order: 'partial-order', paid: true, amount: 199, actor: 'customer',
+    time: '2026-12-01 10:00:00', refundState: 'succeeded',
+    refundEvents: [
+      {state: 'pending', time: '2026-12-01 10:10:00'},
+      {state: 'succeeded', time: '2026-12-01 11:00:00'},
+    ],
+  });
+  assert.equal(partial.element(`${root} #refund-initiation-time`).textContent, '2026-12-01 10:10:00');
+  assert.equal(partial.element(`${root} #refund-processing-time`).textContent, '2026-12-01 10:10:00（示例）');
+  const legacyRefund = setup('10-service-order-detail.html', '?order=legacy-order', null, [], {
+    order: 'legacy-order', paid: true, amount: 199, refundState: 'pending', refundUpdatedAt: '2026-12-01 10:10:00',
+  });
+  assert.equal(legacyRefund.element(`${root} #refund-entry`).attributes.label, '退款处理中');
+  assert.equal(legacyRefund.element(`${root} #refund-time`).textContent, '2026-12-01 10:10:00');
+  assert.equal(legacyRefund.element(`${root} #refund-initiation-time`).textContent, '2026-12-01 10:10:00');
+  const pendingOrder = setup('10-service-order-detail.html', '?demoState=pending');
+  assert.equal(pendingOrder.element(`${root} #order-primary-action`).attributes.label, '去预约');
+  assert.equal(new URL(pendingOrder.element(`${root} #order-primary-action`).dataset.destination).searchParams.get('selectBooking'), '1');
   for (const state of ['booked', 'pending', 'queued', 'booking-unknown']) {
     const app = setup('10-service-order-detail.html', `?demoState=${state}`);
     assert.equal(app.element(`${root} #appointment-checkin`).hidden, state !== 'booked', `${state}: check-in visibility`);
@@ -114,6 +218,11 @@ async function main() {
     setup('05-payment-result.html', `?price=123.45&payment=${payment}`, null, [row]);
     assert.equal(amount.textContent, 'already rendered', `${payment}: shared journey must not overwrite the payment result`);
   }
+  const legacyPoints = setup('10-service-order-detail.html', '?demoState=queued&payment=points&price=123.45');
+  assert.equal(legacyPoints.element(`${root} #order-payment-method`).textContent, '微信支付');
+  assert.equal(legacyPoints.element(`${root} #order-amount`).children[0].attributes.price, '123.45');
+  const benefit = setup('10-service-order-detail.html', '?context=benefit&payment=points&price=123.45');
+  assert.equal(benefit.element(`${root} #order-payment-method`).textContent, '权益兑换');
   for (const page of ['index.html', '03-benefit-detail.html', '10-service-order-detail.html']) {
     const app = setup(page, '?name=原服务&order=SO-1&paymentState=paid');
     const click = app.click('10-service-order-detail.html?selectBooking=1&name=目标服务&context=benefit&sourceOrder=810263');
