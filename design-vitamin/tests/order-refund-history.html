@@ -37,6 +37,16 @@ async function run() {
       doc.querySelector("#refund-history-close button").click();
     }
   }
+  for (const [state, label] of [
+    ["processing", "退款处理中"], ["succeeded", "退款成功"], ["failed", "退款异常"],
+  ]) {
+    const loaded = new Promise(resolve => frame.addEventListener("load", resolve, {once:true}));
+    frame.contentDocument.querySelector(`[data-refund-preview="${state}"]`).click();
+    await loaded;
+    const next = frame.contentDocument;
+    assert(next.querySelector("#refund-entry").getAttribute("label") === label, `${state}: 退款状态示例`);
+    assert(next.querySelector(`[data-refund-preview="${state}"]`).getAttribute("aria-current") === "page", `${state}: 当前示例高亮`);
+  }
   result.textContent = "PASS";
 }
 run().catch(error => { result.textContent = `FAIL: ${error.message}`; console.error(error); });

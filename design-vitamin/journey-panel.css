@@ -59,13 +59,14 @@
   font-weight: 700;
 }
 .journey-panel .journey-steps li > a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.journey-panel .journey-refund-states {
+:is(.journey-panel, .journey-board) .journey-refund-states {
   display: flex;
   gap: var(--vitamin-padding-2xs);
   overflow-x: auto;
   padding: 0 var(--vitamin-padding-s) var(--vitamin-padding-xs);
 }
-.journey-panel .journey-refund-states a {
+.journey-board .journey-refund-states { padding-right: 0; padding-left: 0; }
+:is(.journey-panel, .journey-board) .journey-refund-states a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -76,13 +77,13 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.journey-panel .journey-refund-states a[aria-current="page"] {
+:is(.journey-panel, .journey-board) .journey-refund-states a[aria-current="page"] {
   border-color: var(--vitamin-border-brand);
   color: var(--vitamin-content-brand);
   font-weight: 700;
 }
-.journey-panel .journey-refund-states a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.journey-panel .journey-refund-states a:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: -2px; }
+:is(.journey-panel, .journey-board) .journey-refund-states a:hover { text-decoration: underline; text-underline-offset: 4px; }
+:is(.journey-panel, .journey-board) .journey-refund-states a:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: -2px; }
 .journey-panel .journey-steps li > a:focus-visible,
 .journey-panel .journey-group summary:focus-visible { outline: 2px solid var(--vitamin-border-brand); outline-offset: 2px; }
 

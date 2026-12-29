@@ -114,6 +114,20 @@
     .flatMap(page => page.branches || []).find(branch => branch.type === "repair-switch");
   const repairVersions = Object.fromEntries(repairBranch.options.map(option => [option.id, option]));
 
+  function renderRefundStates(page) {
+    const previews = document.createElement("nav");
+    previews.className = "journey-refund-states";
+    previews.setAttribute("aria-label", "退款状态演示");
+    page.refundStates.forEach(refund => {
+      const preview = document.createElement("a");
+      preview.dataset.refundPreview = refund.id;
+      preview.href = `10-service-order-detail.html?demoState=cancelled&paymentState=paid&refundState=${refund.id}`;
+      preview.textContent = refund.title;
+      previews.append(preview);
+    });
+    return previews;
+  }
+
   function renderBranch(branch) {
     const container = document.createElement("div");
     container.className = "branch";
@@ -171,7 +185,9 @@
         link.textContent = page.title;
         const description = document.createElement("p");
         description.textContent = page.description;
-        item.append(link, description);
+        item.append(link);
+        if (page.refundStates) item.append(renderRefundStates(page));
+        item.append(description);
         (page.branches || []).forEach(branch => item.append(renderBranch(branch)));
         list.append(item);
       });
@@ -295,19 +311,7 @@
         link.textContent = page.title;
         if (page.id === currentId) link.setAttribute("aria-current", "page");
         item.append(link);
-        if (page.refundStates) {
-          const previews = document.createElement("nav");
-          previews.className = "journey-refund-states";
-          previews.setAttribute("aria-label", "退款状态演示");
-          page.refundStates.forEach(refund => {
-            const preview = document.createElement("a");
-            preview.dataset.refundPreview = refund.id;
-            preview.href = `10-service-order-detail.html?demoState=cancelled&paymentState=paid&refundState=${refund.id}`;
-            preview.textContent = refund.title;
-            previews.append(preview);
-          });
-          item.append(previews);
-        }
+        if (page.refundStates) item.append(renderRefundStates(page));
         list.append(item);
       });
       section.append(heading, list);
