@@ -254,6 +254,40 @@ prototype-nav {
   min-height: 44px;
   align-items: center;
 }
+.tabbar {
+  display: grid;
+  min-height: 68px;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px 4px max(4px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--vitamin-border-light);
+  background: var(--vitamin-background-main);
+}
+.tab {
+  display: grid;
+  min-height: 58px;
+  align-content: center;
+  justify-items: center;
+  gap: var(--vitamin-padding-3xs);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: var(--vitamin-type-cn-auxiliary-medium-regular);
+  text-decoration: none;
+}
+.tab.is-current {
+  color: var(--brand);
+  font-weight: 700;
+}
+.tab svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .toast {
   position: absolute;
   right: 16px;

@@ -32,9 +32,9 @@
   const navigation = new URL("https://apis.map.qq.com/uri/v1/search");
   navigation.search = new URLSearchParams({ keyword: `${store.name} ${store.address}`, region: "上海", referer: "service-as-offer" });
   const states = {
-    pending: { order: "SO-2601025", name: "自行车全面保养", status: "待预约", label: "去预约", path: "10-service-order-detail.html", params: { booking: "none", selectBooking: "1" } },
-    booked: { order: "SO-2601024", name: "自行车基础保养", status: "待到店", label: "导航门店", path: "07-appointment-detail-cancel.html", params: { booking: "created", date: "2026-10-24", time: "14:00", store: store.name, storeId: store.id } },
-    queued: { order: "SO-2601023", name: "自行车安全检查", status: "排队中", label: "查看订单", path: "10-service-order-detail.html", params: { booking: "created", checkin: "done", demoState: "queued", store: store.name, storeId: store.id } },
+    pending: { order: "SO-2601025", name: "自行车全面保养", status: "待预约", detail: "已支付，请尽快选择门店与到店时间", label: "去预约", path: "10-service-order-detail.html", params: { booking: "none", selectBooking: "1" } },
+    booked: { order: "SO-2601024", name: "自行车基础保养", status: "待到店", detail: `${store.name.replace(/^迪卡侬/, "")}｜10月24日 周六 14:00`, label: "导航门店", path: "07-appointment-detail-cancel.html", params: { booking: "created", date: "2026-10-24", time: "14:00", store: store.name, storeId: store.id } },
+    queued: { order: "SO-2601023", name: "自行车安全检查", status: "排队中", detail: "已签到 · 排队号 A-023 · 预计等候 20 分钟", label: "查看订单", path: "10-service-order-detail.html", params: { booking: "created", checkin: "done", demoState: "queued", store: store.name, storeId: store.id } },
   };
   function orderRow(key) {
     const state = states[key];
@@ -44,26 +44,16 @@
     row.dataset.state = key;
     row.querySelector(".order-status").textContent = state.status;
     const title = row.querySelector(".order-title");
-    const detail = row.querySelector(".order-detail");
+    row.querySelector(".order-detail").textContent = state.detail;
     if (key === "booked") {
       const link = document.createElement("vitamin-link");
       link.setAttribute("href", url.href);
       link.setAttribute("text", state.name);
       link.setAttribute("label", `${state.name}，查看预约`);
-      link.setAttribute("suffix-icon", "chevron-right");
       title.append(link);
-      detail.querySelector("strong").textContent = state.params.time;
-      detail.querySelector("span").textContent = "10月24日 周六";
     } else {
       title.textContent = state.name;
-      if (key === "queued") {
-        detail.querySelector("strong").textContent = "A-023";
-        detail.querySelector("span").textContent = "预计等候 20 分钟";
-      } else {
-        detail.remove();
-      }
     }
-    if (state.params.store) row.querySelector(".order-store").textContent = state.params.store.replace(/^迪卡侬/, "");
     const action = row.querySelector('vitamin-link[custom-class="order-cta"]');
     action.setAttribute("href", key === "booked" ? navigation.href : url.href);
     action.setAttribute("text", state.label);
