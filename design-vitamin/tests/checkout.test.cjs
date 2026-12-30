@@ -22,14 +22,9 @@ function setup(query = '') {
 		return elements.get(key);
 	}
 	const modes = ['later', 'now'].map(value => Object.assign(element(`mode-${value}`), {value}));
-	const payments = ['wechat', 'points'].map(value => Object.assign(element(`payment-${value}`), {value}));
 	const document = {
-		querySelector(selector) {
-			if (selector === 'input[name="payment"]:checked') return payments.find(input => input.checked);
-			const match = selector.match(/^input\[name="payment"\]\[value="(wechat|points)"\]$/);
-			return match ? payments.find(input => input.value === match[1]) : element(selector);
-		},
-		querySelectorAll(selector) { return selector.includes('bookingMode') ? modes : payments; },
+		querySelector(selector) { return element(selector); },
+		querySelectorAll(selector) { return selector.includes('bookingMode') ? modes : []; },
 	};
 	let pickerResult = null;
 	let pickerOpenCount = 0;
@@ -51,25 +46,27 @@ function setup(query = '') {
 	};
 	vm.runInNewContext(priceDisplay, context);
 	vm.runInNewContext(script, context);
-	return {element, modes, payments, timer, getPickerOpenCount() { return pickerOpenCount; }, setPickerResult(value) { pickerResult = value; }};
+	return {element, modes, timer, getPickerOpenCount() { return pickerOpenCount; }, setPickerResult(value) { pickerResult = value; }};
 }
 
 async function main() {
 	const later = setup('?bookingMode=later&payment=points&price=123.45');
 	assert.equal(later.element('#wechat-amount').textContent, '¥123.45');
-	assert.equal(later.element('#points-amount').textContent, '12,345');
 	assert.equal(later.element('#service-fee').children[0].attrs.price, '123.45');
 	assert.equal(later.element('#fee-total').children[0].attrs.price, '123.45');
 	assert.equal(later.element('#item-price').children[0].tagName, 'vitamin-price');
-	assert.equal(later.element('#footer-total').textContent, '12,345 燃值');
-	assert.equal(later.element('#payment-action').attrs.label, '确认燃值抵扣');
-	assert.equal(new URL(later.element('#payment-action').dataset.destination).searchParams.get('payment'), 'points');
+	assert.equal(later.element('#footer-total').children[0].attrs.price, '123.45');
+	assert.equal(later.element('#footer-total').children[0].attrs.fixed, '2');
+	assert.equal(later.element('#payment-action').attrs.label, '确认支付');
+	assert.equal(new URL(later.element('#payment-action').dataset.destination).searchParams.get('payment'), 'wechat');
+	assert.doesNotMatch(html, /燃值|value="points"/);
 	assert.equal(later.element('#open-booking-sheet').hidden, true);
 
 	const now = setup('?bookingMode=now');
 	assert.equal(now.element('#booking-summary').hidden, true);
 	assert.equal(now.element('#open-booking-sheet').hidden, false);
 	assert.equal(now.element('#payment-action').attrs['aria-disabled'], 'false'); // Check if payment action is enabled
+	assert.equal(now.element('#payment-action').attrs.label, '确认支付并提交预约');
 	let prevented = false;
 	now.element('#payment-action').events.click({preventDefault() { prevented = true; }});
 	assert.equal(prevented, true);
@@ -107,12 +104,6 @@ async function main() {
 	assert.ok(html.indexOf('class="section booking-section"') < html.indexOf('class="related-products"'));
 	assert.doesNotMatch(html, /class="booking-title"/);
 
-	later.payments[0].checked = true;
-	later.payments[1].checked = false;
-	later.payments[0].events.change();
-	assert.equal(later.element('#footer-total').children[0].attrs.price, '123.45');
-	assert.equal(later.element('#footer-total').children[0].attrs.fixed, '2');
-	assert.equal(later.element('#payment-action').attrs.label, '确认支付');
 	console.log('Checkout: pricing, payment, validation and booking state assertions passed.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

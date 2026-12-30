@@ -14,7 +14,7 @@
             ],
           }],
         },
-        { id: "checkout", page: "05-order-checkout.html", href: "05-order-checkout.html", title: "确认订单", description: "核对金额，选择微信支付或燃值抵扣。" },
+        { id: "checkout", page: "05-order-checkout.html", href: "05-order-checkout.html", title: "确认订单", description: "核对金额，使用微信支付。" },
         { id: "payment-result", page: "05-payment-result.html", href: "05-payment-result.html", title: "支付结果", description: "确认支付结果后，成功可立即预约。" },
       ],
     },
@@ -33,8 +33,23 @@
             { page: "10-service-order-detail.html", href: "10-service-order-detail.html?paymentState=unpaid", title: "待付款服务单" },
           ] }],
         },
-        { id: "completed", page: "10-service-order-detail.html", href: "10-service-order-detail.html?demoState=completed", title: "服务完成与记录", description: "在订单详情查看已完成的服务记录。" },
+        { id: "active", page: "10-service-order-detail.html", href: "10-service-order-detail.html?demoState=active", title: "服务中", description: "在订单详情查看服务进度与预约信息。" },
+        { id: "completed", page: "10-service-order-detail.html", href: "10-service-order-detail.html?demoState=completed", title: "服务已完成", description: "在订单详情查看服务状态与预约信息。" },
         { id: "orders-history", page: "my-orders.html", href: "my-orders.html", title: "我的订单", description: "查看历史记录或再次购买服务。" },
+      ],
+    },
+    {
+      id: "cancellation", title: "取消订单与退款", main: true, pages: [
+        { id: "cancel-appointment", page: "10-service-order-detail.html", href: "10-service-order-detail.html?booking=cancelled", title: "仅取消本次预约", description: "到店签到前可取消本次门店和时段安排；服务订单保留为待预约，可重新选择，不会因此发起退款。" },
+        { id: "cancel-order", page: "10-service-order-detail.html", href: "10-service-order-detail.html?demoState=cancelled&paymentState=paid", title: "取消服务订单", description: "用户可在到店签到成功前取消服务订单；门店可在服务完成前取消。已支付订单按实付金额原路全额退款；未支付订单无需退款，权益订单无支付交易。" },
+        {
+          id: "refund-progress", page: "10-service-order-detail.html", href: "10-service-order-detail.html?demoState=cancelled&paymentState=paid&refundState=processing", title: "查看退款进度", description: "取消后在订单详情查看退款记录：处理中、成功或异常。退款异常时退款尚未完成，请联系门店或客服核实。",
+          refundStates: [
+            { id: "processing", title: "退款处理中" },
+            { id: "succeeded", title: "退款成功" },
+            { id: "failed", title: "退款异常" },
+          ],
+        },
       ],
     },
     {
@@ -99,6 +114,20 @@
     .flatMap(page => page.branches || []).find(branch => branch.type === "repair-switch");
   const repairVersions = Object.fromEntries(repairBranch.options.map(option => [option.id, option]));
 
+  function renderRefundStates(page) {
+    const previews = document.createElement("nav");
+    previews.className = "journey-refund-states";
+    previews.setAttribute("aria-label", "退款状态演示");
+    page.refundStates.forEach(refund => {
+      const preview = document.createElement("a");
+      preview.dataset.refundPreview = refund.id;
+      preview.href = `10-service-order-detail.html?demoState=cancelled&paymentState=paid&refundState=${refund.id}`;
+      preview.textContent = refund.title;
+      previews.append(preview);
+    });
+    return previews;
+  }
+
   function renderBranch(branch) {
     const container = document.createElement("div");
     container.className = "branch";
@@ -156,7 +185,9 @@
         link.textContent = page.title;
         const description = document.createElement("p");
         description.textContent = page.description;
-        item.append(link, description);
+        item.append(link);
+        if (page.refundStates) item.append(renderRefundStates(page));
+        item.append(description);
         (page.branches || []).forEach(branch => item.append(renderBranch(branch)));
         list.append(item);
       });
@@ -203,8 +234,11 @@
     const nodes = groups.flatMap(group => group.pages);
     const state = params.get("demoState");
     const currentId = file === "10-service-order-detail.html"
-      ? params.get("selectBooking") === "1" ? "select-booking"
+      ? state === "cancelled" ? (params.get("refundState") ? "refund-progress" : "cancel-order")
+        : params.get("booking") === "cancelled" ? "cancel-appointment"
+        : params.get("selectBooking") === "1" ? "select-booking"
         : state === "completed" || (!state && params.get("serviceState") === "completed") ? "completed"
+        : state === "active" || (!state && params.get("serviceState") === "active" && params.get("checkin") !== "done") ? "active"
         : state === "queued" || (!state && params.get("checkin") === "done") ? "queued"
         : state === "unpaid" || (!state && params.get("paymentState") === "unpaid") ? "unpaid-order"
         : state === "booked" || (!state && params.get("booking") === "created") ? "booking-created" : null
@@ -218,6 +252,12 @@
       if (link.dataset.journeyId === currentId) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
       if (link.dataset.journeyId === currentId && link.closest("details")) link.closest("details").open = true;
+    });
+    const refundState = new URLSearchParams(location.search).get("refundState");
+    document.querySelectorAll(".journey-navigation [data-refund-preview]").forEach(link => {
+      if (currentId === "refund-progress" && link.dataset.refundPreview === (refundState === "pending" ? "processing" : refundState)) {
+        link.setAttribute("aria-current", "page");
+      } else link.removeAttribute("aria-current");
     });
     const title = document.querySelector(".journey-panel [data-journey-current-title]");
     const description = document.querySelector(".journey-panel [data-journey-current-description]");
@@ -271,6 +311,7 @@
         link.textContent = page.title;
         if (page.id === currentId) link.setAttribute("aria-current", "page");
         item.append(link);
+        if (page.refundStates) item.append(renderRefundStates(page));
         list.append(item);
       });
       section.append(heading, list);
@@ -308,6 +349,7 @@
       });
       panel.append(tools);
     }
+    updatePanelCurrent();
   }
 
   window.ServiceJourneyMap = { groups, repairVersions, renderMain, entryPaths, renderEntryPaths, renderPanel, updatePanelCurrent };

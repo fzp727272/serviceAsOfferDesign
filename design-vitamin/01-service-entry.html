@@ -39,11 +39,28 @@
     .hero { background: var(--vitamin-container-brand); }
     .hero h1 { margin: 0; }
     .hero img { display: block; width: 100%; aspect-ratio: 375 / 365; }
+    .hero:has(+ .page-body > .trust-strip:not([hidden])) {
+      aspect-ratio: 375 / 256;
+      overflow: hidden;
+      mask-image: linear-gradient(black 86%, transparent);
+    }
     .page-body { position: relative; display: flow-root; margin-top: -36.533333%; padding-bottom: var(--vitamin-padding-xl); }
-    .trust-strip { display: grid; height: 50px; grid-template-columns: repeat(3, 1fr); align-items: center; margin: 0 var(--vitamin-padding-m) var(--vitamin-padding-s); background: rgb(255 255 255 / 60%); }
-    .trust-item { display: flex; justify-content: center; align-items: center; gap: var(--vitamin-padding-2xs); min-width: 0; font: var(--vitamin-type-cn-auxiliary-medium-medium); white-space: nowrap; }
-    .trust-item + .trust-item { border-left: 1px solid var(--vitamin-border-inverse); }
-    .trust-item img { width: 22px; height: 22px; }
+    .page-body:has(> .trust-strip:not([hidden])) {
+      margin-top: calc(-1 * var(--vitamin-padding-2xl));
+      background: linear-gradient(transparent, var(--vitamin-container-commercial-neutral) 28%, var(--vitamin-container-commercial-neutral-light) 58%, transparent) top / 100% 80px no-repeat;
+    }
+    .trust-strip {
+      display: grid;
+      min-height: 44px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      margin: 0 var(--vitamin-padding-m) var(--vitamin-padding-2xs);
+      padding:var(--vitamin-padding-s) 0;
+      background: linear-gradient(135deg, var(--vitamin-container-commercial-neutral), var(--vitamin-container-commercial-neutral-light));
+      color: var(--vitamin-content-neutral);
+    }
+    .trust-item { display: flex; justify-content: center; align-items: center; gap: var(--vitamin-padding-2xs); min-width: 0; font: var(--vitamin-type-cn-body-small-bold); white-space: nowrap; }
+    .trust-item img { width: 22px; height: 22px; flex: none; }
     .orders { margin: 0 var(--vitamin-padding-m) var(--vitamin-padding-s); padding: 0 0 var(--vitamin-padding-xs); background: var(--vitamin-container-neutral); }
     .orders-heading { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: var(--vitamin-padding-xs); padding: 0 var(--vitamin-padding-s); }
     .orders-heading h2, .catalog h2, .process h2, .notice h2 { margin: 0; font: var(--vitamin-type-cn-body-medium-bold); }
@@ -193,7 +210,7 @@
         <summary>原方案设计说明与来源</summary>
         <div class="design-note-content">
           <h2>首页定位与信息层级</h2>
-          <p>顶部保留返回按钮和微信小程序胶囊，移除搜索框与首页按钮，并使用 Figma 紧凑版的 3x 养护主题 Banner 与三项服务保障。有订单时优先显示当前进度和下一步操作；没有订单时直接展示全部服务。</p>
+          <p>顶部保留返回按钮和微信小程序胶囊，移除搜索框与首页按钮，并使用 Figma 紧凑版的 3x 养护主题 Banner。有订单时优先显示当前进度和下一步操作；没有订单时，三项服务保障叠在缩短后的 Banner 尾部，通过通栏浅蓝渐变过渡到服务目录。保障栏另设浅蓝渐变底，搭配品牌蓝图标和深色粗体文字，不加分割线。</p>
           <h3>服务选择与跳转</h3>
           <ul>
             <li>八项服务按自行车、雪板分组，以双列卡片展示。图片按设计比例裁切，下方展示名称、说明和价格。</li>

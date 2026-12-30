@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>订单取消入口布局回归测试</title>
+<pre id="result">运行中</pre>
+<iframe id="page" title="订单详情测试" style="width:320px;height:812px;border:0"></iframe>
+<script>
+const frame = document.querySelector("#page");
+const result = document.querySelector("#result");
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+async function run() {
+  frame.src = "../10-service-order-detail.html?demoState=booked&paymentState=paid&booking=created&order=layout-test";
+  await new Promise(resolve => frame.addEventListener("load", resolve, {once:true}));
+  const doc = frame.contentDocument;
+  for (const width of [320, 375]) {
+    frame.style.width = `${width}px`;
+    await paint();
+    const actions = doc.querySelector("#order-foot-actions").getBoundingClientRect();
+    assert(doc.querySelector("#order-cancel-action").hidden, `${width}px: 待到店不展示取消订单`);
+    for (const id of ["cancel-appointment-action", "order-primary-action"]) {
+      const button = doc.querySelector(`#${id}`);
+      const rect = button.getBoundingClientRect();
+      assert(!button.hidden && rect.width > 0 && rect.left >= actions.left && rect.right <= actions.right &&
+        rect.top >= actions.top && rect.bottom <= actions.bottom, `${width}px: ${id} 应完整显示在操作区域内`);
+    }
+  }
+  result.textContent = "PASS";
+}
+run().catch(error => { result.textContent = `FAIL: ${error.message}`; console.error(error); });
+</script>
+</html>

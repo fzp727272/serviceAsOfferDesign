@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>服务流程图片回归测试</title>
+<p id="result">运行中…</p>
+<script>
+  const result = document.querySelector('#result');
+  const cases = [
+    {query: 'category=bike', count: 4, options: ['inspection', 'basic', 'full', 'deep']},
+    {query: 'category=ski&group=ski-waxing', count: 0, options: ['ski-regular', 'ski-season']},
+    {query: 'category=ski&group=ski-maintenance&option=ski-snowboard', count: 1, options: ['ski-snowboard', 'ski-skis']},
+    {query: 'category=badminton', count: 0},
+    {query: 'category=toString', count: 0}
+  ];
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  async function check(test) {
+    const frame = document.createElement('iframe');
+    frame.title = `${test.query} 服务详情`;
+    frame.src = `../02-service-detail.html?${test.query}`;
+    document.body.append(frame);
+    await new Promise((resolve, reject) => {
+      frame.onload = resolve;
+      frame.onerror = reject;
+    });
+    const doc = frame.contentDocument;
+    async function checkImages(count, option) {
+      const section = doc.querySelector('[data-process-section]');
+      assert(section.querySelectorAll('li').length === 4, `${test.query} 应保留四步流程`);
+      const images = [...section.querySelectorAll('.process-image img')];
+      assert(images.length === count, `${test.query} ${option || ''} 图片数量不符合预期`);
+      const hero = doc.querySelector('.service-cover img');
+      for (const image of images) {
+        await image.decode();
+        assert(image.naturalWidth > 0 && image.alt, `${test.query} 图片应可加载且有替代文字`);
+        assert(image.currentSrc !== hero?.currentSrc, `${option} 流程图片不应与头图重复`);
+      }
+      if (images.length) assert(section.querySelector('figcaption').textContent === '维修场景示意', '应标注示意');
+    }
+    await checkImages(test.count);
+    for (const option of test.options || []) {
+      doc.querySelector(`[data-service-id="${option}"]`).click();
+      const count = test.query.includes('category=bike') ? 4 : option === 'ski-snowboard' ? 1 : 0;
+      await checkImages(count, option);
+    }
+    frame.remove();
+  }
+  (async () => {
+    try {
+      for (const test of cases) await check(test);
+      result.textContent = '通过：流程图片、分类、套餐切换和四步说明';
+      result.dataset.status = 'pass';
+    } catch (error) {
+      result.textContent = `失败：${error.message}`;
+      result.dataset.status = 'fail';
+      console.error(error);
+    }
+  })();
+</script>
+</html>

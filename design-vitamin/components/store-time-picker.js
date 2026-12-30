@@ -30,25 +30,27 @@
     return match ? `2026-${match[1].padStart(2, '0')}-${match[2].padStart(2, '0')}` : '';
   };
   const sorted = city => [...city.stores].sort((a, b) => a.distance - b.distance);
-  const normalize = value => {
+  const normalize = (value, durationMinutes = bookingDemoServiceDurationMinutes) => {
     const city = storeCities.find(item => item.key === value?.city) || storeCities[0];
     const store = city.stores.find(item => item.id === value?.storeId || item.name === value?.store) || sorted(city)[0];
     const rows = bookingPreviewFixtures[city.key]?.[store?.id] || [];
     const matchedRow = rows.find(item => isoDate(item.date) === isoDate(value?.date));
     const row = matchedRow || rows[0];
-    return {city: city.key, storeId: store?.id || '', store: store?.name || '', date: row ? isoDate(row.date) : '', time: matchedRow?.slots.includes(value?.time) ? value.time : ''};
+    return {city: city.key, storeId: store?.id || '', store: store?.name || '', date: row ? isoDate(row.date) : '', time: bookingSlotStatus(matchedRow, value?.time, durationMinutes) === 'available' ? value.time : ''};
   };
   let activeClose;
   let activeSetDemoState;
   /** Resolves a confirmed selection (ISO date), or null when dismissed. No order/payment side effects. */
-  const openPicker = ({root = document.querySelector('.artboard,.app'), value = {}, mode = 'checkout', trigger = document.activeElement, demoState: initialDemoState = 'available', initialView = 'booking', continueLabel} = {}) => {
+  const openPicker = ({root = document.querySelector('.artboard,.app'), value = {}, mode = 'checkout', trigger = document.activeElement, demoState: initialDemoState = 'available', initialView = 'booking', continueLabel, durationMinutes = bookingDemoServiceDurationMinutes} = {}) => {
+    if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) throw new RangeError('Service duration must be a positive number of minutes');
     activeClose?.(null);
     return new Promise(resolve => {
-      let draft = normalize(value.location === 'denied' ? {...value, city: 'shanghai', store: '', storeId: '', date: '', time: ''} : value);
+      let draft = normalize(value.location === 'denied' ? {...value, city: 'shanghai', store: '', storeId: '', date: '', time: ''} : value, durationMinutes);
       let listDraft = initialView === 'list' ? {...draft} : undefined;
       let view = initialView === 'list' ? 'list' : 'booking';
       let toastTimer;
       let demoState = initialDemoState;
+      if (demoState === 'empty') draft.time = '';
       let contact;
       let contactReturn;
       const popup = document.createElement('vitamin-popup');
@@ -89,12 +91,14 @@
         const city = cityFor(draft);
         const rows = bookingPreviewFixtures[draft.city]?.[draft.storeId] || [];
         const row = rows.find(item => isoDate(item.date) === draft.date);
-        const availableSlots = demoState === 'empty' ? [] : row?.slots || [];
+        const statusFor = (item, time) => demoState === 'empty' ? 'full' : bookingSlotStatus(item, time, durationMinutes);
+        const availableSlots = (row?.slots || []).filter(time => statusFor(row, time) === 'available');
         const slotMarkup = (row?.slots || []).map(time => {
-          const full = !availableSlots.includes(time);
-          const selected = !full && time === draft.time;
-          return `<button type="button" data-stp-time="${escape(time)}" aria-pressed="${selected}" ${full ? 'disabled title="该时段预约已满"' : ''}><span class="stp-slot-time">${escape(time)}${selected ? '' : ''}</span>${full ? '<small class="stp-slot-reason">预约已满</small>' : ''}</button>`;
-        }).join('') || '<button type="button" disabled><span class="stp-slot-reason">预约已满</span></button>';
+          const status = statusFor(row, time);
+          const reason = status === 'full' ? '预约已满' : status === 'insufficient' ? '连续时段不足' : '';
+          const selected = !reason && time === draft.time;
+          return `<button type="button" data-stp-time="${escape(time)}" aria-pressed="${selected}" ${reason ? `disabled title="${reason}"` : ''}><span class="stp-slot-time">${escape(time)}</span>${reason ? `<small class="stp-slot-reason">${reason}</small>` : ''}</button>`;
+        }).join('') || '<p class="stp-note">当天暂无预约时段</p>';
         const listCity = listDraft && cityFor(listDraft);
         const selection = view === 'list' ? listDraft : draft;
         popup.setAttribute('title', view === 'list' ? '选择城市与门店' : '选择门店与时间');
@@ -103,9 +107,10 @@
         overlay.innerHTML = `<section class="stp-sheet${view === 'list' ? ' stp-sheet--list' : ''}"><div class="stp-handle" aria-hidden="true"></div><header class="stp-head"><h2 id="stp-title">${view === 'list' ? '选择城市与门店' : '选择门店与时间'}</h2>${headerAction}</header><div class="stp-content">${view === 'list' ? `
           <section class="stp-list"><label class="stp-city"><select data-stp-city aria-label="选择城市">${storeCities.map(item => `<option value="${item.key}" ${item.key === listCity.key ? 'selected' : ''}>${escape(item.name)}</option>`).join('')}</select></label><p class="stp-note">${escape(listCity.name)} · ${listCity.stores.length} 家门店</p><div class="stp-store-list">${sorted(listCity).map(store => `<article class="stp-store-card" data-stp-card="${store.id}" data-selected="${store.id === listDraft.storeId}"><button type="button" data-stp-store="${store.id}" aria-pressed="${store.id === listDraft.storeId}"><strong>${escape(store.name)}</strong><small>${store.distance.toFixed(1)} km｜${escape(store.address)}</small><small class="stp-store-hours">${escape(store.hours)}</small></button>${actions(store)}${store.id === listDraft.storeId ? '<span class="stp-check" aria-hidden="true"></span>' : ''}</article>`).join('')}</div></section>` : `
           <section class="stp-section"><header class="stp-section-head"><h3>可选门店</h3><button type="button" data-stp-more>查看更多 ›</button></header><div class="stp-store-rail" role="group" aria-label="${escape(city.name)}可选门店">${sorted(city).map(store => `<button type="button" class="stp-store-choice" data-stp-quick="${store.id}" aria-pressed="${store.id === draft.storeId}"><strong>${escape(store.name)}</strong><small>${store.distance.toFixed(1)} km｜${escape(store.address)}</small><small class="stp-store-hours">营业时间 ${escape(store.hours)}</small></button>`).join('')}</div></section>
-          <section class="stp-section"><header class="stp-section-head"><h3>选择服务时间</h3></header><p class="stp-note">选择日期和到店时段，具体资源以门店确认为准。</p><div class="stp-dates" role="group" aria-label="门店可预约日期">${rows.map(item => {
+          <section class="stp-section"><header class="stp-section-head"><h3>选择服务时间</h3></header><p class="stp-note">每 30 分钟一个时段。示例服务需 ${durationMinutes} 分钟，实际工时及资源以门店确认为准。</p><div class="stp-dates" role="group" aria-label="门店可预约日期">${rows.map(item => {
             const [, month, day, week = ''] = item.date.match(/(\d{1,2})月(\d{1,2})日\s*(周.)?/) || [];
-            return `<button type="button" data-stp-date="${isoDate(item.date)}" aria-pressed="${isoDate(item.date) === draft.date}" ${item.slots.length ? '' : 'disabled'}><span>${escape(week)}</span><strong>${month}/${day}</strong>${item.slots.length ? '' : '<span>已满</span>'}</button>`;
+            const hasAvailable = item.slots.some(time => statusFor(item, time) === 'available');
+            return `<button type="button" data-stp-date="${isoDate(item.date)}" aria-pressed="${isoDate(item.date) === draft.date}" ${item.slots.length ? '' : 'disabled'}><span>${escape(week)}</span><strong>${month}/${day}</strong>${hasAvailable ? '' : '<span>无可约</span>'}</button>`;
           }).join('') || '<p class="stp-note">该门店暂无可预约日期</p>'}</div><h4 class="stp-slot-title">${escape(row?.date || '')} · 可选时段</h4><div class="stp-slots" role="group" aria-label="可选时段">${slotMarkup}</div></section>`}</div><footer class="stp-footer"><p role="status">已选：${escape(selection.store)}${view === 'booking' && draft.time ? `；${escape(row?.date)} ${escape(draft.time)}` : ''}</p>${view === 'list' || label ? `<button type="button" class="stp-confirm" data-stp-confirm ${view === 'booking' && !availableSlots.length && continueLabel === undefined ? 'disabled' : ''}>${view === 'list' ? '确定' : escape(label)}</button>` : ''}</footer><p class="stp-toast" role="alert" aria-atomic="true" hidden></p></section>`;
         const rail = overlay.querySelector('.stp-store-rail');
         const selected = rail?.querySelector('[aria-pressed="true"]');
@@ -139,7 +144,7 @@
       };
       overlay.addEventListener('change', event => {
         if (!event.target.matches('[data-stp-city]')) return;
-        listDraft = normalize({city: event.target.value});
+        listDraft = normalize({city: event.target.value}, durationMinutes);
         render('[data-stp-city]');
       });
       overlay.addEventListener('click', event => {
@@ -150,20 +155,20 @@
         if (button.matches('[data-stp-contact]')) { showContact(cityFor(listDraft).stores.find(store => store.id === button.dataset.stpContact)); return; }
         if (button.matches('[data-stp-more]')) { listDraft = {...draft}; view = 'list'; render(mode === 'preview' ? '[data-stp-close]' : '[data-stp-back]'); return; }
         if (button.matches('[data-stp-back]')) { view = 'booking'; render('[data-stp-more]'); return; }
-        if (button.matches('[data-stp-store]')) { listDraft = normalize({city: listDraft.city, storeId: button.dataset.stpStore}); render(`[data-stp-store="${listDraft.storeId}"]`); return; }
+        if (button.matches('[data-stp-store]')) { listDraft = normalize({city: listDraft.city, storeId: button.dataset.stpStore}, durationMinutes); render(`[data-stp-store="${listDraft.storeId}"]`); return; }
         if (button.matches('[data-stp-quick]')) {
-          if (draft.storeId !== button.dataset.stpQuick) draft = normalize({city: draft.city, storeId: button.dataset.stpQuick});
+          if (draft.storeId !== button.dataset.stpQuick) draft = normalize({city: draft.city, storeId: button.dataset.stpQuick}, durationMinutes);
           render(`[data-stp-quick="${draft.storeId}"]`); return;
         }
         if (button.matches('[data-stp-date]')) { if (draft.date !== button.dataset.stpDate) { draft.date = button.dataset.stpDate; draft.time = ''; } render(`[data-stp-date="${draft.date}"]`); return; }
         if (button.matches('[data-stp-time]')) { draft.time = button.dataset.stpTime; render(`[data-stp-time="${draft.time}"]`); return; }
         if (button.matches('[data-stp-confirm]')) {
           if (view === 'list') {
-            if (draft.city !== listDraft.city || draft.storeId !== listDraft.storeId) draft = normalize({city: listDraft.city, storeId: listDraft.storeId});
+            if (draft.city !== listDraft.city || draft.storeId !== listDraft.storeId) draft = normalize({city: listDraft.city, storeId: listDraft.storeId}, durationMinutes);
             if (initialView === 'list') { finish({...draft}); return; }
             view = 'booking'; render('[data-stp-more]'); return;
           }
-          draft = normalize(draft);
+          draft = normalize(draft, durationMinutes);
           if (mode !== 'preview' && !draft.time) {
             const toast = overlay.querySelector('.stp-toast');
             clearTimeout(toastTimer);

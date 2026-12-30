@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>订单预约信息回归测试</title>
+<pre id="result">运行中</pre>
+<iframe id="page" title="订单详情测试" style="width:375px;height:812px;border:0"></iframe>
+<script>
+const frame = document.querySelector("#page");
+const result = document.querySelector("#result");
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+async function run() {
+  frame.src = "../10-service-order-detail.html?demoState=active&storeId=sh-yangpu&date=2026-11-05&time=14%3A30";
+  await new Promise(resolve => frame.addEventListener("load", resolve, {once:true}));
+  const doc = frame.contentDocument;
+  for (const width of [320, 375]) {
+    frame.style.width = `${width}px`;
+    for (const state of ["active", "completed"]) {
+      doc.querySelector(`[data-order-state="${state}"]`).click();
+      await paint();
+      const orderInformation = doc.querySelector("#order-information");
+      const booking = doc.querySelector("#order-store-details");
+      const list = doc.querySelector("#order-booking-list");
+      assert(!doc.querySelector("#service-record"), `${width}px ${state}: 不应显示服务记录`);
+      assert(!booking.hidden && orderInformation.nextElementSibling === booking, `${width}px ${state}: 预约信息应在订单信息下方`);
+      assert(!list.hidden && list.getClientRects().length && booking.querySelector(".order-store-card").hidden, `${width}px ${state}: 应显示预约列表`);
+      assert(!frame.contentWindow.getComputedStyle(doc.querySelector("#order-store-distance"), "::after").content.includes("｜"), `${width}px ${state}: 隐藏的门店卡片不应暴露距离分隔符`);
+      assert(doc.querySelector("#history-booking-time").textContent === "2026-11-05 14:30", `${width}px ${state}: 预约时间应保留`);
+      assert(doc.querySelector("#history-booking-store").textContent === "迪卡侬上海五角场店", `${width}px ${state}: 门店应保留`);
+      assert(doc.querySelector("#history-booking-contact").textContent === "XXX 131****7162", `${width}px ${state}: 预约人应保留`);
+      assert(!list.textContent.includes("上海市杨浦区淞沪路161号") && !list.textContent.includes("营业时间"), `${width}px ${state}: 预约列表不显示地址和营业时间`);
+      assert(doc.querySelector("#order-equipment").textContent.includes("Rockrider"), `${width}px ${state}: 应显示示例装备`);
+      assert(!doc.querySelector("#order-equipment-rfid-row").hidden && doc.querySelector("#order-equipment-rfid").textContent.includes("示例"), `${width}px ${state}: 应显示示例 RFID`);
+      assert(doc.querySelector("#order-information #order-source"), `${width}px ${state}: 订单渠道应在订单信息中`);
+      assert(doc.querySelector(".order-payment-details h2").textContent === "支付明细" && doc.querySelector("#order-amount-label").textContent === "已支付", `${width}px ${state}: 应显示支付明细`);
+      assert(doc.querySelector("#order-service-total vitamin-price").getAttribute("price") === "199.9", `${width}px ${state}: 应显示服务总价`);
+      assert(!list.querySelector("#order-store-contact") && !list.querySelector("#order-store-navigation-link"), `${width}px ${state}: 预约列表不应显示门店操作`);
+      assert(doc.querySelector(`[data-journey-id="${state}"]`).getAttribute("aria-current") === "page", `${width}px ${state}: 链路应高亮当前状态`);
+      assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, `${width}px ${state}: 页面不应横向溢出`);
+    }
+    for (const state of ["booked", "queued"]) {
+      doc.querySelector(`[data-order-state="${state}"]`).click();
+      await paint();
+      const booking = doc.querySelector("#order-store-details");
+      assert(!booking.hidden && booking.nextElementSibling.id === "order-service-details", `${width}px ${state}: 预约卡应在服务项目上方`);
+      assert(booking.querySelector("#order-booking-list").hidden && !booking.querySelector(".order-store-card").hidden, `${width}px ${state}: 应显示门店卡片`);
+      assert(booking.querySelector("#order-store-contact") && booking.querySelector("#order-store-navigation-link"), `${width}px ${state}: 应保留门店操作`);
+      assert(booking.querySelector("#order-store-address").textContent === "上海市杨浦区淞沪路161号" && booking.querySelector("#order-store-address").getClientRects().length, `${width}px ${state}: 应显示门店地址`);
+      assert(booking.querySelector("#order-store-map-link").href === booking.querySelector("#order-store-navigation-link").href, `${width}px ${state}: 地址链接应指向门店导航`);
+      assert(booking.querySelector("#order-store-distance").textContent === "2.3 km" && !booking.querySelector("#order-store-distance").hidden, `${width}px ${state}: 应显示门店距离`);
+      assert(booking.querySelector("#order-store-hours").textContent.includes("10:00–22:00") && booking.querySelector("#order-store-hours").getClientRects().length, `${width}px ${state}: 应显示营业时间`);
+      assert(booking.querySelector(".order-store-actions .store-icon-actions"), `${width}px ${state}: 门店操作应位于地址及营业时间右侧`);
+      assert(doc.querySelector("#order-equipment-rfid-row").hidden, `${width}px ${state}: 不显示示例 RFID`);
+      assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, `${width}px ${state}: 页面不应横向溢出`);
+    }
+    for (const [state, arrivalSection, step] of [
+      ["pending", null, 0],
+      ["booked", "appointment-checkin", 1],
+      ["queued", "store-queue-result", 2],
+      ["active", null, 3],
+      ["completed", null, 4],
+      ["booking-cancelled", null, 0],
+    ]) {
+      doc.querySelector(`[data-order-state="${state}"]`).click();
+      await paint();
+      const intro = doc.querySelector(".page-intro");
+      const sections = [...intro.parentElement.querySelectorAll(":scope > section:not([hidden])")];
+      assert(sections[0].id === "order-fulfillment", `${width}px ${state}: 进度条应紧跟状态表头`);
+      assert(["appointment-checkin", "store-queue-result"].filter(id => !doc.getElementById(id).hidden).join() === (arrivalSection ?? ""),
+        `${width}px ${state}: 只显示当前状态对应的到店信息`);
+      const steps = [...doc.querySelectorAll("#order-timeline > li")];
+      assert(steps.map(item => item.textContent).join("|") === "待预约|待到店|排队中|服务中|已完成", `${width}px ${state}: 应展示五个服务阶段`);
+      assert(steps[step].matches("[aria-current=step]") && steps.filter(item => item.matches("[aria-current=step]")).length === 1, `${width}px ${state}: 应标记唯一的当前阶段`);
+      assert(!doc.querySelector("#order-fulfillment :is(h2, p)"), `${width}px ${state}: 进度条不应展示标题和阶段说明`);
+      if (arrivalSection) {
+        const row = sections[1];
+        const [left, right] = Array.from(row.children, item => item.getBoundingClientRect());
+        assert(row.id === arrivalSection && sections[2].id === "order-store-details",
+          `${width}px ${state}: 到店信息应位于进度条和预约信息之间`);
+        assert(left.right <= right.left && right.right < row.getBoundingClientRect().right &&
+          left.top < right.bottom && right.top < left.bottom, `${width}px ${state}: 到店信息应在同一行完整显示`);
+      }
+      const labels = steps.map(item => item.querySelector("strong").getBoundingClientRect());
+      assert(labels.every((label, index) => label.top === labels[0].top && (!index || label.left > labels[index - 1].right)), `${width}px ${state}: 五个阶段应横向同排且互不重叠`);
+      const currentColor = frame.contentWindow.getComputedStyle(steps[step]).color;
+      assert(steps.slice(0, -1).every((item, index) => {
+        const line = frame.contentWindow.getComputedStyle(item, "::after");
+        return line.content !== "none" && (line.backgroundColor === currentColor) === (index < step);
+      }), `${width}px ${state}: 仅已走过的连线应随当前阶段高亮`);
+      const heading = intro.querySelector("h1").getBoundingClientRect();
+      const icon = intro.querySelector(".order-status-symbol").getBoundingClientRect();
+      const header = intro.getBoundingClientRect();
+      assert(icon.right < heading.left && Math.abs((icon.left + heading.right) / 2 - (header.left + header.right) / 2) < 1 &&
+        header.left < icon.left && heading.right < header.right && intro.scrollWidth <= intro.clientWidth,
+        `${width}px ${state}: 状态图标与标题应同排居中并完整显示`);
+    }
+    doc.querySelector('[data-order-state="booked"]').click();
+    doc.querySelector("#order-checkin-action button").click();
+    assert(doc.querySelector("#scan-demo").open, `${width}px: 扫码签到按钮应打开扫码演示`);
+    doc.querySelector("#scan-demo-complete").click();
+    assert(!doc.querySelector("#store-queue-result").hidden && doc.querySelector("#appointment-checkin").hidden,
+      `${width}px: 完成扫码后，进度条下方应将签到入口换成排队号`);
+    doc.querySelector('[data-order-state="unpaid"]').click();
+    assert(doc.querySelector("#order-amount-label").textContent === "待付金额", `${width}px: 待付款不应显示已支付`);
+    assert(doc.querySelector("#order-fulfillment").hidden, `${width}px: 待付款不应显示服务进程`);
+    doc.querySelector('[data-order-state="payment-unknown"]').click();
+    assert(doc.querySelector("#order-amount-label").textContent === "订单金额", `${width}px: 支付待确认不应显示已支付`);
+    assert(doc.querySelector("#order-fulfillment").hidden, `${width}px: 支付待确认不应显示服务进程`);
+  }
+  const loaded = new Promise(resolve => frame.addEventListener("load", resolve, {once:true}));
+  frame.src = "../10-service-order-detail.html?context=benefit&demoState=pending";
+  await loaded;
+  assert(frame.contentDocument.querySelector("#order-amount-label").textContent === "支付说明", "权益兑换不应显示已支付");
+  assert(frame.contentDocument.querySelector("#order-service-total").textContent === "权益兑换", "权益兑换不应模拟交易金额");
+  result.textContent = "PASS";
+}
+run().catch(error => { result.textContent = `FAIL: ${error.message}`; console.error(error); });
+</script>
+</html>
