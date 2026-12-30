@@ -700,7 +700,7 @@
           primaryAction.classList.toggle("brand-outline", Boolean(current.outline));
           primaryAction.toggleAttribute("data-fresh-start", Boolean(current.outline));
         }
-        const canCancelOrder = isCurrentDetail ? cancellation.canCancel(state) : state === "unpaid";
+        const canCancelOrder = isCurrentDetail ? state !== "booked" && cancellation.canCancel(state) : state === "unpaid";
         const canContact = isCurrentDetail && (["queued", "active"].includes(state) || (state === "cancelled" && cancelledPaid && refundState === "failed"));
         root.querySelector("#order-cancel-action").hidden = !canCancelOrder;
         root.querySelector("#order-cancel-action").setAttribute("label", "取消订单");

@@ -6,7 +6,7 @@
   <meta name="description" content="Service as Offer：统一订单详情，展示预约时间、门店与到店签到入口">
   <title>订单详情 · Service as Offer</title>
   <link rel="stylesheet" href="10-service-order-detail.css?v=20261229-centered-status">
-  <link rel="stylesheet" href="components/store-time-picker.css?v=20261109-rule-alignment-popup-motion">
+  <link rel="stylesheet" href="components/store-time-picker.css?v=20261229-booking-footer-fixed">
   <link rel="stylesheet" href="journey-panel.css?v=20261229-refund-tabs">
   <script src="booking-fixtures.js?v=20261103-picker" defer></script>
   <script src="journey-map.js?v=20261229-refund-tabs" defer></script>
@@ -194,7 +194,7 @@
     <aside class="page-annotation">
       <p class="page-annotation-kicker">UX SPEC 10 · REQ-012</p>
       <h1>订单详情</h1>
-      <p>用户可在到店签到成功前取消订单；门店可在服务完成前取消订单。已付款订单按实付金额原路全额退款，退款进度独立展示。</p>
+      <p>用户可在到店签到成功前取消订单，但待到店状态的订单详情不展示取消订单入口；门店可在服务完成前取消订单。已付款订单按实付金额原路全额退款，退款进度独立展示。</p>
       <p>顶部居中展示当前状态标题与 Vitamin Icon。服务进程以横向五步展示，蓝色圆环标记当前阶段，对勾表示已完成；签到入口和排队号优先显示。</p>
       <p>预约成功直接进入此订单。门店与时间统一归入预约信息：待到店、排队中置于服务项目上方；服务中、已完成以列表形式置于订单信息下方；已取消预约置于订单信息上方。扫码页面及签到结果仅为演示，不调用摄像头或门店系统。</p>
       <section class="arrival-flow" aria-labelledby="arrival-flow-title">

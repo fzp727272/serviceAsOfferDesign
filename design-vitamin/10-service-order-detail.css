@@ -2268,7 +2268,7 @@ body.order-detail {
   letter-spacing: normal;
 }
 #order-fulfillment {
-  padding: var(--vitamin-padding-m) var(--vitamin-padding-m) var(--vitamin-padding-s);
+  padding: var(--vitamin-padding-s) var(--vitamin-padding-m) var(--vitamin-padding-s);
   background: transparent;
 }
 .order-progress {

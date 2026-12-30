@@ -117,7 +117,10 @@ async function main() {
   for (const [query, visible] of [
     ['demoState=unpaid', true],
     ['demoState=pending', true],
-    ['demoState=booked&context=benefit', true],
+    ['demoState=booked&paymentState=paid&booking=created', false],
+    ['demoState=booked&context=benefit', false],
+    ['demoState=booking-cancelled', true],
+    ['demoState=booking-expired', true],
     ['demoState=queued', false],
     ['demoState=active', false],
     ['demoState=queued&actor=store', false],

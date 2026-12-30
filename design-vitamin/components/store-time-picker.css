@@ -1,15 +1,16 @@
 @import "../vitamin/components/popup.css";
-.stp-overlay{position:relative;display:flex;min-height:0;color:#101010;font-family:inherit;--stp-brand:var(--brand,#3643ba);--stp-line:#e1e0df;--stp-muted:#616161}
+.stp-overlay{position:relative;display:flex;flex:1;width:100%;height:100%;min-height:0;color:#101010;font-family:inherit;--stp-brand:var(--brand,#3643ba);--stp-line:#e1e0df;--stp-muted:#616161}
 /* Prevent automatic dialog focus from scrolling the mask during the slide-in. */
 [data-store-time-popup] .vitamin-popup-mask{overflow:clip}
+[data-store-time-popup] .vitamin-popup{display:flex;flex-direction:column;height:80dvh}
 [data-store-time-popup] .vitamin-popup__header{display:none}
-[data-store-time-popup] .vitamin-popup__body{max-height:none;min-height:0;padding:0;overflow:hidden}
+[data-store-time-popup] .vitamin-popup__body{flex:1;width:100%;max-height:none;min-height:0;padding:0;overflow:hidden}
 [data-store-time-popup] .vitamin-popup__footer{display:none}
 .stp-overlay *{box-sizing:border-box}
 .stp-overlay [hidden]{display:none!important}
 .stp-overlay button,.stp-overlay select{font:inherit;cursor:pointer}
 .stp-overlay button:focus-visible,.stp-overlay a:focus-visible,.stp-overlay select:focus-visible{outline:2px solid #3643ba;outline-offset:3px}
-.stp-overlay .stp-sheet{width:100%;max-height:80dvh;display:flex;flex-direction:column;padding:12px 0 0;background:#fff;border-radius:0!important;overflow:hidden}
+.stp-overlay .stp-sheet{width:100%;height:100%;max-height:none;display:flex;flex-direction:column;padding:12px 0 0;background:#fff;border-radius:0!important;overflow:hidden}
 .stp-overlay .stp-sheet--list{height:min(640px,88%)}
 .stp-handle{width:34px;height:4px;flex:none;margin:0 auto 8px;background:#d9d9d9}
 .stp-head{display:flex;align-items:center;gap:8px;flex:none;padding:4px 16px 12px;border-bottom:1px solid var(--vitamin-border-light,#ededed)}

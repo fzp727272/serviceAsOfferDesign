@@ -17,15 +17,13 @@ async function run() {
     frame.style.width = `${width}px`;
     await paint();
     const actions = doc.querySelector("#order-foot-actions").getBoundingClientRect();
-    for (const id of ["order-cancel-action", "cancel-appointment-action", "order-primary-action"]) {
+    assert(doc.querySelector("#order-cancel-action").hidden, `${width}px: 待到店不展示取消订单`);
+    for (const id of ["cancel-appointment-action", "order-primary-action"]) {
       const button = doc.querySelector(`#${id}`);
       const rect = button.getBoundingClientRect();
       assert(!button.hidden && rect.width > 0 && rect.left >= actions.left && rect.right <= actions.right &&
         rect.top >= actions.top && rect.bottom <= actions.bottom, `${width}px: ${id} 应完整显示在操作区域内`);
     }
-    doc.querySelector("#order-cancel-action button").click();
-    assert(doc.querySelector("#order-cancellation-confirm").open, `${width}px: 取消订单应打开确认弹窗`);
-    doc.querySelector("#order-cancellation-confirm").close();
   }
   result.textContent = "PASS";
 }

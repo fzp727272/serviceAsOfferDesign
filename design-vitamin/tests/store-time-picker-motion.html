@@ -18,7 +18,7 @@
     try {
       const doc = frame.contentDocument;
       if (doc.querySelector('dialog[open]')) throw new Error('请先关闭服务详情中的弹窗');
-      const trigger = doc.querySelector('[aria-label="查看更多可约日期和时段"]');
+      const trigger = doc.querySelector('[data-open-availability]');
       if (!trigger) throw new Error('未找到预约入口');
       trigger.click();
       started = true;
@@ -41,7 +41,16 @@
         }
         requestAnimationFrame(check);
       });
-      result.textContent = '通过：弹层打开期间遮罩未滚动';
+      const sheet = doc.querySelector('.stp-sheet');
+      const content = doc.querySelector('.stp-content');
+      const footer = doc.querySelector('.stp-footer');
+      const sheetBounds = sheet.getBoundingClientRect();
+      const footerBounds = footer.getBoundingClientRect();
+      if (content.scrollHeight <= content.clientHeight) throw new Error('预约内容区未形成独立滚动区域');
+      if (Math.abs(footerBounds.bottom - sheetBounds.bottom) > 1) throw new Error('确认预约栏未固定在弹窗底部');
+      content.scrollTop = content.scrollHeight;
+      if (Math.abs(footer.getBoundingClientRect().bottom - sheet.getBoundingClientRect().bottom) > 1) throw new Error('滚动预约内容时确认预约栏发生移动');
+      result.textContent = '通过：遮罩未滚动，预约内容可独立滚动且确认栏固定在底部';
       result.dataset.status = 'pass';
     } catch (error) {
       result.textContent = `失败：${error.message}`;
